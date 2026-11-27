@@ -56,7 +56,7 @@ export const npcs = [
   {
     name: 'Naturia',
     color: '#83dd89',
-    route: [{ coordinates: '2397, 30052, 9', instruction: 'Na cachoeira.' }],
+    route: [{ coordinates: '2397, 30052, 9', instruction: 'Na entrada da cachoeira.' }],
     screenshot: 'https://prnt.sc/bWaeISA0Abpn',
     team: [
       ['Mega Heracross', 'Lutador'],
