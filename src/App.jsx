@@ -18,8 +18,8 @@ function Preparation() {
       </div>
       <ul className="mission-stats" aria-label="Objetivos das batalhas">
         <li><strong>10</strong> batalhas 3×3</li>
+        <li className="mission-target"><strong>30</strong> Strange Balls para avançar</li>
         <li><strong>3</strong> Strange Balls por vitória</li>
-        <li><strong>30</strong> Strange Balls para avançar</li>
       </ul>
     </section>
   );
@@ -59,10 +59,11 @@ function Closing() {
   return (
     <footer className="quest-footer">
       <div className="closing-grid">
-        <section className="closing-card" id="chefao" aria-labelledby="chefao-title">
+        <a className="closing-card closing-route" id="chefao" href="#silver">
           <img src={giovanniFooter} width="427" height="468" loading="lazy" alt="Giovanni com Meowth e Persian sobre o R da Equipe Rocket" />
-          <h2 id="chefao-title">Giovanni</h2>
-        </section>
+          <h2>Encontrar Silver ↑</h2>
+          <span>Como chegar à próxima etapa</span>
+        </a>
         <a className="closing-card closing-route" href="#duelos">
           <span className="route-emblem" aria-hidden="true"></span>
           <h2>Consultar os NPCs ↑</h2>
