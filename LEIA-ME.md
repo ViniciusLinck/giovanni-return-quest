@@ -1,19 +1,29 @@
 # Giovanni’s Return Quest
 
-Extraia o ZIP e abra a pasta que contém `index.html`.
+Guia da comunidade para a primeira parte da quest no PokeXGames. A página reúne as rotas, os times dos dez NPCs, as recompensas e as instruções para encontrar Silver.
 
 ## Abrir a página
 
-Com Python instalado, abra o terminal nessa pasta e rode:
+Instale o Node.js 22.12 ou mais recente. Na pasta do projeto, rode:
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run dev
 ```
 
-Depois, abra [a prévia local](http://127.0.0.1:8000/) no navegador. Para parar o servidor, pressione `Ctrl+C` no terminal.
+Abra o endereço que o Vite exibir no terminal. Para parar o servidor, pressione `Ctrl+C`.
+
+## Gerar a versão de produção
+
+```sh
+npm run build
+npm run preview
+```
+
+O build fica na pasta `dist/`. O segundo comando serve essa versão para conferência local.
 
 ## Editar o guia
 
-- As rotas estão em `index.html`, dentro da seção `id="duelos"`. Cada clã tem um bloco `clan-tile` com seu ícone, sua cor, as coordenadas e as observações.
-- A abertura e o rodapé usam as imagens da pasta `assets`. As fontes também estão nessa pasta.
-- Os ícones dos clãs vêm da wiki da PokeXGames. Os links dos prints abrem o Lightshot e o trailer abre o YouTube. Esses recursos usam internet.
+- Edite `src/data/npcs.js` para atualizar coordenadas, instruções de acesso, Pokémon ou tipos de ataque.
+- As imagens e fontes ficam na pasta `assets/`.
+- Os links dos prints e do trailer levam ao Lightshot e ao YouTube.
