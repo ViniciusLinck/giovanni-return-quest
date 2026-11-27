@@ -3,15 +3,22 @@ const portraits = import.meta.glob('../../assets/*-hero.png', {
   import: 'default',
 });
 
-const lineup = [
-  ['Jessie', ''],
-  ['Petrel', 'portrait-light'],
-  ['Athena', 'portrait-dark'],
-  ['Giovanni', 'portrait-boss'],
-  ['Apollo', ''],
-  ['Proton', 'portrait-light'],
-  ['James', ''],
-];
+function portraitFor(name) {
+  return portraits[`../../assets/${name.toLowerCase()}-hero.png`];
+}
+
+function RocketPanel({ side, names }) {
+  return (
+    <div className={`rocket-panel rocket-panel--${side}`}>
+      {names.map((name) => (
+        <figure className="operative" key={name}>
+          <img src={portraitFor(name)} alt="" />
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -28,23 +35,13 @@ export function Hero() {
           <h1>Giovanni’s <span>Return Quest</span></h1>
         </div>
         <p className="hero-copy">Encontre os dez NPCs, prepare seu time e recupere as 30 Strange Balls.</p>
-        <div className="lineup" role="group" aria-label="Equipe Rocket">
-          {lineup.map(([name, variant]) => {
-            const portrait = portraits[`../../assets/${name.toLowerCase()}-hero.png`];
-            const className = `portrait ${variant}`;
-
-            return name === 'Giovanni' ? (
-              <a key={name} className={className} href="#chefao">
-                <img src={portrait} alt="" />
-                <span>{name}</span>
-              </a>
-            ) : (
-              <figure key={name} className={className}>
-                <img src={portrait} alt="" />
-                <figcaption><span>{name}</span></figcaption>
-              </figure>
-            );
-          })}
+        <div className="rocket-stage" role="group" aria-label="Equipe Rocket">
+          <RocketPanel side="left" names={['Jessie', 'Petrel', 'Athena']} />
+          <a className="rocket-panel rocket-boss" href="#chefao">
+            <img src={portraitFor('Giovanni')} alt="" fetchPriority="high" />
+            <span>Giovanni</span>
+          </a>
+          <RocketPanel side="right" names={['Apollo', 'Proton', 'James']} />
         </div>
         <div className="hero-links">
           <a className="pill primary" href="#preparacao">Começar a quest ↓</a>

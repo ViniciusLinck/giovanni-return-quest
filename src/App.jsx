@@ -55,6 +55,25 @@ function NextSteps() {
   );
 }
 
+function Closing() {
+  return (
+    <footer className="quest-footer">
+      <div className="closing-grid">
+        <section className="closing-card" id="chefao" aria-labelledby="chefao-title">
+          <img src={giovanniFooter} width="427" height="468" loading="lazy" alt="Giovanni com Meowth e Persian sobre o R da Equipe Rocket" />
+          <h2 id="chefao-title">Giovanni</h2>
+        </section>
+        <a className="closing-card closing-route" href="#duelos">
+          <span className="route-emblem" aria-hidden="true"></span>
+          <h2>Consultar os NPCs ↑</h2>
+          <span>Coordenadas e times dos dez duelos</span>
+        </a>
+      </div>
+      <a className="pill" href="#inicio">Voltar ao início ↑</a>
+    </footer>
+  );
+}
+
 export function App() {
   return (
     <>
@@ -65,13 +84,7 @@ export function App() {
         <Rewards />
         <NextSteps />
       </main>
-      <footer>
-        <section className="boss-footer" id="chefao" aria-labelledby="chefao-title">
-          <img src={giovanniFooter} width="427" height="468" loading="lazy" alt="Giovanni com Meowth e Persian sobre o R da Equipe Rocket" />
-          <h2 id="chefao-title">Giovanni</h2>
-        </section>
-        <p className="rocket-credits"><a href="#inicio">Voltar ao início ↑</a></p>
-      </footer>
+      <Closing />
     </>
   );
 }
