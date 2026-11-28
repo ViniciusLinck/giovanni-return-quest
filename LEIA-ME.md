@@ -28,4 +28,5 @@ O build fica na pasta `dist/`. O segundo comando serve essa versão para confer�
 - Edite `src/data/dungeons.js` para atualizar as entradas, os objetivos e os times dos duelos finais da Parte 2.
 - As imagens e fontes ficam na pasta `assets/`.
 - Os ícones usados nos duelos ficam em `assets/pokemon/` e vieram da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), incluindo o [ícone de Mega Houndoom](https://wiki.pokexgames.com/index.php/Mega_Houndoom).
+- Os cards de NPCs e dungeons usam uma adaptação em CSS do [Card do shadcn, listado no 21st.dev](https://21st.dev/@shadcn/components/card).
 - Os links dos prints e do trailer levam ao Lightshot e ao YouTube.

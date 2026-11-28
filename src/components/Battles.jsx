@@ -1,4 +1,5 @@
 import { npcs } from '../data/npcs.js';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 const clanIcons = import.meta.glob('../../assets/clans/*.png', {
   eager: true,
@@ -17,41 +18,49 @@ function BattleCard({ npc }) {
   const titleId = `npc-${clan}`;
 
   return (
-    <article className="battle-card" style={{ '--npc-color': npc.color }} data-reveal>
-      <h3 className="clan-heading" id={titleId}>
-        <img src={clanIcons[`../../assets/clans/${clan}.png`]} alt="" width="40" height="40" loading="lazy" />
-        {npc.name}
-      </h3>
-      <ul className="route">
-        {npc.route.map(({ coordinates, instruction }) => (
-          <li key={coordinates}>
-            <code>{coordinates}</code>
-            {instruction && <p>{instruction}</p>}
-          </li>
-        ))}
-      </ul>
+    <Card className="battle-card" style={{ '--npc-color': npc.color }} aria-labelledby={titleId} data-reveal>
+      <CardHeader className="battle-heading">
+        <span className="clan-mark">
+          <img src={clanIcons[`../../assets/clans/${clan}.png`]} alt="" width="32" height="32" loading="lazy" />
+        </span>
+        <div>
+          <h3 id={titleId}>{npc.name}</h3>
+          <ul className="route">
+            {npc.route.map(({ coordinates, instruction }) => (
+              <li key={coordinates}>
+                <code>{coordinates}</code>
+                {instruction && <p>{instruction}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <table className="team" aria-labelledby={titleId}>
+          <thead><tr><th scope="col">Pokémon</th><th scope="col">Tipo de ataque</th></tr></thead>
+          <tbody>
+            {npc.team.map(([name, type, sprite]) => (
+              <tr key={name}>
+                <th scope="row">
+                  <span className="pokemon-entry">
+                    <img src={sprites[`../../assets/pokemon/${sprite}.png`]} alt="" width="38" height="36" loading="lazy" />
+                    <span>{name}</span>
+                  </span>
+                </th>
+                <td>{type}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
       {npc.screenshot && (
-        <a className="route-link" href={npc.screenshot} target="_blank" rel="noreferrer">
-          Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
-        </a>
+        <CardFooter>
+          <a className="route-link" href={npc.screenshot} target="_blank" rel="noreferrer">
+            Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
+          </a>
+        </CardFooter>
       )}
-      <table className="team" aria-labelledby={titleId}>
-        <thead><tr><th scope="col">Pokémon</th><th scope="col">Tipo de ataque</th></tr></thead>
-        <tbody>
-          {npc.team.map(([name, type, sprite]) => (
-            <tr key={name}>
-              <th scope="row">
-                <span className="pokemon-entry">
-                  <img src={sprites[`../../assets/pokemon/${sprite}.png`]} alt="" width="38" height="36" loading="lazy" />
-                  <span>{name}</span>
-                </span>
-              </th>
-              <td>{type}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </article>
+    </Card>
   );
 }
 

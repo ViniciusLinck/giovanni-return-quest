@@ -2,7 +2,6 @@ export const dungeons = [
   {
     id: 'silent-chasm',
     name: 'Silent Chasm',
-    color: '#a56abb',
     entrance: 'Bellossom',
     coordinates: '2145, 36970, 4',
     minutes: 55,
@@ -21,7 +20,6 @@ export const dungeons = [
   {
     id: 'murky-cave',
     name: 'Murky Cave',
-    color: '#756b9c',
     entrance: 'Misdreavus',
     coordinates: '2100, 36419, 4',
     minutes: 75,
@@ -38,7 +36,6 @@ export const dungeons = [
   {
     id: 'abyssal-badlands',
     name: 'Abyssal Badlands',
-    color: '#729650',
     entrance: 'Crobat',
     coordinates: '1710, 36337, 5',
     minutes: 75,
@@ -57,7 +54,6 @@ export const dungeons = [
   {
     id: 'waterfall-cave',
     name: 'Waterfall Cave',
-    color: '#468cc2',
     entrance: 'Golduck',
     coordinates: '1698, 36471, 6',
     minutes: 55,

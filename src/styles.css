@@ -13,16 +13,15 @@
 }
 
 :root {
-  color-scheme: light;
-  --white: #fff6ed;
-  --ink: #24141e;
-  --muted: #6e4d5b;
-  --tile: #fae9e9;
-  --rule: #e5ced4;
-  --black: #110d13;
-  --charcoal: #251822;
-  --footer-text: #e2c4d0;
-  --rocket: #9d2142;
+  color-scheme: dark;
+  --white: #f3f3f4;
+  --ink: #ececf0;
+  --muted: #b8b8bf;
+  --tile: #1d1d20;
+  --rule: #3b3b40;
+  --black: #101012;
+  --charcoal: #171719;
+  --rocket: #ff526c;
   --body-font: Roboto, Arial, sans-serif;
   --heading: "Pokemon Solid", var(--body-font);
   --action-ease: cubic-bezier(0.15, 0.5, 0.5, 1);
@@ -39,7 +38,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--black);
   color: var(--ink);
   font: 400 16px/1.5 var(--body-font);
 }
@@ -72,6 +71,7 @@ h1,
 h2,
 h3,
 h4 {
+  color: var(--rocket);
   font-family: var(--heading);
   font-weight: 400;
 }
@@ -114,7 +114,7 @@ h3 {
   top: 12px;
   left: 16px;
   padding: 10px 16px;
-  background: var(--ink);
+  background: var(--tile);
   color: var(--white);
 }
 
@@ -124,7 +124,7 @@ h3 {
   overflow: clip;
   min-height: min(860px, max(690px, 94svh));
   color: var(--white);
-  background: #110d13;
+  background: var(--black);
 }
 
 .hero-art {
@@ -161,17 +161,17 @@ h3 {
   background:
     linear-gradient(
       90deg,
-      #110d13,
-      #110d13df 12%,
-      #110d1362 32%,
+      #101012,
+      #101012df 12%,
+      #10101262 32%,
       transparent 55%
     ),
     linear-gradient(
       180deg,
-      #110d1360,
+      #10101260,
       transparent 28%,
       transparent 75%,
-      #110d13a0
+      #101012a0
     );
 }
 
@@ -230,6 +230,7 @@ h3 {
   font-size: clamp(51px, 6.1vw, 88px);
   line-height: 1.02;
   letter-spacing: 0.01em;
+  text-shadow: 0 2px 12px #000b;
 }
 .hero-summary {
   font-size: 18px;
@@ -265,12 +266,12 @@ h3 {
     box-shadow 200ms var(--focus-ease);
 }
 .pill-light {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--rocket);
+  color: var(--black);
 }
 .pill-dark {
   background: var(--rocket);
-  color: var(--white);
+  color: var(--black);
 }
 .pill-outline {
   border-color: var(--white);
@@ -310,9 +311,9 @@ h3 {
   gap: 16px;
 }
 .mission-stats li,
-.battle-card,
 .reward-card {
-  border-radius: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
   padding: 24px;
 }
 .mission-stats li {
@@ -332,8 +333,7 @@ h3 {
   overflow: hidden;
   padding: clamp(58px, 8vw, 111px) 0 42px;
   color: var(--white);
-  background:
-    radial-gradient(ellipse at 50% 90%, #442032, transparent 65%), var(--black);
+  background: var(--charcoal);
 }
 
 .team-stage h2 {
@@ -341,8 +341,8 @@ h3 {
   margin-bottom: clamp(32px, 6vw, 76px);
 }
 .rocket-fan .cf-card {
-  --cf-card-border: #fba1b342;
-  background: radial-gradient(ellipse at 50% 20%, #492436, #20141e 72%);
+  --cf-card-border: var(--rule);
+  background: var(--tile);
 }
 
 .rocket-fan .cf-img {
@@ -357,27 +357,48 @@ h3 {
 .battle-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.battle-card {
-  --npc-ink: color-mix(in srgb, var(--npc-color) 36%, var(--ink));
-  background-color: color-mix(in srgb, var(--npc-color) 14%, var(--white));
-  border-top: 4px solid var(--npc-color);
-}
-.clan-heading {
+.card {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  color: var(--npc-ink);
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--tile);
 }
-.clan-heading img {
-  display: block;
-  flex: 0 0 40px;
+.card > [data-slot="card-header"],
+.card > [data-slot="card-content"],
+.card > [data-slot="card-footer"] {
+  padding: 16px clamp(14px, 2.2vw, 22px);
+}
+.card > [data-slot="card-header"] {
+  border-bottom: 1px solid var(--rule);
+}
+.card > [data-slot="card-footer"] {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+}
+.battle-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.clan-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border: 1px solid var(--rule);
+  border-bottom-color: var(--npc-color);
+  border-radius: 8px;
+  background: var(--black);
+}
+.clan-mark img {
   object-fit: contain;
 }
 .route {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 4px 0 0;
 }
 .route li + li {
   margin-top: 8px;
@@ -393,9 +414,7 @@ h3 {
   color: var(--muted);
 }
 .route-link {
-  display: inline-block;
-  margin-top: 6px;
-  color: #9d2142;
+  color: var(--rocket);
   text-underline-offset: 3px;
 }
 .route-credit {
@@ -403,7 +422,6 @@ h3 {
 }
 .team {
   width: 100%;
-  margin-top: 14px;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -419,6 +437,8 @@ h3 {
   padding-left: 10px;
 }
 .team thead th {
+  border-top: 0;
+  padding-top: 0;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
@@ -447,14 +467,14 @@ h3 {
   color: var(--white);
 }
 .reward-card {
-  background: #251822;
+  background: var(--tile);
 }
 .reward-card h3 {
   margin-bottom: 18px;
 }
 .reward-card p + p {
   margin-top: 8px;
-  color: #e2c4d0;
+  color: var(--muted);
   font-size: 14px;
 }
 .reward-total {
@@ -487,7 +507,10 @@ h3 {
 }
 
 .dungeon-stage {
-  background: #f8ebe7;
+  background: var(--charcoal);
+}
+.dungeon-stage .battle-grid {
+  align-items: start;
 }
 .dungeon-stage .chapter-intro > p:first-child {
   margin: 0 auto 12px;
@@ -498,8 +521,8 @@ h3 {
 .dungeon-finish {
   padding: clamp(18px, 4vw, 28px);
   border: 1px solid var(--rule);
-  border-radius: 20px;
-  background: var(--white);
+  border-radius: 12px;
+  background: var(--tile);
 }
 .dungeon-brief {
   margin-bottom: 24px;
@@ -516,9 +539,6 @@ h3 {
 .dungeon-finish li + li {
   margin-top: 6px;
 }
-.dungeon-card .clan-heading {
-  margin-bottom: 8px;
-}
 .dungeon-location {
   margin-top: 6px;
   color: var(--muted);
@@ -532,7 +552,7 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 8px;
-  margin: 16px 0;
+  margin: 0 0 16px;
 }
 .dungeon-stats div {
   display: flex;
@@ -541,7 +561,7 @@ h3 {
   gap: 4px;
   padding: 8px;
   border-radius: 8px;
-  background: rgb(255 255 255 / 48%);
+  background: var(--charcoal);
 }
 .dungeon-stats dt,
 .dungeon-note {
@@ -552,17 +572,12 @@ h3 {
   margin: 0;
   font-weight: 700;
 }
-.dungeon-card > p + .dungeon-note,
+.dungeon-card p + .dungeon-note,
 .dungeon-pokemon + .dungeon-note {
   margin-top: 6px;
 }
-.dungeon-details {
-  margin-top: 14px;
-  border-top: 1px solid var(--rule);
-}
 .dungeon-details summary {
-  padding-block: 12px 2px;
-  color: var(--npc-ink);
+  color: var(--ink);
   font-weight: 600;
   cursor: pointer;
 }
@@ -589,7 +604,7 @@ h3 {
 .quest-footer {
   padding: 40px 0;
   background: var(--charcoal);
-  color: var(--footer-text);
+  color: var(--muted);
 }
 .footer-nav {
   display: grid;
@@ -598,7 +613,6 @@ h3 {
 }
 .footer-nav h2 {
   margin-bottom: 8px;
-  color: var(--white);
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: 0;
@@ -624,7 +638,7 @@ h3 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 24px;
-  border-top: 1px solid #614250;
+  border-top: 1px solid var(--rule);
   margin-top: 32px;
   padding-top: 20px;
 }
@@ -674,11 +688,11 @@ h3 {
   .hero-art::after {
     background: linear-gradient(
       180deg,
-      #110d1350,
+      #10101250,
       transparent 20%,
-      #110d1339 40%,
-      #110d13e0 67%,
-      #110d13 94%
+      #10101239 40%,
+      #101012e0 67%,
+      #101012 94%
     );
   }
   .hero-body {

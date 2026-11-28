@@ -1,38 +1,45 @@
 import { dungeons, meteorCave } from '../data/dungeons.js';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 function PokemonList({ names }) {
   return <ul className="dungeon-pokemon">{names.map((name) => <li key={name}>{name}</li>)}</ul>;
 }
 
 function DungeonCard({ dungeon }) {
-  const { id, name, color, entrance, coordinates, minutes, defeats, speedsters, tip, encounters, boss, bossTeam, unconfirmedSlots } = dungeon;
+  const { id, name, entrance, coordinates, minutes, defeats, speedsters, tip, encounters, boss, bossTeam, unconfirmedSlots } = dungeon;
 
   return (
-    <article className="battle-card dungeon-card" style={{ '--npc-color': color }} aria-labelledby={id} data-reveal>
-      <h3 className="clan-heading" id={id}>{name}</h3>
-      <p className="dungeon-location">{entrance} · Mt. Silver 150+ · <code>{coordinates}</code></p>
-      <dl className="dungeon-stats">
-        <div><dt>Tempo</dt><dd>{minutes === 75 ? '1h 15 min' : `${minutes} min`}</dd></div>
-        <div><dt>Pokémon a derrotar</dt><dd>{defeats}</dd></div>
-        <div><dt>NPC final</dt><dd>{boss}</dd></div>
-      </dl>
-      <p><strong>Speedster:</strong> {speedsters.join(' ou ')}</p>
-      {tip && <p className="dungeon-note">{tip}</p>}
-      <details className="dungeon-details">
-        <summary>Ver Pokémon e duelo final</summary>
-        <div className="dungeon-teams">
-          <div>
-            <h4>Pokémon encontrados</h4>
-            <PokemonList names={encounters} />
+    <Card className="dungeon-card" aria-labelledby={id} data-reveal>
+      <CardHeader>
+        <h3 id={id}>{name}</h3>
+        <p className="dungeon-location">{entrance} · Mt. Silver 150+ · <code>{coordinates}</code></p>
+      </CardHeader>
+      <CardContent>
+        <dl className="dungeon-stats">
+          <div><dt>Tempo</dt><dd>{minutes === 75 ? '1h 15 min' : `${minutes} min`}</dd></div>
+          <div><dt>Pokémon a derrotar</dt><dd>{defeats}</dd></div>
+          <div><dt>NPC final</dt><dd>{boss}</dd></div>
+        </dl>
+        <p><strong>Speedster:</strong> {speedsters.join(' ou ')}</p>
+        {tip && <p className="dungeon-note">{tip}</p>}
+      </CardContent>
+      <CardFooter>
+        <details className="dungeon-details">
+          <summary>Ver Pokémon e duelo final</summary>
+          <div className="dungeon-teams">
+            <div>
+              <h4>Pokémon encontrados</h4>
+              <PokemonList names={encounters} />
+            </div>
+            <div>
+              <h4>Time de {boss}</h4>
+              <PokemonList names={bossTeam} />
+              {unconfirmedSlots && <p className="dungeon-note">{unconfirmedSlots} Pokémon ainda não identificados.</p>}
+            </div>
           </div>
-          <div>
-            <h4>Time de {boss}</h4>
-            <PokemonList names={bossTeam} />
-            {unconfirmedSlots && <p className="dungeon-note">{unconfirmedSlots} Pokémon ainda não identificados.</p>}
-          </div>
-        </div>
-      </details>
-    </article>
+        </details>
+      </CardFooter>
+    </Card>
   );
 }
 
