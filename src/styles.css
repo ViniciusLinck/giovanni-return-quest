@@ -763,6 +763,13 @@ h3 {
 .quest-rewards {
   background: radial-gradient(ellipse at top, #351820, transparent 55%), var(--black);
 }
+.quest-rewards .chapter-intro p {
+  color: var(--ink);
+  line-height: 1.65;
+}
+.quest-rewards .route-credit a {
+  color: var(--ink);
+}
 .quest-rewards-mark {
   display: block;
   margin: 0 auto 20px;
@@ -770,9 +777,10 @@ h3 {
 .quest-rewards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
-  gap: 16px;
+  gap: clamp(20px, 3vw, 28px);
 }
 .quest-reward-card {
+  container-type: inline-size;
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 .quest-reward-card:hover {
@@ -782,7 +790,18 @@ h3 {
 .quest-reward-card > [data-slot="card-header"] {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+}
+.quest-reward-card > [data-slot] {
+  padding: 20px clamp(16px, 2vw, 24px);
+}
+.quest-reward-card h3 {
+  color: var(--white);
+  line-height: 1.35;
+}
+.quest-reward-card > [data-slot="card-content"] {
+  color: var(--ink);
+  line-height: 1.65;
 }
 .quest-reward-icon {
   display: grid;
@@ -796,18 +815,22 @@ h3 {
 }
 .quest-reward-details {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .quest-reward-details dt {
   color: var(--muted);
-  margin-bottom: 4px;
-  font-size: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
 }
 .quest-reward-details dd {
   margin: 0;
+}
+.quest-reward-details dd + dd {
+  margin-top: 4px;
 }
 .quest-reward-coins {
   color: #dce0ea;
@@ -815,6 +838,11 @@ h3 {
 }
 .quest-reward-coins[data-metal="Gold"] {
   color: #ffd279;
+}
+@container (max-width: 300px) {
+  .quest-reward-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .quest-card-list {
