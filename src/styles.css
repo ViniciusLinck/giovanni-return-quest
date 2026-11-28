@@ -866,15 +866,7 @@ h3 {
   border-radius: 12px;
   flex: 0 0 clamp(48px, 7vw, 66px);
   aspect-ratio: 1;
-  font-size: clamp(24px, 4vw, 36px);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .quest-reward-icon {
-    transition: transform 220ms var(--action-ease);
-  }
-  .quest-reward-card:hover .quest-reward-icon {
-    transform: translateY(-3px) rotate(-5deg);
-  }
+  color: var(--reward-metal);
 }
 @media (max-width: 480px) {
   .quest-rewards-banner {

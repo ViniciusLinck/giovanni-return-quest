@@ -1,40 +1,58 @@
+import {
+  Backpack,
+  BatteryCharging,
+  BriefcaseBusiness,
+  Coins,
+  ContactRound,
+  Dice5,
+  Feather,
+  Gift,
+  Image,
+  ScanLine,
+  Shirt,
+  Smartphone,
+  Sparkles,
+  Target,
+  Trophy,
+  Zap,
+} from 'lucide-react';
 import rocketMark from '../../assets/rocket-r.svg';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 const rewards = [
-  { name: 'Team Rocket Suitcase', icon: '💼', coins: 500, metal: 'Gold', cash: '50 KK', limit: 3,
+  { name: 'Team Rocket Suitcase', Icon: BriefcaseBusiness, coins: 500, metal: 'Gold', cash: '50 KK', limit: 3,
     description: 'Contém uma Mega Stone que concede um Pokémon T1H da função Velocista.' },
-  { name: 'Condensed Red Energy', icon: '🔋', coins: 50, metal: 'Gold',
+  { name: 'Condensed Red Energy', Icon: BatteryCharging, coins: 50, metal: 'Gold',
     description: 'Recupera 40 de Energia Vermelha.' },
-  { name: 'Loaded Dice', icon: '🎲', coins: 400, metal: 'Silver', cash: '50 KK', limit: 1,
+  { name: 'Loaded Dice', Icon: Dice5, coins: 400, metal: 'Silver', cash: '50 KK', limit: 1,
     description: 'Aumenta em 20% a chance de encontrar itens raros em Mystery Dungeons.' },
-  { name: 'Booster Energy', icon: '⚡', coins: 200, metal: 'Silver', cash: '20 KK', limit: 1,
+  { name: 'Booster Energy', Icon: Zap, coins: 200, metal: 'Silver', cash: '20 KK', limit: 1,
     description: 'Dispositivo da Equipe Rocket que aumenta o boost de um Pokémon de +70 para +80.' },
-  { name: 'Y-Teleport Upgrade (Tier 7)', icon: '🌀', coins: 200, metal: 'Silver', cash: '5 KK',
+  { name: 'Y-Teleport Upgrade (Tier 7)', Icon: ScanLine, coins: 200, metal: 'Silver', cash: '5 KK',
     description: 'Evolui o Y-Teleport do Tier 6 para o Tier 7.' },
-  { name: 'Y-Wing Upgrade (Tier 7)', icon: '🪽', coins: 200, metal: 'Silver', cash: '5 KK',
+  { name: 'Y-Wing Upgrade (Tier 7)', Icon: Feather, coins: 200, metal: 'Silver', cash: '5 KK',
     description: 'Evolui o Y-Wing do Tier 6 para o Tier 7.' },
 ];
 
 const completionRewards = [
-  { name: 'Police Rotom Phone', icon: '📱', description: 'Contém gravações policiais da investigação do caso Giovanni e permite refazer os desafios da investigação.' },
-  { name: 'Police Prize Box', icon: '🎁', description: 'Contém uma coleção de TMs da função Causador de Dano Explosivo.' },
-  { name: 'Team Rocket Survival Backpack', icon: '🎒', description: 'Uma mochila usada por Giovanni durante sua longa ausência.' },
-  { name: 'Rocket Boss Statue', icon: '🏆', description: 'Uma estátua em nome do jogador que completou a quest.' },
-  { name: 'Premier Ball Charm', icon: '🔴', description: 'Aumenta em 10% a chance de captura ao usar uma Premier Ball e desbloqueia um novo efeito de captura para ela.' },
-  { name: "Mewtwo’s Psychic Terrain Background Card", icon: '🖼️' },
-  { name: 'Traje Team Rocket Boss', icon: '👔' },
-  { name: '100 Gold Rocket Coins', icon: '🪙', description: 'Use para trocar por recompensas pós-quest.' },
-  { name: '40 KK de experiência azul', icon: '✨', description: 'Experiência para personagens abaixo do level 600.' },
-  { name: '20 KK de experiência vermelha', icon: '✨', description: 'Experiência para personagens a partir do level 600.' },
-  { name: 'Avatar Card - Giovanni & Mewtwo', icon: '🃏', description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
+  { name: 'Police Rotom Phone', Icon: Smartphone, description: 'Contém gravações policiais da investigação do caso Giovanni e permite refazer os desafios da investigação.' },
+  { name: 'Police Prize Box', Icon: Gift, description: 'Contém uma coleção de TMs da função Causador de Dano Explosivo.' },
+  { name: 'Team Rocket Survival Backpack', Icon: Backpack, description: 'Uma mochila usada por Giovanni durante sua longa ausência.' },
+  { name: 'Rocket Boss Statue', Icon: Trophy, description: 'Uma estátua em nome do jogador que completou a quest.' },
+  { name: 'Premier Ball Charm', Icon: Target, description: 'Aumenta em 10% a chance de captura ao usar uma Premier Ball e desbloqueia um novo efeito de captura para ela.' },
+  { name: "Mewtwo’s Psychic Terrain Background Card", Icon: Image },
+  { name: 'Traje Team Rocket Boss', Icon: Shirt },
+  { name: '100 Gold Rocket Coins', Icon: Coins, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: '40 KK de experiência azul', Icon: Sparkles, description: 'Experiência para personagens abaixo do level 600.' },
+  { name: '20 KK de experiência vermelha', Icon: Sparkles, description: 'Experiência para personagens a partir do level 600.' },
+  { name: 'Avatar Card - Giovanni & Mewtwo', Icon: ContactRound, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
 ];
 
 const extremeRewards = [
-  { name: "Giovanni’s Room Background Card", icon: '🖼️' },
-  { name: '100 Silver Rocket Coins', icon: '🪙', description: 'Use para trocar por recompensas pós-quest.' },
-  { name: '50 Gold Rocket Coins', icon: '🪙', description: 'Use para trocar por recompensas pós-quest.' },
-  { name: 'Avatar Card - Giovanni & Mewtwo', icon: '🃏', description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
+  { name: "Giovanni’s Room Background Card", Icon: Image },
+  { name: '100 Silver Rocket Coins', Icon: Coins, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: '50 Gold Rocket Coins', Icon: Coins, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: 'Avatar Card - Giovanni & Mewtwo', Icon: ContactRound, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
 ];
 
 function EarnedRewardGroup({ title, id, items, note }) {
@@ -43,10 +61,10 @@ function EarnedRewardGroup({ title, id, items, note }) {
       <h3 id={id} className="quest-reward-group-title">{title}</h3>
       {note && <p className="earned-rewards-note">{note}</p>}
       <div className="quest-rewards-grid">
-        {items.map(({ name, icon, description }) => (
+        {items.map(({ name, Icon, description }) => (
           <Card key={name} className="quest-reward-card earned-reward-card" data-reveal>
             <CardHeader>
-              <span className="quest-reward-icon" aria-hidden="true">{icon}</span>
+              <span className="quest-reward-icon" aria-hidden="true"><Icon size={24} /></span>
               <h4>{name}</h4>
             </CardHeader>
             {description && <CardContent><p>{description}</p></CardContent>}
@@ -58,12 +76,12 @@ function EarnedRewardGroup({ title, id, items, note }) {
 }
 
 function RewardCard({ reward }) {
-  const { name, icon, coins, metal, cash, limit, description } = reward;
+  const { name, Icon, coins, metal, cash, limit, description } = reward;
 
   return (
     <Card className="quest-reward-card" data-reveal>
       <CardHeader>
-        <span className="quest-reward-icon" aria-hidden="true">{icon}</span>
+        <span className="quest-reward-icon" aria-hidden="true"><Icon size={24} /></span>
         <h4>{name}</h4>
       </CardHeader>
       <CardContent><p>{description}</p></CardContent>
