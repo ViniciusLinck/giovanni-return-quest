@@ -3,6 +3,7 @@ import giovanniFooter from '../assets/giovanni-footer.png';
 import { Battles } from './components/Battles.jsx';
 import { Dungeons } from './components/Dungeons.jsx';
 import { Hero } from './components/Hero.jsx';
+import { JohtoLeague } from './components/JohtoLeague.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { SiteHeader } from './components/SiteHeader.jsx';
 import { trailerUrl } from './links.js';
@@ -74,7 +75,7 @@ function Closing() {
       <div className="container">
         <nav className="footer-nav" aria-label="Navegação do rodapé">
           <div><h2>Quest</h2><a href="#preparacao">Primeiros passos</a><a href="#duelos">NPCs para duelar</a></div>
-          <div><h2>Progresso</h2><a href="#recompensas">Recompensas</a><a href="#silver">Encontre Silver</a><a href="#parte-2">Parte 2 · Dungeons</a></div>
+          <div><h2>Progresso</h2><a href="#recompensas">Recompensas</a><a href="#silver">Encontre Silver</a><a href="#parte-2">Parte 2 · Dungeons</a><a href="#parte-3">Parte 3 · Liga de Johto</a></div>
           <div><h2>PokeXGames</h2><a href="#equipe">Equipe Rocket</a><a href={trailerUrl} target="_blank" rel="noreferrer">Trailer oficial ↗</a></div>
         </nav>
         <div className="footer-base">
@@ -112,6 +113,7 @@ export function App() {
           <NextSteps />
         </section>
         <Dungeons />
+        <JohtoLeague />
       </main>
       <Closing />
     </div>

@@ -595,6 +595,7 @@ h3 {
   margin-top: 24px;
 }
 .dungeon-brief ul,
+.dungeon-brief ol,
 .dungeon-finish ol {
   margin: 16px 0 0;
   padding-left: 22px;
@@ -693,6 +694,29 @@ h3 {
 .dungeon-pokemon li {
   border-top: 1px solid var(--rule);
   padding: 6px 0;
+}
+
+.quest-next {
+  margin-top: 20px;
+}
+.league-intro {
+  margin-top: clamp(36px, 6vw, 60px);
+}
+.league-card h4 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.league-team {
+  table-layout: fixed;
+}
+.league-team tr > :last-child {
+  width: 50%;
+}
+.league-team tbody th {
+  vertical-align: middle;
+}
+.league-prizes {
+  margin-top: 12px;
 }
 
 @container (max-width: 360px) {

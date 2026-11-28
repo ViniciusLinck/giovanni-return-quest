@@ -112,6 +112,7 @@ export function Dungeons() {
             <li>Depois de completar as quatro dungeons, encontre Silver na Meteor Cave e fale com ele.</li>
             <li>Após a cena, teletransporte-se para Goldenrod e fale com Looker no segundo andar da delegacia.</li>
           </ol>
+          <a className="pill pill-dark quest-next" href="#parte-3">Ver a Parte 3</a>
         </section>
         <p className="route-credit">
           Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>
