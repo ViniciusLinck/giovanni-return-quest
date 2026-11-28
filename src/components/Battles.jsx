@@ -1,7 +1,7 @@
 import { npcs } from '../data/npcs.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
-import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
+import { Card, CardContent, CardHeader } from './ui/card.jsx';
 
 const clanIcons = import.meta.glob('../../assets/clans/*.png', {
   eager: true,
@@ -19,8 +19,10 @@ function BattleCard({ npc }) {
         <span className="clan-mark">
           <img src={clanIcons[`../../assets/clans/${clan}.png`]} alt="" width="32" height="32" loading="lazy" />
         </span>
-        <div>
-          <h3 id={titleId}>{npc.name}</h3>
+        <h3 id={titleId}>{npc.name}</h3>
+      </CardHeader>
+      <CardContent className="battle-body">
+        <div className="battle-route">
           <ul className="route">
             {npc.route.map(({ coordinates, instruction }) => (
               <li key={coordinates}>
@@ -29,9 +31,12 @@ function BattleCard({ npc }) {
               </li>
             ))}
           </ul>
+          {npc.screenshot && (
+            <a className="route-link" href={npc.screenshot} target="_blank" rel="noreferrer">
+              Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
+            </a>
+          )}
         </div>
-      </CardHeader>
-      <CardContent>
         <table className="team" aria-labelledby={titleId}>
           <thead><tr><th scope="col">Pokémon</th><th scope="col">Tipo de ataque</th></tr></thead>
           <tbody>
@@ -44,13 +49,6 @@ function BattleCard({ npc }) {
           </tbody>
         </table>
       </CardContent>
-      {npc.screenshot && (
-        <CardFooter>
-          <a className="route-link" href={npc.screenshot} target="_blank" rel="noreferrer">
-            Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
-          </a>
-        </CardFooter>
-      )}
     </Card>
   );
 }
@@ -62,7 +60,7 @@ export function Battles() {
         <h2 id="duelos-titulo">NPCs para duelar</h2>
         <p>Confira as coordenadas, como chegar e os tipos de ataque dos Pokémon de cada NPC.</p>
       </div>
-      <div className="battle-grid">
+      <div className="battle-grid npc-grid">
         {npcs.map((npc) => <BattleCard key={npc.name} npc={npc} />)}
       </div>
       <p className="route-credit">

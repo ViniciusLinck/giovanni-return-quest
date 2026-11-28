@@ -407,8 +407,33 @@ h3 {
 }
 .battle-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
+}
+.battle-route {
+  padding-bottom: 16px;
+}
+.battle-route .route {
+  margin-top: 0;
+}
+.battle-route .route-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+/* Each pair shares the height of its header, route and team. */
+@media (min-width: 601px) {
+  .battle-card,
+  .battle-body {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .npc-grid > .battle-card {
+    grid-row: span 3;
+  }
+  .battle-body {
+    grid-row: span 2;
+  }
 }
 .clan-mark {
   display: grid;
