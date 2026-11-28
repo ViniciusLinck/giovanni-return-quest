@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import giovanniFooter from '../assets/giovanni-footer.png';
 import { Battles } from './components/Battles.jsx';
+import { Dungeons } from './components/Dungeons.jsx';
 import { Hero } from './components/Hero.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { trailerUrl } from './links.js';
@@ -59,7 +60,7 @@ function NextSteps() {
           <li>Depois das cenas, vá ao Mt. Silver.</li>
           <li>Fale com Silver do lado de fora do Mt. Silver para seguir para a segunda parte.</li>
         </ol>
-        <a className="pill pill-dark" href="#duelos">Consultar os NPCs</a>
+        <a className="pill pill-dark" href="#parte-2">Ver a Parte 2</a>
       </div>
     </section>
   );
@@ -71,7 +72,7 @@ function Closing() {
       <div className="container">
         <nav className="footer-nav" aria-label="Navegação do rodapé">
           <div><h2>Quest</h2><a href="#preparacao">Primeiros passos</a><a href="#duelos">NPCs para duelar</a></div>
-          <div><h2>Progresso</h2><a href="#recompensas">Recompensas</a><a href="#silver">Encontre Silver</a></div>
+          <div><h2>Progresso</h2><a href="#recompensas">Recompensas</a><a href="#silver">Encontre Silver</a><a href="#parte-2">Parte 2 · Dungeons</a></div>
           <div><h2>PokeXGames</h2><a href="#equipe">Equipe Rocket</a><a href={trailerUrl} target="_blank" rel="noreferrer">Trailer oficial ↗</a></div>
         </nav>
         <div className="footer-base">
@@ -89,7 +90,12 @@ function Closing() {
 
 export function App() {
   const page = useRef(null);
-  useLayoutEffect(() => animatePage(page.current), []);
+  useLayoutEffect(() => {
+    const cleanUpMotion = animatePage(page.current);
+    const sectionId = window.location.hash.slice(1);
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
+    return cleanUpMotion;
+  }, []);
 
   return (
     <div ref={page}>
@@ -100,6 +106,7 @@ export function App() {
         <Battles />
         <Rewards />
         <NextSteps />
+        <Dungeons />
       </main>
       <Closing />
     </div>

@@ -17,7 +17,10 @@ export function Hero() {
           <a href="#preparacao">Primeiros passos</a>
           <a href="#recompensas">Recompensas</a>
         </div>
-        <a className="pill pill-light" href="#duelos">Ver os NPCs</a>
+        <div className="hero-nav-actions">
+          <a className="pill pill-outline" href="#duelos">Ver os NPCs</a>
+          <a className="pill pill-light" href="#parte-2">Parte 2</a>
+        </div>
       </nav>
       <div className="hero-body container">
         <div className="hero-copy">

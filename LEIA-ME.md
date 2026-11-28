@@ -1,6 +1,6 @@
 # Giovanni’s Return Quest
 
-Guia da comunidade para a primeira parte da quest no PokeXGames. A página reúne as rotas, os times dos dez NPCs, as recompensas e as instruções para encontrar Silver.
+Guia da comunidade para as duas primeiras partes da quest no PokeXGames. A página reúne os dez duelos, as recompensas e as quatro dungeons do Mt. Silver.
 
 ## Abrir a página
 
@@ -25,6 +25,7 @@ O build fica na pasta `dist/`. O segundo comando serve essa versão para confer�
 ## Editar o guia
 
 - Edite `src/data/npcs.js` para atualizar coordenadas, instruções de acesso, Pokémon ou tipos de ataque.
+- Edite `src/data/dungeons.js` para atualizar as entradas, os objetivos e os times dos duelos finais da Parte 2.
 - As imagens e fontes ficam na pasta `assets/`.
 - Os ícones usados nos duelos ficam em `assets/pokemon/` e vieram da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), incluindo o [ícone de Mega Houndoom](https://wiki.pokexgames.com/index.php/Mega_Houndoom).
 - Os links dos prints e do trailer levam ao Lightshot e ao YouTube.
