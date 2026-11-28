@@ -16,8 +16,10 @@ function DungeonLocation({ entrance, coordinates }) {
   return (
     <div className="dungeon-location">
       <PokemonEntry name={entrance} />
-      <span>Mt. Silver 150+</span>
-      <CopyCoordinates coordinates={coordinates} />
+      <div className="dungeon-address">
+        <span>Mt. Silver 150+</span>
+        <CopyCoordinates coordinates={coordinates} />
+      </div>
     </div>
   );
 }
