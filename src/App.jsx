@@ -81,6 +81,11 @@ function Closing() {
           <div><h2>Quest</h2><a href="#preparacao">Primeiros passos</a><a href="#duelos">NPCs para duelar</a></div>
           <div><h2>Progresso</h2><a href="#recompensas">Recompensas</a><a href="#silver">Encontre Silver</a><a href="#parte-2">Parte 2 · Dungeons</a><a href="#parte-3">Parte 3 · Liga de Johto</a><a href="#parte-4">Parte 4 · Celebi</a><a href="#parte-5">Parte 5 · Nave Rocket</a><a href="#parte-6">Parte 6 · Quartel-General</a></div>
           <div><h2>PokeXGames</h2><a href="#equipe">Equipe Rocket</a><a href={trailerUrl} target="_blank" rel="noreferrer">Trailer oficial ↗</a></div>
+          <div>
+            <h2>Créditos</h2>
+            <a href="https://www.twitch.tv/massroon" target="_blank" rel="noreferrer">MassRoon · Twitch ↗</a>
+            <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal" target="_blank" rel="noreferrer">Wiki PokeXGames ↗</a>
+          </div>
         </nav>
         <div className="footer-base">
           <span>Giovanni’s Return Quest · Guia da comunidade</span>
