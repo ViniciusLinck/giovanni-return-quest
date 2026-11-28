@@ -327,96 +327,18 @@ h3 {
   text-align: center;
   margin-bottom: clamp(32px, 6vw, 76px);
 }
-.rocket-carousel {
-  position: relative;
-  margin-inline: auto;
-  max-width: 900px;
-}
-.rocket-team {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  padding-inline: clamp(24px, 6vw, 84px);
-}
-.rocket-team figure:not([data-featured]) {
-  opacity: 0.48;
+.rocket-fan .cf-card {
+  --cf-card-border: #fba1b342;
+  background: radial-gradient(ellipse at 50% 20%, #492436, #20141e 72%);
 }
 
-.team-portrait {
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  grid-template-rows: minmax(0, 1fr);
-  height: clamp(155px, 26vw, 322px);
-}
-.team-portrait img {
-  display: block;
-  max-height: 100%;
-  max-width: 100%;
-}
-[data-featured] .team-portrait {
-  height: clamp(230px, 37vw, 455px);
-}
-.carousel-current {
-  margin-top: 16px;
-  color: var(--white);
-  font-size: 18px;
-  text-align: center;
-}
-.carousel-arrow,
-.carousel-choice {
-  border: 1px solid #ffffff43;
-  border-radius: 9999px;
-  background: #ffffff10;
-  color: var(--white);
-  cursor: pointer;
-  font: inherit;
-  transition:
-    opacity 300ms var(--action-ease),
-    background-color 300ms var(--action-ease),
-    color 300ms var(--action-ease),
-    box-shadow 200ms var(--focus-ease);
-}
-.carousel-arrow:focus-visible,
-.carousel-choice:focus-visible {
-  outline: 2px solid var(--white);
-  outline-offset: 3px;
-}
-.carousel-arrow:hover,
-.carousel-choice:hover {
-  background: #ffffff24;
-}
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  font-size: 21px;
-}
-.carousel-prev {
-  left: 0;
-}
-.carousel-next {
-  right: 0;
-}
-.carousel-choices {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-}
-.carousel-choice {
-  min-height: 40px;
-  padding: 6px 16px;
-  font-size: 14px;
-}
-.carousel-choice[aria-pressed="true"] {
-  background: var(--white);
-  color: var(--ink);
+.rocket-fan .cf-img {
+  inset: auto auto 8% 50%;
+  width: auto;
+  height: auto;
+  max-width: 86%;
+  max-height: 84%;
+  transform: translateX(-50%);
 }
 
 .battle-grid {
@@ -656,15 +578,6 @@ h3 {
   .reward-grid,
   .next-steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .rocket-team {
-    padding-inline: 15px;
-  }
-  .carousel-arrow {
-    background: #110d13d9;
-  }
-  .carousel-choice {
-    padding-inline: 12px;
   }
   .next-steps img {
     max-width: 360px;
