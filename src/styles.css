@@ -812,16 +812,8 @@ h3 {
   margin-top: clamp(48px, 7vw, 80px);
 }
 .quest-coin {
-  display: grid;
-  flex: 0 0 32px;
-  height: 32px;
-  place-items: center;
-  border: 3px double currentColor;
-  border-radius: 50%;
-  color: var(--reward-metal);
-  background: var(--charcoal);
-  font: 700 15px/1 var(--body-font);
-  -webkit-text-stroke: 0;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
 }
 .quest-rewards-grid {
   display: grid;
@@ -867,6 +859,10 @@ h3 {
   flex: 0 0 clamp(48px, 7vw, 66px);
   aspect-ratio: 1;
   color: var(--reward-metal);
+}
+.quest-reward-icon img {
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 @media (max-width: 480px) {
   .quest-rewards-banner {
