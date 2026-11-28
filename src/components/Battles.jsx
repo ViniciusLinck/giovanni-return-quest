@@ -1,5 +1,11 @@
 import { npcs } from '../data/npcs.js';
 
+const clanIcons = import.meta.glob('../../assets/clans/*.png', {
+  eager: true,
+  import: 'default',
+  query: '?url&no-inline',
+});
+
 const sprites = import.meta.glob('../../assets/pokemon/*.png', {
   eager: true,
   import: 'default',
@@ -7,11 +13,15 @@ const sprites = import.meta.glob('../../assets/pokemon/*.png', {
 });
 
 function BattleCard({ npc }) {
-  const titleId = `npc-${npc.name.toLowerCase()}`;
+  const clan = npc.name.toLowerCase();
+  const titleId = `npc-${clan}`;
 
   return (
     <article className="battle-card" style={{ '--npc-color': npc.color }} data-reveal>
-      <h3 id={titleId}>{npc.name}</h3>
+      <h3 className="clan-heading" id={titleId}>
+        <img src={clanIcons[`../../assets/clans/${clan}.png`]} alt="" width="40" height="40" loading="lazy" />
+        {npc.name}
+      </h3>
       <ul className="route">
         {npc.route.map(({ coordinates, instruction }) => (
           <li key={coordinates}>
@@ -56,8 +66,10 @@ export function Battles() {
         {npcs.map((npc) => <BattleCard key={npc.name} npc={npc} />)}
       </div>
       <p className="route-credit">
-        Rotas compartilhadas por @MassRoon. Ícones da{' '}
-        <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>.
+        Rotas compartilhadas por @MassRoon. Ícones da Wiki PokeXGames:{' '}
+        <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Pokémon</a>
+        {' e '}
+        <a href="https://wiki.pokexgames.com/Outland_Main">clãs</a>.
       </p>
     </section>
   );

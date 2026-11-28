@@ -76,6 +76,10 @@ function Closing() {
         </nav>
         <div className="footer-base">
           <span>Giovanni’s Return Quest · Guia da comunidade</span>
+          <span>
+            Desenvolvido por{' '}
+            <a href="https://github.com/ViniciusLinck">Vinícius Linck</a>
+          </span>
           <a href="#inicio">Voltar ao início ↑</a>
         </div>
       </div>

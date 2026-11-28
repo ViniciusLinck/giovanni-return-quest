@@ -351,9 +351,17 @@ h3 {
   background-color: color-mix(in srgb, var(--npc-color) 14%, var(--white));
   border-top: 4px solid var(--npc-color);
 }
-.battle-card h3 {
+.clan-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 16px;
   color: var(--npc-ink);
+}
+.clan-heading img {
+  display: block;
+  flex: 0 0 40px;
+  object-fit: contain;
 }
 .route {
   list-style: none;
