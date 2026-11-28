@@ -19,6 +19,9 @@ const rewards = [
   { name: 'Extremo', coins: 3 },
 ];
 
+// Dez NPCs, uma vitória contada por NPC: o total de coins é o valor por vitória vezes as vitórias.
+const COUNTED_WINS = 10;
+
 function Preparation() {
   return (
     <section className="chapter" id="preparacao" aria-labelledby="preparacao-titulo">
@@ -57,7 +60,7 @@ function Rewards() {
             <article className="reward-card" key={name}>
               <h3>{name}</h3>
               <p className="reward-total">
-                <strong>{coins * 10}</strong> coins
+                <strong>{coins * COUNTED_WINS}</strong> coins
               </p>
               <p>10KK de XP no total</p>
               <p>

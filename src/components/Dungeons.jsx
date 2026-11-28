@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { dungeons, meteorCave } from '../data/dungeons.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
+import { formatMinutes } from '../lib/format.js';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 function PokemonList({ names }) {
@@ -75,7 +76,7 @@ function DungeonCard({ dungeon }) {
         <dl className="dungeon-stats">
           <div>
             <dt>Tempo</dt>
-            <dd>{minutes === 75 ? '1h 15 min' : `${minutes} min`}</dd>
+            <dd>{formatMinutes(minutes)}</dd>
           </div>
           <div>
             <dt>Pokémon a derrotar</dt>
