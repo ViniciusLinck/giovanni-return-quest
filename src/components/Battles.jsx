@@ -12,13 +12,17 @@ const clanIcons = import.meta.glob('../../assets/clans/*.png', {
 function BattleCard({ npc }) {
   const clan = npc.name.toLowerCase();
   const titleId = `npc-${clan}`;
+  // Nem todo clã tem PNG em assets/clans; sem a guarda, o card renderiza um img sem src.
+  const clanIcon = clanIcons[`../../assets/clans/${clan}.png`];
 
   return (
     <Card className="battle-card" style={{ '--npc-color': npc.color }} aria-labelledby={titleId} data-reveal>
       <CardHeader className="battle-heading">
-        <span className="clan-mark">
-          <img src={clanIcons[`../../assets/clans/${clan}.png`]} alt="" width="32" height="32" loading="lazy" />
-        </span>
+        {clanIcon && (
+          <span className="clan-mark">
+            <img src={clanIcon} alt="" width="32" height="32" loading="lazy" />
+          </span>
+        )}
         <h3 id={titleId}>{npc.name}</h3>
       </CardHeader>
       <CardContent className="battle-body">

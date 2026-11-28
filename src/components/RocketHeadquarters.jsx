@@ -11,8 +11,8 @@ function TeamCard({ name, team }) {
       </CardHeader>
       <CardContent>
         <ul className="dungeon-pokemon">
-          {team.map((pokemon) => (
-            <li key={pokemon}>
+          {team.map((pokemon, index) => (
+            <li key={index}>
               <PokemonEntry name={pokemon} />
             </li>
           ))}

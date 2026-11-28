@@ -7,8 +7,8 @@ import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 function PokemonList({ names }) {
   return (
     <ul className="dungeon-pokemon">
-      {names.map((name) => (
-        <li key={name}>
+      {names.map((name, index) => (
+        <li key={index}>
           <PokemonEntry name={name} />
         </li>
       ))}

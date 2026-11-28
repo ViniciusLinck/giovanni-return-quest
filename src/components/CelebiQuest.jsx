@@ -20,8 +20,8 @@ function CelebiRoute() {
             </CardHeader>
             <CardContent>
               <ul className="quest-rules">
-                {steps.map((step) => (
-                  <li key={step}>{step}</li>
+                {steps.map((step, index) => (
+                  <li key={index}>{step}</li>
                 ))}
               </ul>
             </CardContent>
