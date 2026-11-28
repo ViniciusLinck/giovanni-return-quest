@@ -62,6 +62,7 @@ export function JohtoLeague() {
       <section className="dungeon-finish" id="recompensas-parte-3" aria-labelledby="recompensas-parte-3-titulo" data-reveal>
         <h3 id="recompensas-parte-3-titulo">Recompensas da Liga</h3>
         <p className="league-prizes"><strong>5KK de XP</strong> e Radio Tapes <strong>28, 29, 26 e 27</strong>.</p>
+        <a className="pill pill-dark quest-next" href="#parte-4">Ver a Parte 4</a>
       </section>
       <p className="route-credit">
           Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>,

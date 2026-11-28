@@ -17,6 +17,7 @@ export function SiteHeader() {
           <a href="#parte-1">Parte 1</a>
           <a href="#parte-2">Parte 2</a>
           <a href="#parte-3">Parte 3</a>
+          <a href="#parte-4">Parte 4</a>
         </div>
       </nav>
     </header>

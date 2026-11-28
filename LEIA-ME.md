@@ -1,6 +1,6 @@
 # Giovanni’s Return Quest
 
-Guia da comunidade para as três primeiras partes da quest no PokeXGames. A página reúne os dez duelos iniciais, as quatro dungeons do Mt. Silver e os duelos da Liga de Johto.
+Guia da comunidade para as quatro primeiras partes da quest no PokeXGames. A página reúne os dez duelos iniciais, as dungeons do Mt. Silver, a Liga de Johto e a rota do Celebi.
 
 ## Abrir a página
 
@@ -27,6 +27,7 @@ O build fica na pasta `dist/`. O segundo comando serve essa versão para confer�
 - Edite `src/data/npcs.js` para atualizar coordenadas, instruções de acesso, Pokémon ou tipos de ataque.
 - Edite `src/data/dungeons.js` para atualizar as entradas, os objetivos e os times dos duelos finais da Parte 2.
 - Edite `src/data/league.js` para atualizar os confrontos da Parte 3 na ordem em que aparecem.
+- Edite `src/data/celebi-quest.js` para atualizar a rota e os andares da Parte 4.
 - As imagens e fontes ficam na pasta `assets/`.
 - Os ícones de Pokémon ficam em `assets/pokemon/`. As fontes são a [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon) e o [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/gen5-shiny/) para algumas formas Shiny da Parte 2.
 - Os cards de NPCs e dungeons usam uma adaptação em CSS do [Card do shadcn, listado no 21st.dev](https://21st.dev/@shadcn/components/card).
