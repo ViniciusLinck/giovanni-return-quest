@@ -6,7 +6,7 @@ export const npcs = [
     team: [
       ['Alolan Marowak', 'Fogo / Sombrio', 'alolan-marowak'],
       ['Mega Houndoom', 'Fogo', 'mega-houndoom'],
-      ['Hisuian Arcanine', 'Fantasma', 'hisuian-arcanine'],
+      ['Hisuian Arcanine', 'Fogo', 'hisuian-arcanine'],
     ],
   },
   {
