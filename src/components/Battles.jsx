@@ -4,7 +4,7 @@ function BattleCard({ npc }) {
   const titleId = `npc-${npc.name.toLowerCase()}`;
 
   return (
-    <article className="battle-card" style={{ '--clan': npc.color }}>
+    <article className="battle-card">
       <h3 id={titleId}>{npc.name}</h3>
       <ul className="route">
         {npc.route.map(({ coordinates, instruction }) => (

@@ -1,55 +1,32 @@
-const portraits = import.meta.glob('../../assets/*-hero.png', {
-  eager: true,
-  import: 'default',
-});
-
-function portraitFor(name) {
-  return portraits[`../../assets/${name.toLowerCase()}-hero.png`];
-}
-
-function RocketPanel({ side, names }) {
-  return (
-    <div className={`rocket-panel rocket-panel--${side}`}>
-      {names.map((name) => (
-        <figure className="operative" key={name}>
-          <img src={portraitFor(name)} alt="" />
-          <figcaption>{name}</figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
+import giovanni from '../../assets/giovanni-hero.png';
+import { trailerUrl } from '../links.js';
 
 export function Hero() {
   return (
-    <div className="top">
+    <header className="hero" id="inicio">
       <a className="skip-link" href="#conteudo">Ir para o guia</a>
-      <nav className="nav" aria-label="Navegação principal">
-        <span className="nav-label">Guia da comunidade</span>
+      <div className="hero-art" aria-hidden="true">
+        <img src={giovanni} alt="" width="736" height="1308" fetchPriority="high" />
+      </div>
+      <nav className="site-nav container" aria-label="Navegação principal">
         <a className="mark" href="#inicio" aria-label="Equipe Rocket, início">R</a>
-        <a className="pill primary" href="#duelos">Ver NPCs ↓</a>
+        <div className="nav-links">
+          <a href="#preparacao">Primeiros passos</a>
+          <a href="#recompensas">Recompensas</a>
+        </div>
+        <a className="pill pill-light" href="#duelos">Ver os NPCs</a>
       </nav>
-      <header className="hero">
-        <p className="eyebrow">PokeXGames · Johto</p>
-        <div className="title-frame">
-          <h1>Giovanni’s <span>Return Quest</span></h1>
+      <div className="hero-body container">
+        <div className="hero-copy">
+          <p className="hero-context">PokeXGames · Johto</p>
+          <h1>Giovanni’s<br />Return Quest</h1>
+          <p className="hero-summary">Encontre os dez NPCs, prepare seu time e recupere as 30 Strange Balls.</p>
+          <div className="actions">
+            <a className="pill pill-light" href="#preparacao">Começar a quest</a>
+            <a className="pill pill-outline" href={trailerUrl} target="_blank" rel="noreferrer">Ver trailer</a>
+          </div>
         </div>
-        <p className="hero-copy">Encontre os dez NPCs, prepare seu time e recupere as 30 Strange Balls.</p>
-        <div className="rocket-stage" role="group" aria-label="Equipe Rocket">
-          <RocketPanel side="left" names={['Jessie', 'Petrel', 'Athena']} />
-          <a className="rocket-panel rocket-boss" href="#chefao">
-            <img src={portraitFor('Giovanni')} alt="" fetchPriority="high" />
-            <span>Giovanni</span>
-          </a>
-          <RocketPanel side="right" names={['Apollo', 'Proton', 'James']} />
-        </div>
-        <div className="hero-links">
-          <a className="pill primary" href="#preparacao">Começar a quest ↓</a>
-          <a className="pill" href="https://www.youtube.com/watch?v=qQC2CGjAbgc" target="_blank" rel="noreferrer">
-            Trailer oficial ↗
-          </a>
-        </div>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }
