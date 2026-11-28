@@ -800,6 +800,17 @@ h3 {
   gap: 12px;
   margin-bottom: 20px;
 }
+.earned-rewards-note {
+  color: var(--ink);
+  line-height: 1.6;
+  margin: -4px 0 20px;
+}
+.earned-reward-card > [data-slot="card-header"]:last-child {
+  border-bottom: 0;
+}
+.quest-reward-exchange-title {
+  margin-top: clamp(48px, 7vw, 80px);
+}
 .quest-coin {
   display: grid;
   flex: 0 0 32px;
