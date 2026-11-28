@@ -1,6 +1,6 @@
 # Giovanni’s Return Quest
 
-Guia da comunidade para as quatro primeiras partes da quest no PokeXGames. A página reúne os dez duelos iniciais, as dungeons do Mt. Silver, a Liga de Johto e a rota do Celebi.
+Guia da comunidade para as cinco primeiras partes da quest no PokeXGames. A página reúne os dez duelos iniciais, as dungeons do Mt. Silver, a Liga de Johto, a rota do Celebi e a batalha na nave Rocket.
 
 ## Abrir a página
 

@@ -86,6 +86,7 @@ export function CelebiQuest() {
             <li><strong>Boss:</strong> elemento e dano neutros.</li>
             <li>Você pode usar Berry e Food.</li>
           </ul>
+          <a className="pill pill-dark quest-next" href="#parte-5">Ver a Parte 5</a>
         </section>
         <p className="route-credit">Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>.</p>
       </div>

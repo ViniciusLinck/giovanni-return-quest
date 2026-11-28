@@ -699,6 +699,12 @@ h3 {
 .quest-next {
   margin-top: 20px;
 }
+.airship-mechanics {
+  margin-top: 24px;
+}
+.airship-pokemon {
+  margin-top: 16px;
+}
 .league-intro {
   margin-top: clamp(36px, 6vw, 60px);
 }
@@ -832,7 +838,7 @@ h3 {
   .nav-parts {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5px;
   }
   .nav-parts a {
