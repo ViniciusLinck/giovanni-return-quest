@@ -1,7 +1,7 @@
 export const npcs = [
   {
     name: 'Volcanic',
-    color: '#ff8c71',
+    color: '#e33743',
     route: [{ coordinates: '3132, 30306, 11' }],
     team: [
       ['Alolan Marowak', 'Fogo / Sombrio', 'alolan-marowak'],

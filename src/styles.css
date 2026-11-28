@@ -23,7 +23,8 @@
   --charcoal: #251822;
   --footer-text: #e2c4d0;
   --rocket: #9d2142;
-  --heading: "Pokemon Solid", Roboto, sans-serif;
+  --body-font: Roboto, Arial, sans-serif;
+  --heading: "Pokemon Solid", var(--body-font);
   --action-ease: cubic-bezier(0.15, 0.5, 0.5, 1);
   --focus-ease: cubic-bezier(0.4, 0.3, 0.8, 0.6);
 }
@@ -40,10 +41,13 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font:
-    400 16px/1.5 Roboto,
-    Arial,
-    sans-serif;
+  font: 400 16px/1.5 var(--body-font);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 a {
   color: inherit;
@@ -63,6 +67,7 @@ p,
 figure {
   margin: 0;
 }
+h1,
 h2,
 h3 {
   font-family: var(--heading);
@@ -211,10 +216,8 @@ h3 {
   margin-bottom: 20px;
 }
 .hero h1 {
-  font:
-    400 clamp(51px, 6.1vw, 88px)/1.02 "Pokemon Solid",
-    Roboto,
-    sans-serif;
+  font-size: clamp(51px, 6.1vw, 88px);
+  line-height: 1.02;
   letter-spacing: 0.01em;
 }
 .hero-summary {
@@ -301,8 +304,7 @@ h3 {
   border-radius: 20px;
   padding: 24px;
 }
-.mission-stats li,
-.battle-card {
+.mission-stats li {
   background: var(--tile);
 }
 .mission-stats strong,
@@ -344,8 +346,14 @@ h3 {
 .battle-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.battle-card {
+  --npc-ink: color-mix(in srgb, var(--npc-color) 36%, var(--ink));
+  background-color: color-mix(in srgb, var(--npc-color) 14%, var(--white));
+  border-top: 4px solid var(--npc-color);
+}
 .battle-card h3 {
   margin-bottom: 16px;
+  color: var(--npc-ink);
 }
 .route {
   list-style: none;
@@ -356,9 +364,7 @@ h3 {
   margin-top: 8px;
 }
 .route code {
-  font:
-    600 15px/1.5 Roboto,
-    sans-serif;
+  font: 600 15px/1.5 var(--body-font);
   font-variant-numeric: tabular-nums;
 }
 .route p,
