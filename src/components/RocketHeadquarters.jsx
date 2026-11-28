@@ -85,6 +85,7 @@ export function RocketHeadquarters() {
         <div className="dungeon-finish" data-reveal>
           <h3>Recompensa</h3>
           <p className="quest-card-detail">Após vencer, você recebe os cards de Jessie e James.</p>
+          <a className="pill pill-dark quest-next" href="#recompensas-quest">Ver recompensas da quest</a>
         </div>
         <p className="route-credit">
           Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>

@@ -10,7 +10,7 @@ export function SiteHeader() {
         </a>
         <div className="nav-links">
           <a href="#preparacao">Primeiros passos</a>
-          <a href="#recompensas">Recompensas</a>
+          <a href="#recompensas-quest">Recompensas</a>
           <a href="#duelos">NPCs</a>
         </div>
         <div className="nav-parts">

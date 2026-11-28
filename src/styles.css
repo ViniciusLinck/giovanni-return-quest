@@ -725,6 +725,63 @@ h3 {
   margin-top: 12px;
 }
 
+.quest-rewards {
+  background: radial-gradient(ellipse at top, #351820, transparent 55%), var(--black);
+}
+.quest-rewards-mark {
+  display: block;
+  margin: 0 auto 20px;
+}
+.quest-rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 16px;
+}
+.quest-reward-card {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.quest-reward-card:hover {
+  border-color: var(--rocket);
+  box-shadow: 0 8px 24px #0006;
+}
+.quest-reward-card > [data-slot="card-header"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quest-reward-icon {
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  flex: 0 0 46px;
+  height: 46px;
+  font-size: 24px;
+}
+.quest-reward-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.quest-reward-details dt {
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.quest-reward-details dd {
+  margin: 0;
+}
+.quest-reward-coins {
+  color: #dce0ea;
+  font-weight: 700;
+}
+.quest-reward-coins[data-metal="Gold"] {
+  color: #ffd279;
+}
+
 .quest-card-list {
   list-style: none;
   margin: 0;

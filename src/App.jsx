@@ -8,6 +8,7 @@ import { JohtoLeague } from './components/JohtoLeague.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { RocketAirship } from './components/RocketAirship.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
+import { QuestRewards } from './components/QuestRewards.jsx';
 import { SiteHeader } from './components/SiteHeader.jsx';
 import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
@@ -120,6 +121,7 @@ export function App() {
         <CelebiQuest />
         <RocketAirship />
         <RocketHeadquarters />
+        <QuestRewards />
       </main>
       <Closing />
     </div>
