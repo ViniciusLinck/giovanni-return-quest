@@ -1,4 +1,5 @@
 import { npcs } from '../data/npcs.js';
+import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
@@ -23,7 +24,7 @@ function BattleCard({ npc }) {
           <ul className="route">
             {npc.route.map(({ coordinates, instruction }) => (
               <li key={coordinates}>
-                <code>{coordinates}</code>
+                <CopyCoordinates coordinates={coordinates} />
                 {instruction && <p>{instruction}</p>}
               </li>
             ))}

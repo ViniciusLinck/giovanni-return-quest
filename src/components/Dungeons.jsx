@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { dungeons, meteorCave } from '../data/dungeons.js';
+import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
@@ -15,7 +16,8 @@ function DungeonLocation({ entrance, coordinates }) {
   return (
     <div className="dungeon-location">
       <PokemonEntry name={entrance} />
-      <span>Mt. Silver 150+ · <code>{coordinates}</code></span>
+      <span>Mt. Silver 150+</span>
+      <CopyCoordinates coordinates={coordinates} />
     </div>
   );
 }
