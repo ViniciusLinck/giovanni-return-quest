@@ -16,7 +16,7 @@
 - O tipo apresentado é o tipo de ataque do Pokémon correspondente; não descrevê-lo como fraqueza.
 - Conferir a ordem e grafia dos dados com a imagem original; preservar instruções e links de Raibolt e Naturia, rota de Seavell e localização de Ironhard e Gardestrike.
 - Garantir legibilidade em telas estreitas, foco visível, navegação por teclado e movimento reduzido.
-- Não inventar detalhes da segunda parte nem introduzir GSAP ou Three.js sem necessidade concreta.
+- Não inventar detalhes da segunda parte. GSAP entrou para a abertura do hero e as revelações de seção, sempre respeitando movimento reduzido.
 
 ## Arquivos previstos
 
@@ -24,7 +24,7 @@
 - `src/data/npcs.js`: dados dos dez NPCs e seus Pokémon.
 - `src/App.jsx` e `src/components/`: seções e cards do guia.
 - `src/styles.css`: identidade visual e adaptação responsiva.
-- `public/assets/`: cópia dos recursos visuais existentes, preservando os originais até a migração ser verificada.
+- `assets/`: recursos visuais importados pelo Vite a partir do código.
 - `LEIA-ME.md`: comandos de instalação, desenvolvimento e build.
 
 ### Tarefa 1: Preparar a aplicação
