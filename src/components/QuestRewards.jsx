@@ -1,18 +1,16 @@
-import {
-  Backpack,
-  BriefcaseBusiness,
-  ContactRound,
-  Dice5,
-  Feather,
-  Gift,
-  Image,
-  ScanLine,
-  Shirt,
-  Smartphone,
-  Sparkles,
-  Target,
-  Trophy,
-} from 'lucide-react';
+import moneySuitcase from '../../assets/rewards/money-suitcase.png';
+import dice from '../../assets/rewards/dice.png';
+import teleportUpgrade from '../../assets/rewards/teleport-upgrade.png';
+import wingUpgrade from '../../assets/rewards/wing-upgrade.png';
+import pokedex from '../../assets/rewards/pokedex.png';
+import tmCollection from '../../assets/rewards/tm-collection.png';
+import rocketBackpack from '../../assets/rewards/rocket-backpack.png';
+import statue from '../../assets/rewards/statue.png';
+import premierBall from '../../assets/rewards/premier-ball.png';
+import backgroundPack from '../../assets/rewards/background-pack.png';
+import rocketOutfit from '../../assets/rewards/rocket-outfit.png';
+import experience from '../../assets/rewards/experience.png';
+import avatarCard from '../../assets/rewards/avatar-card.png';
 import boosterEnergy from '../../assets/rewards/booster-energy.png';
 import condensedRedEnergy from '../../assets/rewards/condensed-red-energy.png';
 import goldRocketCoin from '../../assets/rewards/gold-rocket-coin.png';
@@ -21,45 +19,45 @@ import rocketMark from '../../assets/rocket-r.svg';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 const rewards = [
-  { name: 'Team Rocket Suitcase', Icon: BriefcaseBusiness, coins: 500, metal: 'Gold', cash: '50 KK', limit: 3,
+  { name: 'Team Rocket Suitcase', icon: moneySuitcase, coins: 500, metal: 'Gold', cash: '50 KK', limit: 3,
     description: 'Contém uma Mega Stone que concede um Pokémon T1H da função Velocista.' },
-  { name: 'Condensed Red Energy', Icon: condensedRedEnergy, coins: 50, metal: 'Gold',
+  { name: 'Condensed Red Energy', icon: condensedRedEnergy, coins: 50, metal: 'Gold',
     description: 'Recupera 40 de Energia Vermelha.' },
-  { name: 'Loaded Dice', Icon: Dice5, coins: 400, metal: 'Silver', cash: '50 KK', limit: 1,
+  { name: 'Loaded Dice', icon: dice, coins: 400, metal: 'Silver', cash: '50 KK', limit: 1,
     description: 'Aumenta em 20% a chance de encontrar itens raros em Mystery Dungeons.' },
-  { name: 'Booster Energy', Icon: boosterEnergy, coins: 200, metal: 'Silver', cash: '20 KK', limit: 1,
+  { name: 'Booster Energy', icon: boosterEnergy, coins: 200, metal: 'Silver', cash: '20 KK', limit: 1,
     description: 'Dispositivo da Equipe Rocket que aumenta o boost de um Pokémon de +70 para +80.' },
-  { name: 'Y-Teleport Upgrade (Tier 7)', Icon: ScanLine, coins: 200, metal: 'Silver', cash: '5 KK',
+  { name: 'Y-Teleport Upgrade (Tier 7)', icon: teleportUpgrade, coins: 200, metal: 'Silver', cash: '5 KK',
     description: 'Evolui o Y-Teleport do Tier 6 para o Tier 7.' },
-  { name: 'Y-Wing Upgrade (Tier 7)', Icon: Feather, coins: 200, metal: 'Silver', cash: '5 KK',
+  { name: 'Y-Wing Upgrade (Tier 7)', icon: wingUpgrade, coins: 200, metal: 'Silver', cash: '5 KK',
     description: 'Evolui o Y-Wing do Tier 6 para o Tier 7.' },
 ];
 
 const completionRewards = [
-  { name: 'Police Rotom Phone', Icon: Smartphone, description: 'Contém gravações policiais da investigação do caso Giovanni e permite refazer os desafios da investigação.' },
-  { name: 'Police Prize Box', Icon: Gift, description: 'Contém uma coleção de TMs da função Causador de Dano Explosivo.' },
-  { name: 'Team Rocket Survival Backpack', Icon: Backpack, description: 'Uma mochila usada por Giovanni durante sua longa ausência.' },
-  { name: 'Rocket Boss Statue', Icon: Trophy, description: 'Uma estátua em nome do jogador que completou a quest.' },
-  { name: 'Premier Ball Charm', Icon: Target, description: 'Aumenta em 10% a chance de captura ao usar uma Premier Ball e desbloqueia um novo efeito de captura para ela.' },
-  { name: "Mewtwo’s Psychic Terrain Background Card", Icon: Image },
-  { name: 'Traje Team Rocket Boss', Icon: Shirt },
-  { name: '100 Gold Rocket Coins', Icon: goldRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
-  { name: '40 KK de experiência azul', Icon: Sparkles, description: 'Experiência para personagens abaixo do level 600.' },
-  { name: '20 KK de experiência vermelha', Icon: Sparkles, description: 'Experiência para personagens a partir do level 600.' },
-  { name: 'Avatar Card - Giovanni & Mewtwo', Icon: ContactRound, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
+  { name: 'Police Rotom Phone', icon: pokedex, description: 'Contém gravações policiais da investigação do caso Giovanni e permite refazer os desafios da investigação.' },
+  { name: 'Police Prize Box', icon: tmCollection, description: 'Contém uma coleção de TMs da função Causador de Dano Explosivo.' },
+  { name: 'Team Rocket Survival Backpack', icon: rocketBackpack, description: 'Uma mochila usada por Giovanni durante sua longa ausência.' },
+  { name: 'Rocket Boss Statue', icon: statue, description: 'Uma estátua em nome do jogador que completou a quest.' },
+  { name: 'Premier Ball Charm', icon: premierBall, description: 'Aumenta em 10% a chance de captura ao usar uma Premier Ball e desbloqueia um novo efeito de captura para ela.' },
+  { name: "Mewtwo’s Psychic Terrain Background Card", icon: backgroundPack },
+  { name: 'Traje Team Rocket Boss', icon: rocketOutfit },
+  { name: '100 Gold Rocket Coins', icon: goldRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: '40 KK de experiência azul', icon: experience, description: 'Experiência para personagens abaixo do level 600.' },
+  { name: '20 KK de experiência vermelha', icon: experience, description: 'Experiência para personagens a partir do level 600.' },
+  { name: 'Avatar Card - Giovanni & Mewtwo', icon: avatarCard, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
 ];
 
 const extremeRewards = [
-  { name: "Giovanni’s Room Background Card", Icon: Image },
-  { name: '100 Silver Rocket Coins', Icon: silverRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
-  { name: '50 Gold Rocket Coins', Icon: goldRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
-  { name: 'Avatar Card - Giovanni & Mewtwo', Icon: ContactRound, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
+  { name: "Giovanni’s Room Background Card", icon: backgroundPack },
+  { name: '100 Silver Rocket Coins', icon: silverRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: '50 Gold Rocket Coins', icon: goldRocketCoin, description: 'Use para trocar por recompensas pós-quest.' },
+  { name: 'Avatar Card - Giovanni & Mewtwo', icon: avatarCard, description: 'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.' },
 ];
 
-function RewardIcon({ Icon }) {
+function RewardIcon({ icon }) {
   return (
     <span className="quest-reward-icon" aria-hidden="true">
-      {typeof Icon === 'string' ? <img src={Icon} alt="" width="32" height="32" /> : <Icon size={24} />}
+      <img src={icon} alt="" width="32" height="32" />
     </span>
   );
 }
@@ -70,10 +68,10 @@ function EarnedRewardGroup({ title, id, items, note }) {
       <h3 id={id} className="quest-reward-group-title">{title}</h3>
       {note && <p className="earned-rewards-note">{note}</p>}
       <div className="quest-rewards-grid">
-        {items.map(({ name, Icon, description }) => (
+        {items.map(({ name, icon, description }) => (
           <Card key={name} className="quest-reward-card earned-reward-card" data-reveal>
             <CardHeader>
-              <RewardIcon Icon={Icon} />
+              <RewardIcon icon={icon} />
               <h4>{name}</h4>
             </CardHeader>
             {description && <CardContent><p>{description}</p></CardContent>}
@@ -85,12 +83,12 @@ function EarnedRewardGroup({ title, id, items, note }) {
 }
 
 function RewardCard({ reward }) {
-  const { name, Icon, coins, metal, cash, limit, description } = reward;
+  const { name, icon, coins, metal, cash, limit, description } = reward;
 
   return (
     <Card className="quest-reward-card" data-reveal>
       <CardHeader>
-        <RewardIcon Icon={Icon} />
+        <RewardIcon icon={icon} />
         <h4>{name}</h4>
       </CardHeader>
       <CardContent><p>{description}</p></CardContent>
@@ -141,7 +139,11 @@ export function QuestRewards() {
             </section>
           );
         })}
-        <p className="route-credit"><a href="#recompensas">Ver recompensas dos duelos iniciais ↑</a></p>
+        <p className="route-credit">
+          Ícones da <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal">PokeXWiki</a>. Alguns são ilustrativos.
+          {' · '}
+          <a href="#recompensas">Ver recompensas dos duelos iniciais ↑</a>
+        </p>
       </div>
     </section>
   );
