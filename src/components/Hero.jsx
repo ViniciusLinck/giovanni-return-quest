@@ -1,4 +1,5 @@
 import giovanni from '../../assets/giovanni-hero.png';
+import rocketMark from '../../assets/rocket-r.svg';
 import { trailerUrl } from '../links.js';
 
 export function Hero() {
@@ -9,7 +10,9 @@ export function Hero() {
         <img src={giovanni} alt="" width="736" height="1308" fetchPriority="high" />
       </div>
       <nav className="site-nav container" aria-label="Navegação principal">
-        <a className="mark" href="#inicio" aria-label="Equipe Rocket, início">R</a>
+        <a className="mark" href="#inicio" aria-label="Equipe Rocket, início">
+          <img src={rocketMark} alt="" width="40" height="40" />
+        </a>
         <div className="nav-links">
           <a href="#preparacao">Primeiros passos</a>
           <a href="#recompensas">Recompensas</a>

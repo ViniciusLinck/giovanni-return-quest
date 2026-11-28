@@ -4,9 +4,9 @@ export const npcs = [
     color: '#ff8c71',
     route: [{ coordinates: '3132, 30306, 11' }],
     team: [
-      ['Alolan Marowak', 'Fogo / Sombrio'],
-      ['Mega Houndoom', 'Fogo'],
-      ['Hisuian Arcanine', 'Fantasma'],
+      ['Alolan Marowak', 'Fogo / Sombrio', 'alolan-marowak'],
+      ['Mega Houndoom', 'Fogo', 'mega-houndoom'],
+      ['Hisuian Arcanine', 'Fantasma', 'hisuian-arcanine'],
     ],
   },
   {
@@ -14,9 +14,9 @@ export const npcs = [
     color: '#d8ad7b',
     route: [{ coordinates: '3618, 30065, 9' }],
     team: [
-      ['Crystal Onix TM', 'Pedra'],
-      ['Shiny Magcargo TM', 'Pedra'],
-      ['Ursaluna (T1H)', 'Terra'],
+      ['Crystal Onix TM', 'Pedra', 'crystal-onix'],
+      ['Shiny Magcargo TM', 'Pedra', 'shiny-magcargo'],
+      ['Ursaluna (T1H)', 'Terra', 'ursaluna'],
     ],
   },
   {
@@ -24,9 +24,9 @@ export const npcs = [
     color: '#f69bd4',
     route: [{ coordinates: '2897, 30517, 9' }],
     team: [
-      ['Mega Altaria TM Fada', 'Fada'],
-      ['Metagross', 'Aço'],
-      ['Wyrdeer', 'Psíquico'],
+      ['Mega Altaria TM Fada', 'Fada', 'mega-altaria'],
+      ['Metagross', 'Aço', 'metagross'],
+      ['Wyrdeer', 'Psíquico', 'wyrdeer'],
     ],
   },
   {
@@ -38,9 +38,9 @@ export const npcs = [
     }],
     screenshot: 'https://prnt.sc/jpBY6x2QU6Dm',
     team: [
-      ['Shiny Lanturn', 'Água / Elétrico'],
-      ['Shiny Zebstrika', 'Elétrico'],
-      ['Shiny Rotom Frost', 'Gelo'],
+      ['Shiny Lanturn', 'Água / Elétrico', 'shiny-lanturn'],
+      ['Shiny Zebstrika', 'Elétrico', 'shiny-zebstrika'],
+      ['Shiny Rotom Frost', 'Gelo', 'shiny-rotom-frost'],
     ],
   },
   {
@@ -48,9 +48,9 @@ export const npcs = [
     color: '#82d6f5',
     route: [{ coordinates: '3546, 30009, 3' }],
     team: [
-      ['Mega Charizard X', 'Dragão'],
-      ['Aerodactyl', 'Pedra'],
-      ['Shiny Mantine', 'Água'],
+      ['Mega Charizard X', 'Dragão', 'mega-charizard-x'],
+      ['Aerodactyl', 'Pedra', 'aerodactyl'],
+      ['Shiny Mantine', 'Água', 'shiny-mantine'],
     ],
   },
   {
@@ -59,9 +59,9 @@ export const npcs = [
     route: [{ coordinates: '2397, 30052, 9', instruction: 'Na entrada da cachoeira.' }],
     screenshot: 'https://prnt.sc/bWaeISA0Abpn',
     team: [
-      ['Mega Heracross', 'Lutador'],
-      ['Mega Victreebel', 'Veneno'],
-      ['Shiny Scyther', 'Inseto'],
+      ['Mega Heracross', 'Lutador', 'mega-heracross'],
+      ['Mega Victreebel', 'Veneno', 'mega-victreebel'],
+      ['Shiny Scyther', 'Inseto', 'shiny-scyther'],
     ],
   },
   {
@@ -69,9 +69,9 @@ export const npcs = [
     color: '#b7c5d9',
     route: [{ coordinates: '2548, 30900, 8', instruction: 'No buraco da caverna de Aggron.' }],
     team: [
-      ['Shiny Scizor', 'Aço'],
-      ['Heatran', 'Fogo / Aço'],
-      ['Shiny Magnezone', 'Elétrico'],
+      ['Shiny Scizor', 'Aço', 'shiny-scizor'],
+      ['Heatran', 'Fogo / Aço', 'heatran'],
+      ['Shiny Magnezone', 'Elétrico', 'shiny-magnezone'],
     ],
   },
   {
@@ -79,9 +79,9 @@ export const npcs = [
     color: '#bc9ef4',
     route: [{ coordinates: '2626, 31330, 10' }],
     team: [
-      ['Overqwil', 'Veneno'],
-      ['Shiny Weavile', 'Sombrio'],
-      ['TM Shiny Muk', 'Veneno'],
+      ['Overqwil', 'Veneno', 'overqwil'],
+      ['Shiny Weavile', 'Sombrio', 'shiny-weavile'],
+      ['TM Shiny Muk', 'Veneno', 'shiny-muk'],
     ],
   },
   {
@@ -92,9 +92,9 @@ export const npcs = [
       { coordinates: '3373, 30013, 7', instruction: 'Depois, siga até o NPC.' },
     ],
     team: [
-      ['Shiny Lapras', 'Água'],
-      ['Shiny Kingdra', 'Água / Dragão'],
-      ['TM Milotic', 'Água'],
+      ['Shiny Lapras', 'Água', 'shiny-lapras'],
+      ['Shiny Kingdra', 'Água / Dragão', 'shiny-kingdra'],
+      ['TM Milotic', 'Água', 'milotic'],
     ],
   },
   {
@@ -102,9 +102,9 @@ export const npcs = [
     color: '#f3a177',
     route: [{ coordinates: '2328, 30446, 5', instruction: 'Dentro do Safari de Johto.' }],
     team: [
-      ['Shiny Heracross', 'Lutador'],
-      ['Bloodmoon Ursaluna', 'Terra'],
-      ['TM Mega Lucario Lutador', 'Lutador'],
+      ['Shiny Heracross', 'Lutador', 'shiny-heracross'],
+      ['Bloodmoon Ursaluna', 'Terra', 'bloodmoon-ursaluna'],
+      ['TM Mega Lucario Lutador', 'Lutador', 'mega-lucario'],
     ],
   },
 ];

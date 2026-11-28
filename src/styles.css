@@ -14,15 +14,16 @@
 
 :root {
   color-scheme: light;
-  --white: #fff;
-  --ink: #1f1f1f;
-  --muted: #616165;
-  --tile: #f7f7f7;
-  --rule: #dedee0;
-  --black: #080808;
-  --charcoal: #191c1f;
-  --footer-text: #c9c9cd;
-  --rocket: #ac2342;
+  --white: #fff6ed;
+  --ink: #24141e;
+  --muted: #6e4d5b;
+  --tile: #fae9e9;
+  --rule: #e5ced4;
+  --black: #110d13;
+  --charcoal: #251822;
+  --footer-text: #e2c4d0;
+  --rocket: #9d2142;
+  --heading: "Pokemon Solid", Roboto, sans-serif;
   --action-ease: cubic-bezier(0.15, 0.5, 0.5, 1);
 }
 
@@ -63,17 +64,18 @@ figure {
 }
 h2,
 h3 {
-  font-weight: 500;
+  font-family: var(--heading);
+  font-weight: 400;
 }
 h2 {
-  font-size: clamp(36px, 4.6vw, 52px);
-  letter-spacing: -0.012em;
-  line-height: 1;
+  font-size: clamp(31px, 4.2vw, 49px);
+  letter-spacing: 0.015em;
+  line-height: 1.14;
 }
 h3 {
   font-size: 24px;
-  letter-spacing: -0.01em;
-  line-height: 28px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 [id] {
   scroll-margin-top: 20px;
@@ -114,7 +116,7 @@ h3 {
   overflow: clip;
   min-height: min(860px, max(690px, 94svh));
   color: var(--white);
-  background: #171214;
+  background: #110d13;
 }
 
 .hero-art {
@@ -138,17 +140,17 @@ h3 {
   background:
     linear-gradient(
       90deg,
-      #171214,
-      #171214df 12%,
-      #17121462 32%,
+      #110d13,
+      #110d13df 12%,
+      #110d1362 32%,
       transparent 55%
     ),
     linear-gradient(
       180deg,
-      #17121460,
+      #110d1360,
       transparent 28%,
       transparent 75%,
-      #171214a0
+      #110d13a0
     );
 }
 
@@ -162,12 +164,12 @@ h3 {
 }
 
 .mark {
-  color: var(--white);
-  font:
-    italic 900 35px/1 Impact,
-    sans-serif;
-  text-decoration: none;
+  display: block;
   margin-right: 8px;
+  border-radius: 8px;
+}
+.mark img {
+  display: block;
 }
 
 .nav-links {
@@ -244,7 +246,7 @@ h3 {
   color: var(--ink);
 }
 .pill-dark {
-  background: var(--ink);
+  background: var(--rocket);
   color: var(--white);
 }
 .pill-outline {
@@ -309,7 +311,7 @@ h3 {
   padding: clamp(58px, 8vw, 111px) 0 42px;
   color: var(--white);
   background:
-    radial-gradient(ellipse at 50% 90%, #27282d, transparent 65%), var(--black);
+    radial-gradient(ellipse at 50% 90%, #442032, transparent 65%), var(--black);
 }
 
 .team-stage h2 {
@@ -342,7 +344,7 @@ h3 {
   height: clamp(210px, 30vw, 418px);
 }
 .rocket-team figcaption {
-  color: #dddde0;
+  color: #e2c4d0;
   font-size: 14px;
   text-align: center;
   margin-top: 15px;
@@ -377,7 +379,7 @@ h3 {
 .route-link {
   display: inline-block;
   margin-top: 6px;
-  color: #8c2038;
+  color: #9d2142;
   text-underline-offset: 3px;
 }
 .route-credit {
@@ -408,20 +410,35 @@ h3 {
 .team tbody th {
   font-weight: 500;
 }
+.team tbody td {
+  vertical-align: middle;
+}
+.pokemon-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pokemon-entry img {
+  flex: 0 0 38px;
+  object-fit: contain;
+}
+.pokemon-entry span {
+  overflow-wrap: anywhere;
+}
 
 .reward-stage {
   background: var(--black);
   color: var(--white);
 }
 .reward-card {
-  background: #1c1c1e;
+  background: #251822;
 }
 .reward-card h3 {
   margin-bottom: 18px;
 }
 .reward-card p + p {
   margin-top: 8px;
-  color: #c9c9cd;
+  color: #e2c4d0;
   font-size: 14px;
 }
 .reward-total {
@@ -466,7 +483,7 @@ h3 {
 .footer-nav h2 {
   margin-bottom: 8px;
   color: var(--white);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
   letter-spacing: 0;
 }
@@ -491,7 +508,7 @@ h3 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 24px;
-  border-top: 1px solid #303336;
+  border-top: 1px solid #614250;
   margin-top: 32px;
   padding-top: 20px;
 }
@@ -543,11 +560,11 @@ h3 {
   .hero-art::after {
     background: linear-gradient(
       180deg,
-      #17121450,
+      #110d1350,
       transparent 20%,
-      #17121439 40%,
-      #171214e0 67%,
-      #171214 94%
+      #110d1339 40%,
+      #110d13e0 67%,
+      #110d13 94%
     );
   }
   .hero-body {
@@ -587,6 +604,12 @@ h3 {
   .next-steps img {
     max-width: 360px;
     justify-self: center;
+  }
+}
+
+@media (max-width: 370px) {
+  .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

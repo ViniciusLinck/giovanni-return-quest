@@ -26,4 +26,5 @@ O build fica na pasta `dist/`. O segundo comando serve essa versão para confer�
 
 - Edite `src/data/npcs.js` para atualizar coordenadas, instruções de acesso, Pokémon ou tipos de ataque.
 - As imagens e fontes ficam na pasta `assets/`.
+- Os ícones usados nos duelos ficam em `assets/pokemon/` e vieram da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), incluindo o [ícone de Mega Houndoom](https://wiki.pokexgames.com/index.php/Mega_Houndoom).
 - Os links dos prints e do trailer levam ao Lightshot e ao YouTube.

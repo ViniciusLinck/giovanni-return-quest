@@ -1,5 +1,11 @@
 import { npcs } from '../data/npcs.js';
 
+const sprites = import.meta.glob('../../assets/pokemon/*.png', {
+  eager: true,
+  import: 'default',
+  query: '?url&no-inline',
+});
+
 function BattleCard({ npc }) {
   const titleId = `npc-${npc.name.toLowerCase()}`;
 
@@ -22,8 +28,16 @@ function BattleCard({ npc }) {
       <table className="team" aria-labelledby={titleId}>
         <thead><tr><th scope="col">Pokémon</th><th scope="col">Tipo de ataque</th></tr></thead>
         <tbody>
-          {npc.team.map(([name, type]) => (
-            <tr key={name}><th scope="row">{name}</th><td>{type}</td></tr>
+          {npc.team.map(([name, type, sprite]) => (
+            <tr key={name}>
+              <th scope="row">
+                <span className="pokemon-entry">
+                  <img src={sprites[`../../assets/pokemon/${sprite}.png`]} alt="" width="38" height="36" loading="lazy" />
+                  <span>{name}</span>
+                </span>
+              </th>
+              <td>{type}</td>
+            </tr>
           ))}
         </tbody>
       </table>
@@ -41,7 +55,10 @@ export function Battles() {
       <div className="battle-grid">
         {npcs.map((npc) => <BattleCard key={npc.name} npc={npc} />)}
       </div>
-      <p className="route-credit">Rotas compartilhadas por @MassRoon.</p>
+      <p className="route-credit">
+        Rotas compartilhadas por @MassRoon. Ícones da{' '}
+        <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>.
+      </p>
     </section>
   );
 }
