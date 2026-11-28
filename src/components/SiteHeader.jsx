@@ -3,7 +3,9 @@ import rocketMark from '../../assets/rocket-r.svg';
 export function SiteHeader() {
   return (
     <header className="site-header" id="inicio">
-      <a className="skip-link" href="#conteudo">Ir para o guia</a>
+      <a className="skip-link" href="#conteudo">
+        Ir para o guia
+      </a>
       <nav className="site-nav container" aria-label="Navegação principal">
         <a className="mark" href="#inicio" aria-label="Equipe Rocket, início">
           <img src={rocketMark} alt="" width="40" height="40" />

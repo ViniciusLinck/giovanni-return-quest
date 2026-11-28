@@ -1,5 +1,5 @@
 /* Clip follows the original Petrel artwork, including openings between the limbs. */
-.rocket-fan .cf-img[alt="Petrel"] {
+.rocket-fan .cf-img[alt='Petrel'] {
   clip-path: polygon(
     evenodd,
     45.07% 3.35%,

@@ -22,7 +22,9 @@ export function RocketTeam() {
   return (
     <section className="team-stage" id="equipe" aria-labelledby="equipe-titulo">
       <div className="container">
-        <h2 id="equipe-titulo" data-reveal>Equipe Rocket</h2>
+        <h2 id="equipe-titulo" data-reveal>
+          Equipe Rocket
+        </h2>
         <CardFanCarousel cards={cards} className="rocket-fan" />
       </div>
     </section>

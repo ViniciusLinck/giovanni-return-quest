@@ -38,11 +38,18 @@ function BattleCard({ npc }) {
           )}
         </div>
         <table className="team" aria-labelledby={titleId}>
-          <thead><tr><th scope="col">Pokémon</th><th scope="col">Tipo de ataque</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Pokémon</th>
+              <th scope="col">Tipo de ataque</th>
+            </tr>
+          </thead>
           <tbody>
             {npc.team.map(([name, type, sprite]) => (
               <tr key={name}>
-                <th scope="row"><PokemonEntry name={name} sprite={sprite} /></th>
+                <th scope="row">
+                  <PokemonEntry name={name} sprite={sprite} />
+                </th>
                 <td>{type}</td>
               </tr>
             ))}
@@ -61,7 +68,9 @@ export function Battles() {
         <p>Confira as coordenadas, como chegar e os tipos de ataque dos Pokémon de cada NPC.</p>
       </div>
       <div className="battle-grid npc-grid">
-        {npcs.map((npc) => <BattleCard key={npc.name} npc={npc} />)}
+        {npcs.map((npc) => (
+          <BattleCard key={npc.name} npc={npc} />
+        ))}
       </div>
       <p className="route-credit">
         Rotas compartilhadas por @MassRoon. Ícones da Wiki PokeXGames:{' '}

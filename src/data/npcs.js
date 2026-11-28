@@ -32,10 +32,12 @@ export const npcs = [
   {
     name: 'Raibolt',
     color: '#ffd54f',
-    route: [{
-      coordinates: '2641, 30362, 6',
-      instruction: 'Dentro do Farol de Olivine. Clique com o botão direito na porta.',
-    }],
+    route: [
+      {
+        coordinates: '2641, 30362, 6',
+        instruction: 'Dentro do Farol de Olivine. Clique com o botão direito na porta.',
+      },
+    ],
     screenshot: 'https://prnt.sc/jpBY6x2QU6Dm',
     team: [
       ['Shiny Lanturn', 'Água / Elétrico', 'shiny-lanturn'],
