@@ -1,11 +1,11 @@
-import giovanni from '../../assets/giovanni-hero.png';
+import giovanni from '../../assets/hero-giovanni-persian.png';
 import { trailerUrl } from '../links.js';
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-art" aria-hidden="true">
-        <img src={giovanni} alt="" width="736" height="1308" fetchPriority="high" />
+        <img src={giovanni} alt="" width="1200" height="600" fetchPriority="high" />
       </div>
       <div className="hero-body container">
         <div className="hero-copy">

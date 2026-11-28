@@ -128,8 +128,9 @@ h3 {
 
 .hero-art {
   position: absolute;
-  inset: 0 max(0px, calc((100% - 1960px) / 2)) 0 auto;
-  width: min(63%, 1440px);
+  inset: 0;
+  width: min(100%, 1920px);
+  margin-inline: auto;
   z-index: -1;
 }
 
@@ -138,12 +139,13 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 32%;
+  object-position: 32% 18%;
+  opacity: 0.93;
 }
 
 @media (min-width: 1961px) {
   .hero-art {
-    mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9% 91%, transparent);
   }
 }
 
@@ -158,20 +160,8 @@ h3 {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
-      #101012,
-      #101012df 12%,
-      #10101262 32%,
-      transparent 55%
-    ),
-    linear-gradient(
-      180deg,
-      #10101260,
-      transparent 28%,
-      transparent 75%,
-      #101012a0
-    );
+    linear-gradient(270deg, #101012f5 0%, #101012e6 25%, #101012cc 44%, #1010121a 70%),
+    linear-gradient(180deg, #1010121f, transparent 26% 72%, #101012eb);
 }
 
 .site-header {
@@ -245,14 +235,15 @@ h3 {
 
 .hero-copy {
   position: relative;
-  max-width: 660px;
+  justify-self: end;
+  width: min(54%, 570px);
 }
 .hero-context {
   font-size: 15px;
   margin-bottom: 20px;
 }
 .hero h1 {
-  font-size: clamp(51px, 6.1vw, 88px);
+  font-size: clamp(36px, 5.4vw, 78px);
   line-height: 1.02;
   letter-spacing: 0.01em;
   text-shadow: 0 2px 12px #000b;
@@ -759,6 +750,9 @@ h3 {
   .hero-body {
     min-height: 618px;
   }
+  .hero-art img {
+    object-position: 24% 18%;
+  }
   .mission-stats,
   .battle-grid,
   .reward-grid {
@@ -790,27 +784,26 @@ h3 {
   .chapter {
     width: calc(100% - 32px);
   }
-  .hero-art {
-    inset: 0;
-    width: 100%;
-  }
   .hero-art img {
-    object-position: center 36%;
+    object-position: 22% top;
   }
   .hero-art::after {
     background: linear-gradient(
       180deg,
-      #10101250,
-      transparent 20%,
-      #10101239 40%,
-      #101012e0 67%,
-      #101012 94%
+      #10101208 8%,
+      #10101245 37%,
+      #101012de 68%,
+      #101012 97%
     );
   }
   .hero-body {
     min-height: calc(max(680px, min(830px, 94svh)) - 64px);
     padding: 180px 0 48px;
     align-content: end;
+  }
+  .hero-copy {
+    justify-self: start;
+    width: 100%;
   }
   .hero h1 {
     font-size: clamp(38px, 10vw, 56px);
