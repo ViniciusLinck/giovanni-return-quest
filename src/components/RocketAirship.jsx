@@ -29,6 +29,7 @@ export function RocketAirship() {
           <li>Após a cena, você será teletransportado para Goldenrod.</li>
           <li>Vá à delegacia e fale com Looker no segundo andar.</li>
         </ol>
+        <a className="pill pill-dark quest-next" href="#parte-6">Ver a Parte 6</a>
       </section>
     </section>
   );

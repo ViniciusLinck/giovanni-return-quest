@@ -824,7 +824,7 @@ h3 {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .site-nav {
     grid-template-columns: 40px minmax(0, 1fr);
     gap: 4px 12px;
@@ -838,12 +838,18 @@ h3 {
   .nav-parts {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px;
   }
   .nav-parts a {
     padding-inline: 4px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-nav .nav-parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
