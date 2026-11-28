@@ -1,13 +1,8 @@
 import { npcs } from '../data/npcs.js';
+import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 const clanIcons = import.meta.glob('../../assets/clans/*.png', {
-  eager: true,
-  import: 'default',
-  query: '?url&no-inline',
-});
-
-const sprites = import.meta.glob('../../assets/pokemon/*.png', {
   eager: true,
   import: 'default',
   query: '?url&no-inline',
@@ -41,12 +36,7 @@ function BattleCard({ npc }) {
           <tbody>
             {npc.team.map(([name, type, sprite]) => (
               <tr key={name}>
-                <th scope="row">
-                  <span className="pokemon-entry">
-                    <img src={sprites[`../../assets/pokemon/${sprite}.png`]} alt="" width="38" height="36" loading="lazy" />
-                    <span>{name}</span>
-                  </span>
-                </th>
+                <th scope="row"><PokemonEntry name={name} sprite={sprite} /></th>
                 <td>{type}</td>
               </tr>
             ))}

@@ -1,8 +1,44 @@
+import { Fragment } from 'react';
 import { dungeons, meteorCave } from '../data/dungeons.js';
+import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 
 function PokemonList({ names }) {
-  return <ul className="dungeon-pokemon">{names.map((name) => <li key={name}>{name}</li>)}</ul>;
+  return (
+    <ul className="dungeon-pokemon">
+      {names.map((name) => <li key={name}><PokemonEntry name={name} /></li>)}
+    </ul>
+  );
+}
+
+function DungeonLocation({ entrance, coordinates }) {
+  return (
+    <div className="dungeon-location">
+      <PokemonEntry name={entrance} />
+      <span>Mt. Silver 150+ · <code>{coordinates}</code></span>
+    </div>
+  );
+}
+
+function Speedsters({ options }) {
+  return (
+    <div className="dungeon-speedsters">
+      <strong>Opções de speedster</strong>
+      <ul>
+        {options.map(({ team, note }) => (
+          <li key={team.join('-')}>
+            {team.map((name, index) => (
+              <Fragment key={name}>
+                {index > 0 && <span>+</span>}
+                <PokemonEntry name={name} />
+              </Fragment>
+            ))}
+            {note && <span className="dungeon-note">({note})</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function DungeonCard({ dungeon }) {
@@ -12,7 +48,7 @@ function DungeonCard({ dungeon }) {
     <Card className="dungeon-card" aria-labelledby={id} data-reveal>
       <CardHeader>
         <h3 id={id}>{name}</h3>
-        <p className="dungeon-location">{entrance} · Mt. Silver 150+ · <code>{coordinates}</code></p>
+        <DungeonLocation entrance={entrance} coordinates={coordinates} />
       </CardHeader>
       <CardContent>
         <dl className="dungeon-stats">
@@ -20,7 +56,7 @@ function DungeonCard({ dungeon }) {
           <div><dt>Pokémon a derrotar</dt><dd>{defeats}</dd></div>
           <div><dt>NPC final</dt><dd>{boss}</dd></div>
         </dl>
-        <p><strong>Speedster:</strong> {speedsters.join(' ou ')}</p>
+        <Speedsters options={speedsters} />
         {tip && <p className="dungeon-note">{tip}</p>}
       </CardContent>
       <CardFooter>
@@ -67,12 +103,17 @@ export function Dungeons() {
         </div>
         <section className="dungeon-finish" id="meteor-cave" aria-labelledby="meteor-cave-titulo" data-reveal>
           <h3 id="meteor-cave-titulo">{meteorCave.name}</h3>
-          <p className="dungeon-location">{meteorCave.entrance} · Mt. Silver 150+ · <code>{meteorCave.coordinates}</code></p>
+          <DungeonLocation entrance={meteorCave.entrance} coordinates={meteorCave.coordinates} />
           <ol>
             <li>Depois de completar as quatro dungeons, encontre Silver na Meteor Cave e fale com ele.</li>
             <li>Após a cena, teletransporte-se para Goldenrod e fale com Looker no segundo andar da delegacia.</li>
           </ol>
         </section>
+        <p className="route-credit">
+          Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>
+          {' e do '}
+          <a href="https://play.pokemonshowdown.com/sprites/">Pokémon Showdown</a>.
+        </p>
       </div>
     </section>
   );

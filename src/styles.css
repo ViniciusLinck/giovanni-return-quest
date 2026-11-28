@@ -512,6 +512,9 @@ h3 {
 .dungeon-stage .battle-grid {
   align-items: start;
 }
+.dungeon-card {
+  container-type: inline-size;
+}
 .dungeon-stage .chapter-intro > p:first-child {
   margin: 0 auto 12px;
   color: var(--rocket);
@@ -540,9 +543,17 @@ h3 {
   margin-top: 6px;
 }
 .dungeon-location {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 10px;
   margin-top: 6px;
   color: var(--muted);
   font-size: 14px;
+}
+.dungeon-location .pokemon-entry {
+  color: var(--ink);
+  font-weight: 500;
 }
 .dungeon-location code {
   font: 600 14px/1.5 var(--body-font);
@@ -572,7 +583,22 @@ h3 {
   margin: 0;
   font-weight: 700;
 }
-.dungeon-card p + .dungeon-note,
+.dungeon-speedsters ul,
+.dungeon-pokemon {
+  list-style: none;
+  padding: 0;
+}
+.dungeon-speedsters ul {
+  margin: 4px 0 0;
+}
+.dungeon-speedsters li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: 14px;
+}
+.dungeon-speedsters + .dungeon-note,
 .dungeon-pokemon + .dungeon-note {
   margin-top: 6px;
 }
@@ -597,8 +623,17 @@ h3 {
 }
 .dungeon-pokemon {
   margin: 8px 0 0;
-  padding-left: 17px;
   font-size: 14px;
+}
+.dungeon-pokemon li {
+  border-top: 1px solid var(--rule);
+  padding: 4px 0;
+}
+
+@container (max-width: 360px) {
+  .dungeon-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .quest-footer {
@@ -730,9 +765,6 @@ h3 {
 }
 
 @media (max-width: 370px) {
-  .dungeon-teams {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .footer-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

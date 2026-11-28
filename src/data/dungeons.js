@@ -6,7 +6,10 @@ export const dungeons = [
     coordinates: '2145, 36970, 4',
     minutes: 55,
     defeats: 152,
-    speedsters: ['Boltund (melhor opção)', 'Sudowoodo + Rapidash (alternativa)'],
+    speedsters: [
+      { team: ['Boltund'], note: 'Melhor opção' },
+      { team: ['Sudowoodo', 'Rapidash'], note: 'Alternativa' },
+    ],
     encounters: [
       'Shiny Butterfree', 'Shiny Noctowl', 'Skarmory', 'Shiny Skarmory',
       'Mega Skarmory', 'Shiny Fearow', 'Mega Pidgeot', 'Elite Farfetch’d',
@@ -24,7 +27,7 @@ export const dungeons = [
     coordinates: '2100, 36419, 4',
     minutes: 75,
     defeats: 172,
-    speedsters: ['Dachsbun + Machoke', 'Dachsbun + Lucario'],
+    speedsters: [{ team: ['Dachsbun', 'Machoke'] }, { team: ['Dachsbun', 'Lucario'] }],
     encounters: [
       'Shiny Honchkrow', 'Mega Houndoom', 'Shiny Umbreon', 'Shiny Tyranitar',
       'Shiny Weavile', 'Shiny Houndoom', 'Shiny Mega Tyranitar',
@@ -40,7 +43,7 @@ export const dungeons = [
     coordinates: '1710, 36337, 5',
     minutes: 75,
     defeats: 156,
-    speedsters: ['Xatu'],
+    speedsters: [{ team: ['Xatu'] }],
     encounters: [
       'Shiny Venomoth', 'Shiny Qwilfish', 'Shiny Weezing', 'Shiny Mega Victreebel',
       'Shiny Venusaur', 'Shiny Arbok', 'Mega Victreebel', 'Shiny Crobat',
@@ -58,7 +61,7 @@ export const dungeons = [
     coordinates: '1698, 36471, 6',
     minutes: 55,
     defeats: 154,
-    speedsters: ['Boltund'],
+    speedsters: [{ team: ['Boltund'] }],
     tip: 'Leve também um Dachsbun para enfrentar os Mega Feraligatr.',
     encounters: [
       'Shiny Mega Feraligatr', 'Shiny Feraligatr', 'Shiny Slowking', 'Red Gyarados',
