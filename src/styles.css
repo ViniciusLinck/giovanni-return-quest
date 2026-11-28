@@ -71,9 +71,19 @@ h1,
 h2,
 h3,
 h4 {
-  color: var(--rocket);
   font-family: var(--heading);
   font-weight: 400;
+  paint-order: stroke fill;
+}
+h1,
+h2 {
+  color: var(--rocket);
+  -webkit-text-stroke: clamp(1.5px, 0.09em, 6px) #000;
+}
+h3,
+h4 {
+  color: var(--ink);
+  -webkit-text-stroke: clamp(1px, 0.075em, 2px) #000;
 }
 h2 {
   font-size: clamp(31px, 4.2vw, 49px);
