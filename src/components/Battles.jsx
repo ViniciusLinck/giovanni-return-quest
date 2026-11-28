@@ -10,7 +10,7 @@ function BattleCard({ npc }) {
   const titleId = `npc-${npc.name.toLowerCase()}`;
 
   return (
-    <article className="battle-card">
+    <article className="battle-card" data-reveal>
       <h3 id={titleId}>{npc.name}</h3>
       <ul className="route">
         {npc.route.map(({ coordinates, instruction }) => (
@@ -48,7 +48,7 @@ function BattleCard({ npc }) {
 export function Battles() {
   return (
     <section className="chapter" id="duelos" aria-labelledby="duelos-titulo">
-      <div className="chapter-intro">
+      <div className="chapter-intro" data-reveal>
         <h2 id="duelos-titulo">NPCs para duelar</h2>
         <p>Confira as coordenadas, como chegar e os tipos de ataque dos Pokémon de cada NPC.</p>
       </div>

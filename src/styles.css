@@ -25,6 +25,7 @@
   --rocket: #9d2142;
   --heading: "Pokemon Solid", Roboto, sans-serif;
   --action-ease: cubic-bezier(0.15, 0.5, 0.5, 1);
+  --focus-ease: cubic-bezier(0.4, 0.3, 0.8, 0.6);
 }
 
 *,
@@ -133,6 +134,12 @@ h3 {
   object-position: 50% 59%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art img {
+    height: calc(100% + 44px);
+  }
+}
+
 .hero-art::after {
   content: "";
   position: absolute;
@@ -239,7 +246,9 @@ h3 {
   white-space: nowrap;
   transition:
     opacity 300ms var(--action-ease),
-    background-color 300ms var(--action-ease);
+    background-color 300ms var(--action-ease),
+    color 300ms var(--action-ease),
+    box-shadow 200ms var(--focus-ease);
 }
 .pill-light {
   background: var(--white);
@@ -318,36 +327,96 @@ h3 {
   text-align: center;
   margin-bottom: clamp(32px, 6vw, 76px);
 }
+.rocket-carousel {
+  position: relative;
+  margin-inline: auto;
+  max-width: 900px;
+}
 .rocket-team {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-  align-items: end;
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  padding-inline: clamp(24px, 6vw, 84px);
+}
+.rocket-team figure:not([data-featured]) {
+  opacity: 0.48;
 }
 
 .team-portrait {
   display: grid;
   align-items: end;
   justify-items: center;
-  height: clamp(180px, 26vw, 365px);
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(155px, 26vw, 322px);
 }
 .team-portrait img {
   display: block;
   max-height: 100%;
   max-width: 100%;
 }
-.rocket-team li:nth-child(3) .team-portrait,
-.rocket-team li:nth-child(4) .team-portrait {
-  height: clamp(210px, 30vw, 418px);
+[data-featured] .team-portrait {
+  height: clamp(230px, 37vw, 455px);
 }
-.rocket-team figcaption {
-  color: #e2c4d0;
-  font-size: 14px;
+.carousel-current {
+  margin-top: 16px;
+  color: var(--white);
+  font-size: 18px;
   text-align: center;
-  margin-top: 15px;
+}
+.carousel-arrow,
+.carousel-choice {
+  border: 1px solid #ffffff43;
+  border-radius: 9999px;
+  background: #ffffff10;
+  color: var(--white);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    opacity 300ms var(--action-ease),
+    background-color 300ms var(--action-ease),
+    color 300ms var(--action-ease),
+    box-shadow 200ms var(--focus-ease);
+}
+.carousel-arrow:focus-visible,
+.carousel-choice:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.carousel-arrow:hover,
+.carousel-choice:hover {
+  background: #ffffff24;
+}
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+}
+.carousel-prev {
+  left: 0;
+}
+.carousel-next {
+  right: 0;
+}
+.carousel-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.carousel-choice {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.carousel-choice[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--ink);
 }
 
 .battle-grid {
@@ -523,13 +592,6 @@ h3 {
   .hero-body {
     min-height: 618px;
   }
-  .rocket-team {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 24px;
-  }
-  .rocket-team li:nth-child(n) .team-portrait {
-    height: clamp(160px, 32vw, 250px);
-  }
   .mission-stats,
   .battle-grid,
   .reward-grid {
@@ -596,10 +658,13 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
   .rocket-team {
-    gap: 22px 10px;
+    padding-inline: 15px;
   }
-  .rocket-team li:nth-child(n) .team-portrait {
-    height: clamp(100px, 37vw, 200px);
+  .carousel-arrow {
+    background: #110d13d9;
+  }
+  .carousel-choice {
+    padding-inline: 12px;
   }
   .next-steps img {
     max-width: 360px;

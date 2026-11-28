@@ -1,8 +1,10 @@
+import { useLayoutEffect, useRef } from 'react';
 import giovanniFooter from '../assets/giovanni-footer.png';
 import { Battles } from './components/Battles.jsx';
 import { Hero } from './components/Hero.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { trailerUrl } from './links.js';
+import { animatePage } from './motion.js';
 
 const rewards = [
   { name: 'Easy', coins: 1 },
@@ -13,11 +15,11 @@ const rewards = [
 function Preparation() {
   return (
     <section className="chapter" id="preparacao" aria-labelledby="preparacao-titulo">
-      <div className="chapter-intro">
+      <div className="chapter-intro" data-reveal>
         <h2 id="preparacao-titulo">Primeiros passos</h2>
         <p>Depois de concluir The Time Traveler Quest, fale com Looker e os NPCs na delegacia de Goldenrod. Vença os duelos para recuperar as Strange Balls que contêm os Pokémon sequestrados.</p>
       </div>
-      <ul className="mission-stats" aria-label="Objetivos das batalhas">
+      <ul className="mission-stats" aria-label="Objetivos das batalhas" data-reveal>
         <li><strong>10</strong> batalhas 3×3</li>
         <li><strong>3</strong> Strange Balls por vitória</li>
         <li><strong>30</strong> Strange Balls para avançar</li>
@@ -30,8 +32,8 @@ function Rewards() {
   return (
     <section className="reward-stage" id="recompensas" aria-labelledby="recompensas-titulo">
       <div className="chapter">
-        <div className="chapter-intro"><h2 id="recompensas-titulo">Recompensas</h2></div>
-        <div className="reward-grid">
+        <div className="chapter-intro" data-reveal><h2 id="recompensas-titulo">Recompensas</h2></div>
+        <div className="reward-grid" data-reveal>
           {rewards.map(({ name, coins }) => (
             <article className="reward-card" key={name}>
               <h3>{name}</h3>
@@ -50,7 +52,7 @@ function NextSteps() {
   return (
     <section className="chapter next-steps" id="silver" aria-labelledby="silver-titulo">
       <img id="chefao" src={giovanniFooter} width="427" height="468" loading="lazy" alt="Giovanni com Meowth e Persian sobre o R da Equipe Rocket" />
-      <div>
+      <div data-reveal>
         <h2 id="silver-titulo">Encontre Silver</h2>
         <ol>
           <li>Com as 30 Strange Balls, volte à delegacia de Goldenrod.</li>
@@ -82,8 +84,11 @@ function Closing() {
 }
 
 export function App() {
+  const page = useRef(null);
+  useLayoutEffect(() => animatePage(page.current), []);
+
   return (
-    <>
+    <div ref={page}>
       <Hero />
       <main id="conteudo" tabIndex={-1}>
         <Preparation />
@@ -93,6 +98,6 @@ export function App() {
         <NextSteps />
       </main>
       <Closing />
-    </>
+    </div>
   );
 }
