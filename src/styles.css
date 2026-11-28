@@ -354,6 +354,18 @@ h3 {
   transform: translateX(-50%);
 }
 
+@container (max-width: 390px) {
+  .rocket-fan .cf-fan {
+    scale: 0.88;
+  }
+}
+
+@container (max-width: 327px) {
+  .rocket-fan .cf-fan {
+    scale: 0.76;
+  }
+}
+
 .battle-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
