@@ -122,7 +122,6 @@ h3 {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: min(860px, max(690px, 94svh));
   color: var(--white);
   background: var(--black);
 }
@@ -175,18 +174,23 @@ h3 {
     );
 }
 
-.site-nav {
-  display: flex;
+.site-header {
   position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--rule);
+  background: var(--black);
+}
+
+.site-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   min-height: 72px;
   align-items: center;
-  gap: 32px;
-  z-index: 1;
+  gap: clamp(12px, 3vw, 32px);
 }
 
 .mark {
   display: block;
-  margin-right: 8px;
   border-radius: 8px;
 }
 .mark img {
@@ -195,20 +199,41 @@ h3 {
 
 .nav-links {
   display: flex;
-  gap: 28px;
+  justify-content: center;
+  gap: clamp(12px, 2.8vw, 32px);
 }
-.nav-links a {
+.nav-links a,
+.nav-parts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 .nav-links a:hover {
+  color: var(--rocket);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.hero-nav-actions {
+.nav-parts {
   display: flex;
   gap: 8px;
-  margin-left: auto;
+}
+.nav-parts a {
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  font-size: 14px;
+}
+.nav-parts a:last-child {
+  background: var(--rocket);
+  border-color: var(--rocket);
+  color: var(--black);
+}
+.nav-parts a:hover {
+  opacity: 0.85;
 }
 
 .hero-body {
@@ -560,7 +585,7 @@ h3 {
 .dungeon-card {
   container-type: inline-size;
 }
-.dungeon-stage .chapter-intro > p:first-child {
+.chapter-intro .chapter-label {
   margin: 0 auto 16px;
   color: var(--rocket);
   font-size: 14px;
@@ -731,9 +756,6 @@ h3 {
 }
 
 @media (max-width: 840px) {
-  .hero {
-    min-height: 690px;
-  }
   .hero-body {
     min-height: 618px;
   }
@@ -744,23 +766,29 @@ h3 {
   }
 }
 
+@media (max-width: 650px) {
+  .site-nav {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-block: 8px;
+  }
+  .site-nav .mark {
+    grid-row: span 2;
+  }
+  .nav-links {
+    justify-content: flex-start;
+    gap: clamp(10px, 3vw, 20px);
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+  .nav-parts a {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 600px) {
   .container,
   .chapter {
     width: calc(100% - 32px);
-  }
-  .site-nav {
-    min-height: 64px;
-    gap: 12px;
-  }
-  .hero-nav-actions .pill {
-    padding-inline: 12px;
-  }
-  .nav-links {
-    display: none;
-  }
-  .hero {
-    min-height: max(680px, min(830px, 94svh));
   }
   .hero-art {
     inset: 0;

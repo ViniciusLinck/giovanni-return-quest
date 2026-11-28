@@ -4,6 +4,7 @@ import { Battles } from './components/Battles.jsx';
 import { Dungeons } from './components/Dungeons.jsx';
 import { Hero } from './components/Hero.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
+import { SiteHeader } from './components/SiteHeader.jsx';
 import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
 
@@ -17,6 +18,7 @@ function Preparation() {
   return (
     <section className="chapter" id="preparacao" aria-labelledby="preparacao-titulo">
       <div className="chapter-intro" data-reveal>
+        <p className="chapter-label">Parte 1 da quest</p>
         <h2 id="preparacao-titulo">Primeiros passos</h2>
         <p>Depois de concluir The Time Traveler Quest, fale com Looker e os NPCs na delegacia de Goldenrod. Vença os duelos para recuperar as Strange Balls que contêm os Pokémon sequestrados.</p>
       </div>
@@ -99,13 +101,16 @@ export function App() {
 
   return (
     <div ref={page}>
+      <SiteHeader />
       <Hero />
       <main id="conteudo" tabIndex={-1}>
-        <Preparation />
-        <RocketTeam />
-        <Battles />
-        <Rewards />
-        <NextSteps />
+        <section id="parte-1" aria-label="Parte 1 da quest">
+          <Preparation />
+          <RocketTeam />
+          <Battles />
+          <Rewards />
+          <NextSteps />
+        </section>
         <Dungeons />
       </main>
       <Closing />

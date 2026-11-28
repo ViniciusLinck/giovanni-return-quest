@@ -88,7 +88,7 @@ export function Dungeons() {
     <section className="dungeon-stage" id="parte-2" aria-labelledby="parte-2-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p>Parte 2 da quest</p>
+          <p className="chapter-label">Parte 2 da quest</p>
           <h2 id="parte-2-titulo">Dungeons do Mt. Silver</h2>
           <p>Fale com Silver no início do Mt. Silver. Ele indica cinco locais e pede que você investigue quatro deles. Complete as quatro dungeons para encontrá-lo na Meteor Cave.</p>
         </div>
