@@ -10,7 +10,7 @@ export default {
   'Parte 4': ['Part 4', 'Parte 4', 'Część 4'],
   'Parte 5': ['Part 5', 'Parte 5', 'Część 5'],
   'Parte 6': ['Part 6', 'Parte 6', 'Część 6'],
-  'Parte Final': ['Final Part', 'Parte final', 'Część finałowa'],
+  'Parte Final': ['Final part', 'Parte final', 'Ostatnia część'],
   Créditos: ['Credits', 'Créditos', 'Autorzy'],
   'Encontre os dez NPCs, prepare seu time e recupere as 30 Strange Balls.': [
     'Find the ten NPCs, assemble your team, and recover the 30 Strange Balls.',
@@ -26,7 +26,7 @@ export default {
   ],
   'Equipe Rocket': ['Team Rocket', 'Equipo Rocket', 'Zespół R'],
   'Galeria de personagens da Equipe Rocket. Nesta etapa, os duelos são contra os clãs listados em NPCs para duelar.': [
-    'Team Rocket character gallery. In this part you’ll face the clans listed in NPC duels.',
+    'Team Rocket character gallery. The battles in this part are against the clan NPCs listed under “NPCs to battle.”',
     'Galería de personajes del Equipo Rocket. En esta etapa te enfrentarás a los clanes indicados en Duelos contra NPC.',
     'Galeria postaci Zespołu R. Na tym etapie walczysz z klanami wymienionymi w sekcji Pojedynki z NPC.',
   ],
@@ -42,9 +42,9 @@ export default {
   ],
   Copiado: ['Copied', 'Copiado', 'Skopiowano'],
   Copiar: ['Copy', 'Copiar', 'Kopiuj'],
-  'Coordenadas copiadas.': ['Coordinates copied.', 'Coordenadas copiadas.', 'Współrzędne skopiowane.'],
+  'Coordenadas copiadas.': ['Coordinates copied.', 'Coordenadas copiadas.', 'Skopiowano współrzędne.'],
   'Cópia bloqueada. Copie a coordenada manualmente.': [
-    'Clipboard access was blocked. Copy the coordinates manually.',
+    'Couldn’t copy the coordinates. Copy them manually.',
     'El acceso al portapapeles está bloqueado. Copia las coordenadas manualmente.',
     'Dostęp do schowka jest zablokowany. Skopiuj współrzędne ręcznie.',
   ],
@@ -55,7 +55,7 @@ export default {
     'Fuentes de las rutas, imágenes e información utilizadas en esta guía.',
     'Źródła tras, ilustracji i informacji wykorzystanych w poradniku.',
   ],
-  Pessoas: ['People', 'Colaboradores', 'Współtwórcy'],
+  Pessoas: ['Contributors', 'Colaboradores', 'Współtwórcy'],
   'Criação, desenvolvimento e manutenção do guia.': [
     'Created, developed, and maintained the guide.',
     'Creación, desarrollo y mantenimiento de la guía.',
@@ -65,7 +65,7 @@ export default {
   'Experiência do usuário, design e refinamento visual.': [
     'User experience, design, and visual refinements.',
     'Experiencia de usuario, diseño y mejoras visuales.',
-    'Projekt interfejsu, wrażenia użytkownika i dopracowanie grafiki.',
+    'Projektowanie, doświadczenie użytkownika i dopracowanie warstwy wizualnej.',
   ],
   'GitHub de Thiago Ferreira': ['Thiago Ferreira on GitHub', 'Thiago Ferreira en GitHub', 'Thiago Ferreira w GitHubie'],
   'Rotas compartilhadas.': ['Shared routes.', 'Rutas compartidas.', 'Udostępnienie tras.'],
@@ -84,19 +84,19 @@ export default {
   'Prints das rotas via Lightshot': [
     'Route screenshots via Lightshot',
     'Capturas de las rutas en Lightshot',
-    'Zrzuty ekranów tras w Lightshot',
+    'Zrzuty ekranu z trasami w Lightshot',
   ],
   'Trailer oficial no YouTube ↗': [
     'Official trailer on YouTube ↗',
     'Tráiler oficial en YouTube ↗',
-    'Oficjalny zwiastun w YouTube ↗',
+    'Oficjalny zwiastun na YouTube ↗',
   ],
   'Cards com adaptação do {0}': [
     'Cards adapted from the {0}',
     'Tarjetas adaptadas del {0}',
     'Karty na podstawie komponentu {0}',
   ],
-  'Card do shadcn': ['shadcn Card', 'componente Card de shadcn', 'Card z shadcn'],
+  'Card do shadcn': ['shadcn Card', 'componente Card de shadcn', 'Card (shadcn)'],
   'Site feito por fãs, sem vínculo com o PokeXGames.': [
     'A fan-made site unaffiliated with PokeXGames.',
     'Sitio creado por fans, sin afiliación con PokeXGames.',
@@ -111,7 +111,7 @@ export default {
   'Guia da Giovanni’s Return Quest no PokeXGames. Consulte os dez NPCs, as dungeons do Mt. Silver, os duelos da Liga de Johto e a rota do Celebi.':
     [
       'A guide to Giovanni’s Return Quest in PokeXGames, covering the ten NPCs, Mt. Silver dungeons, Johto League duels, and Celebi’s route.',
-      'Guía de Giovanni’s Return Quest en PokeXGames. Consulta los diez NPC, las mazmorras del Monte Plateado, los duelos de la Liga de Johto y la ruta de Celebi.',
-      'Poradnik do Giovanni’s Return Quest w PokeXGames. Sprawdź lokalizacje dziesięciu NPC, lochy Mt. Silver, pojedynki w Lidze Johto i trasę Celebiego.',
+      'Guía de Giovanni’s Return Quest en PokeXGames. Consulta las ubicaciones de los diez NPC, las mazmorras de Mt. Silver, los duelos de la Liga de Johto y la ruta de Celebi.',
+      'Poradnik do zadania „Giovanni’s Return Quest” w PokeXGames. Sprawdź lokalizacje dziesięciu NPC, lochy Mt. Silver, pojedynki w Lidze Johto i trasę Celebiego.',
     ],
 };

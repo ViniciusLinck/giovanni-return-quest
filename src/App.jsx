@@ -18,9 +18,9 @@ import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
 
 const rewards = [
-  { name: 'Easy', coins: 1 },
-  { name: 'Hardtec', coins: 2 },
-  { name: 'Extremo', coins: 3 },
+  { name: 'Normal', coins: 1 },
+  { name: 'Hard', coins: 2 },
+  { name: 'Extreme', coins: 3 },
 ];
 
 // Dez NPCs, uma vitória contada por NPC: o total de coins é o valor por vitória vezes as vitórias.
@@ -60,7 +60,7 @@ function Rewards() {
         <div className="reward-grid" data-reveal>
           {rewards.map(({ name, coins }) => (
             <article className="reward-card" key={name}>
-              <h3>{t(name)}</h3>
+              <h3>{name}</h3>
               <p className="reward-total">{t.rich('{0} coins', <strong>{coins * COUNTED_WINS}</strong>)}</p>
               <p>{t('10KK de XP no total')}</p>
               <p>

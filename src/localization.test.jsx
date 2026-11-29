@@ -58,6 +58,7 @@ describe('idiomas do guia', () => {
       'Team Rocket Headquarters',
       'Quest rewards',
       'Credits and Acknowledgments',
+      'Complete every challenge on Extreme on your first run to earn these rewards.',
       'Inside Olivine Lighthouse.',
       'Copy coordinates',
       'aria-label="Home"',
@@ -68,13 +69,14 @@ describe('idiomas do guia', () => {
     [
       'es',
       'Primeros pasos',
-      'Mazmorras del Monte Plateado',
+      'Mazmorras de Mt. Silver',
       'Liga de Johto',
       'Ruta de Celebi',
       'Nave del Equipo Rocket',
       'Cuartel general del Equipo Rocket',
       'Recompensas de la misión',
       'Créditos y agradecimientos',
+      'Completa todos los desafíos en dificultad Extreme la primera vez que hagas la misión para obtener estas recompensas.',
       'Dentro del faro de Olivine.',
       'Copiar coordenadas',
       'aria-label="Inicio"',
@@ -92,11 +94,12 @@ describe('idiomas do guia', () => {
       'Kwatera główna Zespołu R',
       'Nagrody za zadanie',
       'Autorzy i podziękowania',
+      'Aby zdobyć te nagrody, ukończ wszystkie wyzwania na poziomie Extreme przy pierwszym przejściu zadania.',
       'W latarni w Olivine.',
       'Kopiuj współrzędne',
       'aria-label="Początek"',
-      '2 monety + 1KK XP za zwycięstwo',
-      '2 Pokémony wciąż czekają na identyfikację.',
+      '2 monety + 1 mln XP za zwycięstwo',
+      'Niezidentyfikowane Pokémony: 2',
       'Przywraca 40 punktów czerwonej energii.',
     ],
   ])('localiza o guia completo em %s e preserva referências da rota', (language, ...words) => {
@@ -108,5 +111,10 @@ describe('idiomas do guia', () => {
       expect(html.match(pattern)).toEqual(portuguese.match(pattern));
     }
     expect(html).toContain('<code>2641, 30362, 6</code>');
+  });
+
+  it.each(['pt-BR', 'en', 'es', 'pl'])('mostra os nomes das dificuldades do jogo em %s', (language) => {
+    const cards = [...renderGuide(language).matchAll(/class="reward-card"><h3>([^<]+)<\/h3>/g)];
+    expect(cards.map(([, label]) => label)).toEqual(['Normal', 'Hard', 'Extreme']);
   });
 });

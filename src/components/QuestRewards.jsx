@@ -229,7 +229,9 @@ export function QuestRewards() {
           title={t('Recompensas do Extremo')}
           id="recompensas-extremo"
           items={extremeRewards}
-          note={t('Recompensas indicadas para a dificuldade Extremo.')}
+          note={t(
+            'Conclua todos os desafios na dificuldade Extreme na primeira vez que fizer a quest para receber estas recompensas.',
+          )}
         />
         <h3 className="quest-reward-exchange-title" id="trocas-pos-quest">
           {t('Trocas pós-quest')}
