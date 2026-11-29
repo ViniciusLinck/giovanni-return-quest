@@ -211,95 +211,23 @@ export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
 
     prevVisible.current = new Set(visibleMap.keys());
 
-    // o hover: o cartão sob o mouse sobe e cresce, e os vizinhos se afastam e inclinam um pouco mais
-    const visibleEntries = [];
-    cardElements.forEach((el, i) => {
-      const slot = visibleMap.get(i);
-      if (slot !== undefined) visibleEntries.push({ el, slot });
-    });
-    visibleEntries.sort((a, b) => a.slot - b.slot);
-
-    let activeSlot = null;
-    let leaveTimer = null;
-    const centerSlot = visibleEntries.length >> 1;
-
-    const updateHoverLayout = (hoveredSlot) => {
+    const updateLayout = () => {
       const mult = getResponsiveMultiplier(root.clientWidth);
       const hM = getHeightMultiplier(root.clientWidth, container.clientHeight);
 
-      visibleEntries.forEach(({ el, slot }) => {
+      cardElements.forEach((el, i) => {
+        const slot = visibleMap.get(i);
+        if (slot === undefined) return;
         const base = config(slot);
-        let targetX = base.x * mult;
-        let targetY = base.y * hM;
-        let targetRot = base.rot;
-        let targetScale = base.scale;
-        let delay = 0;
-
-        if (hoveredSlot !== null) {
-          const distance = Math.abs(slot - hoveredSlot);
-          delay = distance * 0.02;
-
-          if (slot === hoveredSlot) {
-            targetY -= 2.5 * hM;
-            targetScale *= 1.08;
-          } else {
-            const normalized = centerSlot > 0 ? (slot - centerSlot) / centerSlot : 0;
-            const pushStrength = 8 * (1 - Math.abs(normalized)) * (1 + 0.2 * Math.max(0, 3 - distance));
-
-            if (slot < hoveredSlot) {
-              targetX -= pushStrength * mult;
-              targetRot -= 3 / (distance + 1);
-            } else {
-              targetX += pushStrength * mult;
-              targetRot += 3 / (distance + 1);
-            }
-
-            if (slot === visibleEntries.length - 1 && hoveredSlot < centerSlot) targetY -= 1 * hM;
-            if (slot === 0 && hoveredSlot > centerSlot) targetY -= 1 * hM;
-          }
-        } else {
-          delay = Math.abs(slot - centerSlot) * 0.02;
-        }
-
-        gsap.to(el, {
-          x: `${targetX}rem`,
-          y: `${targetY}rem`,
-          rotation: targetRot,
-          scale: targetScale,
-          duration: 0.5,
-          delay,
-          ease: 'elastic.out(1,.75)',
-          overwrite: 'auto',
+        gsap.set(el, {
+          x: `${base.x * mult}rem`,
+          y: `${base.y * hM}rem`,
+          rotation: base.rot,
+          scale: base.scale,
+          zIndex: base.zIndex,
         });
-        gsap.set(el, { zIndex: base.zIndex });
       });
     };
-
-    const enterHandlers = visibleEntries.map(({ el, slot }) => {
-      const handler = () => {
-        if (isAnimating.current) return;
-        if (leaveTimer) {
-          clearTimeout(leaveTimer);
-          leaveTimer = null;
-        }
-        if (activeSlot !== slot) {
-          activeSlot = slot;
-          updateHoverLayout(slot);
-        }
-      };
-      el.addEventListener('mouseenter', handler);
-      return { el, handler };
-    });
-
-    const onMouseLeave = () => {
-      if (isAnimating.current) return;
-      if (leaveTimer) clearTimeout(leaveTimer);
-      leaveTimer = setTimeout(() => {
-        activeSlot = null;
-        updateHoverLayout(null);
-      }, 50);
-    };
-    container.addEventListener('mouseleave', onMouseLeave);
 
     // a largura do carrossel mudou: o leque se abre de novo na faixa nova (a primeira medida é a de agora, e não conta)
     let measured = false;
@@ -308,15 +236,12 @@ export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
         measured = true;
         return;
       }
-      if (!isAnimating.current) updateHoverLayout(activeSlot);
+      if (!isAnimating.current) updateLayout();
     });
     ro.observe(root);
 
     return () => {
-      enterHandlers.forEach(({ el, handler }) => el.removeEventListener('mouseenter', handler));
-      container.removeEventListener('mouseleave', onMouseLeave);
       ro.disconnect();
-      if (leaveTimer) clearTimeout(leaveTimer);
     };
   }, [centerIndex, totalCards, getVisibleMap, needsPagination, inView]);
 

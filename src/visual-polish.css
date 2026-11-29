@@ -31,7 +31,6 @@
   border-color: #ed1c2440;
   background: radial-gradient(ellipse at 100% 0, #ed1c2422, transparent 58%), var(--tile);
   transition:
-    transform 250ms var(--action-ease),
     border-color 250ms,
     box-shadow 250ms;
 }
@@ -59,7 +58,6 @@
   letter-spacing: -0.05em;
 }
 .mission-stats li:hover {
-  transform: translateY(-4px);
   border-color: #ed1c24a0;
   box-shadow: 0 14px 35px #0005;
 }
@@ -168,8 +166,7 @@
 .credit-card {
   transition:
     border-color 250ms ease,
-    box-shadow 250ms ease,
-    transform 250ms ease;
+    box-shadow 250ms ease;
 }
 .reward-card:hover,
 .dungeon-card:hover,
@@ -177,7 +174,6 @@
 .credit-card:hover {
   border-color: #ed1c2470;
   box-shadow: 0 12px 32px #0004;
-  transform: translateY(-3px);
 }
 .reward-total strong {
   color: #ff6970;
