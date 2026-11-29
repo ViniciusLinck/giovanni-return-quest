@@ -21,9 +21,9 @@ export function animatePage(root) {
       if (!window.location.hash || window.location.hash === '#inicio') {
         gsap
           .timeline({ defaults: { ease: panelEase } })
-          .from(artwork, { scale: 1.085, duration: 1.35 }, 0)
+          .from('.hero-art', { opacity: 0, duration: 1.35 }, 0)
           .from(
-            select('.hero-context, .hero h1, .hero-summary, .hero .actions'),
+            select('.hero-context, .hero h1, .hero-summary, .hero .actions, .hero .fan-note'),
             {
               opacity: 0,
               y: 24,
@@ -53,9 +53,26 @@ export function animatePage(root) {
           scrollTrigger: { trigger: element, start: 'top 90%', once: true },
         });
       });
+
+      // Itens de resumo entram em cascata em vez do bloco inteiro de uma vez.
+      ScrollTrigger.batch('.mission-stats > li', {
+        start: 'top 92%',
+        once: true,
+        onEnter: (items) =>
+          gsap.from(items, {
+            opacity: 0,
+            y: 14,
+            duration: 0.5,
+            ease: panelEase,
+            stagger: 0.08,
+            clearProps: 'opacity,transform',
+          }),
+      });
     },
     root,
   );
 
-  return () => media.revert();
+  return () => {
+    media.revert();
+  };
 }

@@ -118,8 +118,8 @@ export function Dungeons() {
           <p className="chapter-label">Parte 2 da quest</p>
           <h2 id="parte-2-titulo">Dungeons do Mt. Silver</h2>
           <p>
-            Fale com Silver no início do Mt. Silver. Ele indica cinco locais e pede que você investigue quatro deles.
-            Complete as quatro dungeons para encontrá-lo na Meteor Cave.
+            Fale com Silver na entrada do Mt. Silver. Complete as quatro dungeons indicadas abaixo e encontre-o na
+            Meteor Cave.
           </p>
         </div>
         <div className="dungeon-brief" data-reveal>
@@ -150,11 +150,6 @@ export function Dungeons() {
             Ver a Parte 3
           </a>
         </section>
-        <p className="route-credit">
-          Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>
-          {' e do '}
-          <a href="https://play.pokemonshowdown.com/sprites/">Pokémon Showdown</a>.
-        </p>
       </div>
     </section>
   );

@@ -43,8 +43,8 @@ export function JohtoLeague() {
         <p className="chapter-label">Parte 3 da quest</p>
         <h2 id="parte-3-titulo">Liga de Johto</h2>
         <p>
-          Prepare seu time na delegacia de Goldenrod, encare a Equipe Rocket no caminho e vença os quatro duelos da
-          Liga.
+          Prepare seu time na delegacia de Goldenrod. Derrote os Rockets no caminho até a Liga de Johto e vença os
+          quatro duelos.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export function JohtoLeague() {
         </ol>
       </div>
 
-      <ul className="mission-stats league-limits" aria-label="Limites de tempo e duelos" data-reveal>
+      <ul className="mission-stats league-limits" aria-label="Limites de tempo e duelos">
         <li>
           <strong>50 min</strong> para a dungeon
         </li>
@@ -77,11 +77,11 @@ export function JohtoLeague() {
         </li>
       </ul>
 
-      <div className="chapter-intro league-intro" data-reveal>
+      <div className="chapter-intro league-intro" id="duelos-da-liga" data-reveal>
         <h3>Duelos da Liga</h3>
         <p>
-          Siga a ordem de cima para baixo. Cada linha mostra o Pokémon do NPC e qual usar contra ele. Você pode usar
-          Moomoo Milk e Medicine. Os NPCs não usam Moomoo Milk.
+          Enfrente os NPCs na ordem apresentada. Cada linha indica um Pokémon adversário e uma opção para enfrentá-lo.
+          Moomoo Milk e Medicine são permitidos; os NPCs não usam Moomoo Milk.
         </p>
       </div>
       <div className="battle-grid">
@@ -104,12 +104,6 @@ export function JohtoLeague() {
           Ver a Parte 4
         </a>
       </section>
-      <p className="route-credit">
-        Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>,{' do '}
-        <a href="https://play.pokemonshowdown.com/sprites/gen5-shiny/">Pokémon Showdown</a>
-        {' e da '}
-        <a href="https://github.com/PokeAPI/sprites/">PokéAPI</a>.
-      </p>
     </section>
   );
 }

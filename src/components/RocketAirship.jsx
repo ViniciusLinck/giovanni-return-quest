@@ -7,11 +7,11 @@ export function RocketAirship() {
         <p className="chapter-label">Parte 5 da quest</p>
         <h2 id="parte-5-titulo">Nave da Equipe Rocket</h2>
         <p>
-          Depois de derrotar o Mecha Rhyperior, assista à cena com Celebi e Giovanni. Interaja com o monitor indicado
-          por Celebi para iniciar a batalha.
+          Após derrotar Mecha Rhyperior, assista à cena e interaja com o monitor indicado por Celebi para iniciar a
+          batalha na nave.
         </p>
       </div>
-      <ul className="mission-stats" aria-label="Detalhes da batalha" data-reveal>
+      <ul className="mission-stats" aria-label="Detalhes da batalha">
         <li>
           <strong>7min 30s</strong> de batalha
         </li>
@@ -29,14 +29,14 @@ export function RocketAirship() {
         </div>
         <ul>
           <li>Você controla Mewtwo, que possui as habilidades de cura e Tri-Vision.</li>
-          <li>Desvie das mecânicas da batalha. Rocket Machines serão invocadas para atrapalhar.</li>
+          <li>Desvie dos ataques e das Rocket Machines invocadas durante a batalha.</li>
           <li>
             <strong>Vento:</strong> as hélices sopram na parte superior e inferior da arena. Apenas a faixa central é
             segura para andar.
           </li>
         </ul>
       </section>
-      <section className="dungeon-finish" aria-labelledby="nave-final" data-reveal>
+      <section className="dungeon-finish" id="nave-final" aria-labelledby="nave-final" data-reveal>
         <h3 id="nave-final">Depois da batalha</h3>
         <ol>
           <li>Giovanni aparecerá sobre a nave e uma cena começará.</li>

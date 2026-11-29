@@ -47,7 +47,7 @@ export function RocketHeadquarters() {
           </ul>
         </div>
 
-        <div className="dungeon-brief" data-reveal>
+        <div className="dungeon-brief" id="primeira-fase" data-reveal>
           <h3>Primeira fase</h3>
           <ul>
             <li>Evite os Rockets, as câmeras e as armadilhas que explodem no piso.</li>
@@ -86,7 +86,7 @@ export function RocketHeadquarters() {
           </ol>
         </div>
 
-        <div className="dungeon-finish" data-reveal>
+        <div className="dungeon-finish" id="segunda-fase" data-reveal>
           <h3>Segunda fase</h3>
           <ul className="quest-rules quest-boss-rules">
             <li>Se uma câmera te pegar, você fica com 50% de vida.</li>
@@ -111,7 +111,7 @@ export function RocketHeadquarters() {
           </ol>
         </div>
 
-        <div className="chapter-intro league-intro" data-reveal>
+        <div className="chapter-intro league-intro" id="duelo-jessie-james" data-reveal>
           <h3>Duelo contra Jessie e James</h3>
           <p>O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.</p>
         </div>
@@ -126,13 +126,6 @@ export function RocketHeadquarters() {
             Ver recompensas da quest
           </a>
         </div>
-        <p className="route-credit">
-          Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>
-          {', do '}
-          <a href="https://play.pokemonshowdown.com/sprites/gen5-shiny/">Pokémon Showdown</a>
-          {' e da '}
-          <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>.
-        </p>
       </div>
     </section>
   );

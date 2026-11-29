@@ -37,7 +37,7 @@ function CelebiDungeon() {
     <section id="dungeon-do-celebi" aria-labelledby="dungeon-do-celebi-titulo">
       <div className="chapter-intro league-intro" data-reveal>
         <h3 id="dungeon-do-celebi-titulo">Dungeon do Celebi</h3>
-        <p>Você controla Celebi e tem 40 minutos para passar pelos três andares.</p>
+        <p>Controle Celebi e conclua os três andares em até 40 minutos.</p>
       </div>
       <div className="dungeon-brief" data-reveal>
         <h4>Como jogar com Celebi</h4>
@@ -67,7 +67,7 @@ function CelebiDungeon() {
           </li>
         ))}
       </ol>
-      <div className="dungeon-finish" data-reveal>
+      <div className="dungeon-finish" id="recompensa-celebi" data-reveal>
         <h4>Recompensa do 3º andar</h4>
         <p className="league-prizes">
           <strong>5KK de XP</strong> e <strong>Radio Tape Number 030</strong>.
@@ -87,7 +87,9 @@ export function CelebiQuest() {
         <div className="chapter-intro" data-reveal>
           <p className="chapter-label">Parte 4 da quest</p>
           <h2 id="parte-4-titulo">Rota do Celebi</h2>
-          <p>Investigue as pistas da Equipe Rocket com Celebi e avance até o confronto com Mecha Rhyperior.</p>
+          <p>
+            Siga as pistas da Equipe Rocket até o Mt. Quena. Conclua a dungeon do Celebi para enfrentar Mecha Rhyperior.
+          </p>
         </div>
         <CelebiRoute />
         <CelebiDungeon />
@@ -109,9 +111,6 @@ export function CelebiQuest() {
             Ver a Parte 5
           </a>
         </section>
-        <p className="route-credit">
-          Ícones da <a href="https://wiki.pokexgames.com/index.php/Pok%C3%A9mon">Wiki PokeXGames</a>.
-        </p>
       </div>
     </section>
   );

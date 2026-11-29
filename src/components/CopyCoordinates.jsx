@@ -30,6 +30,7 @@ export function CopyCoordinates({ coordinates }) {
 
   return (
     <span className="copy-coordinates">
+      <span className="coordinates-label">Coordenadas</span>
       <code ref={text}>{coordinates}</code>
       <button
         className="copy-coordinates-button"

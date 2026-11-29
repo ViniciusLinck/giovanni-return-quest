@@ -1,0 +1,491 @@
+/* Os itens continuam na área do mapa durante o hover e o foco. */
+.site-map[data-home] .site-map-parts > li:hover,
+.site-map[data-home] .site-map-parts > li:focus-within {
+  transform: none;
+}
+.site-map[data-home] .site-map-parts > li:hover a,
+.site-map[data-home] .site-map-parts > li:focus-within a {
+  color: var(--rocket);
+}
+.chapter-intro .chapter-label {
+  display: inline-grid;
+  grid-template-columns: 6px auto;
+  align-items: center;
+  vertical-align: middle;
+}
+.chapter-intro .chapter-label::before {
+  display: block;
+  align-self: center;
+}
+
+/* Os números dos objetivos também servem como pontos de orientação visual. */
+.mission-stats {
+  counter-reset: mission;
+}
+.mission-stats li {
+  counter-increment: mission;
+  position: relative;
+  overflow: hidden;
+  min-height: 155px;
+  padding: 28px;
+  border-color: #ed1c2440;
+  background: radial-gradient(ellipse at 100% 0, #ed1c2422, transparent 58%), var(--tile);
+  transition:
+    transform 250ms var(--action-ease),
+    border-color 250ms,
+    box-shadow 250ms;
+}
+.mission-stats li::before {
+  content: '0' counter(mission);
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: #ed1c2499;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.mission-stats li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rocket), transparent 70%);
+}
+.mission-stats strong {
+  color: #fff;
+  font-size: clamp(42px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.mission-stats li:hover {
+  transform: translateY(-4px);
+  border-color: #ed1c24a0;
+  box-shadow: 0 14px 35px #0005;
+}
+
+/* Clãs independentes podem ser abertos sem alterar os demais cards. */
+#duelos.chapter {
+  width: calc(100% - 2 * clamp(24px, 4vw, 80px));
+}
+.npc-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.npc-grid > .battle-card {
+  display: block;
+  grid-row: auto;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--npc-color) 35%, var(--rule));
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+.battle-card:hover,
+.battle-card[open] {
+  border-color: var(--npc-color);
+  box-shadow: 0 12px 30px #0004;
+}
+.battle-card > .battle-heading {
+  display: flex;
+  min-height: 90px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--npc-color) 12%, var(--tile)), var(--tile) 70%);
+}
+.battle-heading::-webkit-details-marker {
+  display: none;
+}
+.battle-heading:focus-visible {
+  outline: 2px solid var(--npc-color);
+  outline-offset: -4px;
+}
+.battle-heading-copy {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.battle-heading-copy strong {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+.battle-heading-copy > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.battle-toggle {
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  border-right: 2px solid var(--npc-color);
+  border-bottom: 2px solid var(--npc-color);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 200ms;
+}
+.battle-card[open] .battle-toggle {
+  transform: rotate(225deg) translateY(-3px);
+}
+.battle-card .battle-body {
+  display: block;
+}
+.battle-body-inner {
+  padding: 20px;
+  border-top: 1px solid var(--rule);
+}
+/* Identificação visível também nas coordenadas inseridas no meio de frases. */
+.copy-coordinates {
+  padding: 4px 5px 4px 10px;
+  border: 1px solid #ffffff1a;
+  border-radius: 7px;
+  background: #101012b3;
+  vertical-align: middle;
+}
+.coordinates-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.copy-coordinates-button {
+  min-height: 30px;
+  background: #ffffff0a;
+  transition:
+    border-color 200ms,
+    color 200ms,
+    background-color 200ms;
+}
+.copy-coordinates-button:hover {
+  background: #ed1c241a;
+}
+
+/* Superfícies respondem à interação sem competir com o conteúdo. */
+.reward-card,
+.dungeon-card,
+.league-card,
+.credit-card {
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+.reward-card:hover,
+.dungeon-card:hover,
+.league-card:hover,
+.credit-card:hover {
+  border-color: #ed1c2470;
+  box-shadow: 0 12px 32px #0004;
+  transform: translateY(-3px);
+}
+.reward-total strong {
+  color: #ff6970;
+}
+@media (max-width: 600px) {
+  #duelos.chapter {
+    width: calc(100% - 32px);
+  }
+  .npc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mission-stats li {
+    min-height: 0;
+  }
+}
+
+/* Uma régua comum marca a passagem entre blocos e partes do guia. */
+#parte-1 > section,
+main > section:not(#parte-1) {
+  position: relative;
+  border-top: 1px solid #ed1c2445;
+}
+#parte-1 > section::before,
+main > section:not(#parte-1)::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: min(120px, 20%);
+  height: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--rocket), transparent);
+  pointer-events: none;
+}
+#parte-1 > section {
+  padding-top: max(80px, 7vw);
+  padding-bottom: max(80px, 7vw);
+}
+
+/* A galeria é independente da lista de NPCs e acompanha a leitura no desktop. */
+.rocket-battles-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(70px, 7vw, 100px) clamp(24px, 4vw, 80px);
+  border-top: 1px solid #ed1c2445;
+  background: var(--charcoal);
+}
+.rocket-battles-layout .team-stage {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+}
+.rocket-battles-layout .team-stage .container,
+.rocket-battles-layout #duelos.chapter {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.rocket-battles-layout .team-stage h2 {
+  margin-bottom: 16px;
+}
+.team-caption {
+  max-width: 38ch;
+  margin: 0 auto 24px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+.rocket-battles-layout .chapter-intro {
+  margin-bottom: 32px;
+}
+@media (max-width: 900px) {
+  .rocket-battles-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 24px;
+  }
+  .rocket-battles-layout .team-stage {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .rocket-battles-layout {
+    padding-inline: 16px;
+  }
+}
+
+/* Margens simétricas deixam espaço para o mapa sobre o conteúdo. */
+@media (min-width: 1400px) {
+  main .container,
+  main .chapter:not(.credits) {
+    width: calc(100% - 2 * clamp(180px, 12vw, 220px));
+    margin-inline: auto;
+  }
+  .credits,
+  .rocket-battles-layout {
+    padding-inline: clamp(180px, 12vw, 220px);
+  }
+  .rocket-battles-layout .team-stage .container,
+  .rocket-battles-layout #duelos.chapter {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Recompensas em linhas para comparar itens e custos sem cards individuais. */
+.reward-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--tile);
+}
+.reward-table-wrap:focus-visible {
+  outline: 2px solid var(--rocket);
+  outline-offset: 3px;
+}
+.reward-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.5;
+}
+.reward-table th,
+.reward-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.reward-table thead th {
+  background: #141416;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.reward-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.reward-table tbody tr {
+  transition: background-color 200ms ease;
+}
+.reward-table tbody tr:hover {
+  background: #ffffff09;
+}
+.reward-table tbody th {
+  width: 32%;
+  color: var(--white);
+  font-weight: 700;
+}
+.reward-table td {
+  color: var(--muted);
+  font-size: 14px;
+}
+.reward-table-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+.reward-table .quest-reward-icon {
+  width: 46px;
+  flex-basis: 46px;
+  border-radius: 8px;
+}
+.reward-table .quest-reward-coins {
+  color: var(--reward-metal);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .reward-table {
+    min-width: 590px;
+  }
+  .reward-table th,
+  .reward-table td {
+    padding: 12px;
+  }
+}
+
+/* O mapa flutua sobre o conteúdo, sem painel de fundo. */
+.site-map:not([data-home]) {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.site-map:not([data-home]) .site-map-label {
+  text-shadow:
+    0 1px 5px #000,
+    0 0 8px #000;
+}
+.quest-rewards-banner.chapter-intro {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.quest-rewards-banner.chapter-intro p.chapter-label {
+  margin: 0 0 20px;
+  color: #ff6970;
+  line-height: 1.3;
+}
+.quest-rewards-banner.chapter-intro p:not(.chapter-label) {
+  margin: 18px 0 0;
+}
+.reward-table th,
+.reward-table td {
+  padding: 8px 12px;
+}
+.reward-table tbody th,
+.reward-table td {
+  font-size: 13px;
+}
+.reward-table .quest-reward-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.reward-table .quest-reward-icon img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.reward-table-item {
+  gap: 10px;
+}
+.reward-table tfoot td {
+  text-align: center;
+  background: #141416;
+}
+.reward-experience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+}
+.reward-experience strong {
+  color: var(--white);
+}
+.reward-experience > span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.hero-context::before,
+.chapter-intro .chapter-label::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: url('https://wiki.pokexgames.com/images/8/8e/Poke-ball%281%29.png') center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  vertical-align: middle;
+}
+.hero-context::before {
+  margin-right: 8px;
+}
+.chapter-intro .chapter-label {
+  grid-template-columns: 16px auto;
+}
+
+.credits > .credit-note {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.credit-group + .credit-group {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+.credit-group-title {
+  font-size: 18px;
+  color: var(--white);
+}
+.credit-group .credit-grid {
+  margin-top: 16px;
+}
+.credit-card {
+  display: flex;
+  flex-direction: column;
+}
+.credit-card .stream-links {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* Os sprites da Liga mantêm a proporção e nunca excedem 32 pixels. */
+.league-team .pokemon-entry img {
+  width: auto;
+  height: auto;
+  max-width: 32px;
+  max-height: 32px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.league-team .pokemon-entry {
+  min-width: 0;
+}
+.league-team th,
+.league-team td {
+  vertical-align: middle;
+}
