@@ -1,10 +1,13 @@
+import { useLanguage } from './localization/LanguageProvider.jsx';
 import { useLayoutEffect, useRef } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import giovanniFooter from '../assets/giovanni-footer.png';
 import { Battles } from './components/Battles.jsx';
 import { CelebiQuest } from './components/CelebiQuest.jsx';
 import { Dungeons } from './components/Dungeons.jsx';
 import { Hero } from './components/Hero.jsx';
 import { JohtoLeague } from './components/JohtoLeague.jsx';
+import { LanguagePicker } from './components/LanguagePicker.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { RocketAirship } from './components/RocketAirship.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
@@ -24,49 +27,46 @@ const rewards = [
 const COUNTED_WINS = 10;
 
 function Preparation() {
+  const { t } = useLanguage();
   return (
     <section className="chapter" id="preparacao" aria-labelledby="preparacao-titulo">
       <div className="chapter-intro" data-reveal>
-        <p className="chapter-label">Parte 1 da quest</p>
-        <h2 id="preparacao-titulo">Primeiros passos</h2>
+        <p className="chapter-label">{t('Parte 1 da quest')}</p>
+        <h2 id="preparacao-titulo">{t('Primeiros passos')}</h2>
         <p>
-          Após concluir The Time Traveler Quest, fale com Looker na delegacia de Goldenrod. Derrote os dez NPCs para
-          recuperar as 30 Strange Balls necessárias para avançar.
+          {t(
+            'Após concluir The Time Traveler Quest, fale com Looker na delegacia de Goldenrod. Derrote os dez NPCs para recuperar as 30 Strange Balls necessárias para avançar.',
+          )}
         </p>
       </div>
-      <ul className="mission-stats" aria-label="Objetivos das batalhas">
-        <li>
-          <strong>10</strong> batalhas 3×3
-        </li>
-        <li>
-          <strong>3</strong> Strange Balls por vitória
-        </li>
-        <li>
-          <strong>30</strong> Strange Balls para avançar
-        </li>
+      <ul className="mission-stats" aria-label={t('Objetivos das batalhas')}>
+        <li>{t.rich('{0} batalhas 3×3', <strong>10</strong>)}</li>
+        <li>{t.rich('{0} Strange Balls por vitória', <strong>3</strong>)}</li>
+        <li>{t.rich('{0} Strange Balls para avançar', <strong>30</strong>)}</li>
       </ul>
     </section>
   );
 }
 
 function Rewards() {
+  const { t } = useLanguage();
   return (
     <section className="reward-stage" id="recompensas" aria-labelledby="recompensas-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">Parte 1 · Recompensas</p>
-          <h2 id="recompensas-titulo">Recompensas</h2>
+          <p className="chapter-label">{t('Parte 1 · Recompensas')}</p>
+          <h2 id="recompensas-titulo">{t('Recompensas')}</h2>
         </div>
         <div className="reward-grid" data-reveal>
           {rewards.map(({ name, coins }) => (
             <article className="reward-card" key={name}>
-              <h3>{name}</h3>
-              <p className="reward-total">
-                <strong>{coins * COUNTED_WINS}</strong> coins
-              </p>
-              <p>10KK de XP no total</p>
+              <h3>{t(name)}</h3>
+              <p className="reward-total">{t.rich('{0} coins', <strong>{coins * COUNTED_WINS}</strong>)}</p>
+              <p>{t('10KK de XP no total')}</p>
               <p>
-                {coins} {coins === 1 ? 'coin' : 'coins'} + 1KK de XP por vitória
+                {t(coins === 1 ? '{coins} coin + 1KK de XP por vitória' : '{coins} coins + 1KK de XP por vitória', {
+                  coins,
+                })}
               </p>
             </article>
           ))}
@@ -77,6 +77,7 @@ function Rewards() {
 }
 
 function NextSteps() {
+  const { t } = useLanguage();
   return (
     <section className="chapter next-steps" id="silver" aria-labelledby="silver-titulo">
       <img
@@ -85,17 +86,17 @@ function NextSteps() {
         width="427"
         height="468"
         loading="lazy"
-        alt="Giovanni com Meowth e Persian sobre o R da Equipe Rocket"
+        alt={t('Giovanni com Meowth e Persian sobre o R da Equipe Rocket')}
       />
       <div data-reveal>
-        <h2 id="silver-titulo">Encontre Silver</h2>
+        <h2 id="silver-titulo">{t('Encontre Silver')}</h2>
         <ol>
-          <li>Com as 30 Strange Balls, volte à delegacia de Goldenrod.</li>
-          <li>Depois das cenas, vá ao Mt. Silver.</li>
-          <li>Fale com Silver do lado de fora do Mt. Silver para seguir para a segunda parte.</li>
+          <li>{t('Com as 30 Strange Balls, volte à delegacia de Goldenrod.')}</li>
+          <li>{t('Depois das cenas, vá ao Mt. Silver.')}</li>
+          <li>{t('Fale com Silver do lado de fora do Mt. Silver para seguir para a segunda parte.')}</li>
         </ol>
         <a className="pill pill-dark" href="#parte-2">
-          Ver a Parte 2
+          {t('Ver a Parte 2')}
         </a>
       </div>
     </section>
@@ -103,27 +104,28 @@ function NextSteps() {
 }
 
 function Credits() {
+  const { t } = useLanguage();
   return (
     <section className="chapter credits" id="creditos" aria-labelledby="creditos-titulo">
       <div className="chapter-intro" data-reveal>
-        <p className="chapter-label">Fim do guia</p>
-        <h2 id="creditos-titulo">Créditos e Agradecimentos</h2>
-        <p>Fontes das rotas, imagens e informações usadas neste guia.</p>
+        <p className="chapter-label">{t('Fim do guia')}</p>
+        <h2 id="creditos-titulo">{t('Créditos e Agradecimentos')}</h2>
+        <p>{t('Fontes das rotas, imagens e informações usadas neste guia.')}</p>
       </div>
       <section className="credit-group" aria-labelledby="creditos-pessoas" data-reveal>
         <h3 id="creditos-pessoas" className="credit-group-title">
-          Pessoas
+          {t('Pessoas')}
         </h3>
         <div className="credit-grid">
           <article className="credit-card">
             <h3>Vinícius Linck</h3>
-            <p>Criação, desenvolvimento e manutenção do guia.</p>
+            <p>{t('Criação, desenvolvimento e manutenção do guia.')}</p>
             <div className="stream-links">
               <a
                 href="https://github.com/ViniciusLinck"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub de Vinícius Linck"
+                aria-label={t('GitHub de Vinícius Linck')}
               >
                 <GithubIcon />
               </a>
@@ -131,13 +133,13 @@ function Credits() {
           </article>
           <article className="credit-card">
             <h3>Thiago Ferreira</h3>
-            <p>Experiência do usuário, design e refinamento visual.</p>
+            <p>{t('Experiência do usuário, design e refinamento visual.')}</p>
             <div className="stream-links">
               <a
                 href="https://github.com/thiagoferreiradev"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub de Thiago Ferreira"
+                aria-label={t('GitHub de Thiago Ferreira')}
               >
                 <GithubIcon />
               </a>
@@ -145,14 +147,14 @@ function Credits() {
           </article>
           <article className="credit-card">
             <h3>@MassRoon</h3>
-            <p>Rotas compartilhadas.</p>
+            <p>{t('Rotas compartilhadas.')}</p>
             <div className="stream-links">
               <a
                 className="stream-twitch"
                 href="https://www.twitch.tv/massroon"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="MassRoon na Twitch"
+                aria-label={t('MassRoon na Twitch')}
               >
                 <TwitchIcon />
               </a>
@@ -161,7 +163,7 @@ function Credits() {
                 href="https://kick.com/massroon"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="MassRoon no Kick"
+                aria-label={t('MassRoon no Kick')}
               >
                 <KickIcon />
               </a>
@@ -171,44 +173,50 @@ function Credits() {
       </section>
       <section className="credit-group" aria-labelledby="creditos-fontes" data-reveal>
         <h3 id="creditos-fontes" className="credit-group-title">
-          Fontes e recursos
+          {t('Fontes e recursos')}
         </h3>
         <div className="credit-grid">
           <article className="credit-card">
-            <h3>Ícones e sprites</h3>
+            <h3>{t('Ícones e sprites')}</h3>
             <ul>
               <li>
-                <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal">Wiki PokeXGames</a> — ícones de Pokémon e
-                clãs
+                {t.rich(
+                  '{0} — ícones de Pokémon e clãs',
+                  <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal">Wiki PokeXGames</a>,
+                )}
               </li>
               <li>
-                <a href="https://play.pokemonshowdown.com/sprites/">Pokémon Showdown</a> — sprites shiny
+                {t.rich(
+                  '{0} — sprites shiny',
+                  <a href="https://play.pokemonshowdown.com/sprites/">Pokémon Showdown</a>,
+                )}
               </li>
-              <li>
-                <a href="https://github.com/PokeAPI/sprites">PokéAPI</a> — sprites
-              </li>
+              <li>{t.rich('{0} — sprites', <a href="https://github.com/PokeAPI/sprites">PokéAPI</a>)}</li>
             </ul>
           </article>
           <article className="credit-card">
-            <h3>Guias e mídia</h3>
+            <h3>{t('Guias e mídia')}</h3>
             <ul>
-              <li>Prints das rotas via Lightshot</li>
+              <li>{t('Prints das rotas via Lightshot')}</li>
               <li>
                 <a href={trailerUrl} target="_blank" rel="noreferrer">
-                  Trailer oficial no YouTube ↗
+                  {t('Trailer oficial no YouTube ↗')}
                 </a>
               </li>
               <li>
-                Cards com adaptação do <a href="https://21st.dev/@shadcn/components/card">Card do shadcn</a>
+                {t.rich(
+                  'Cards com adaptação do {0}',
+                  <a href="https://21st.dev/@shadcn/components/card">{t('Card do shadcn')}</a>,
+                )}
               </li>
             </ul>
           </article>
         </div>
       </section>
-      <p className="credit-note">Site feito por fãs, sem vínculo com o PokeXGames.</p>
+      <p className="credit-note">{t('Site feito por fãs, sem vínculo com o PokeXGames.')}</p>
       <p className="credit-back" data-reveal>
         <a className="pill pill-dark" href="#inicio">
-          Voltar ao início ↑
+          {t('Voltar ao início ↑')}
         </a>
       </p>
     </section>
@@ -216,6 +224,7 @@ function Credits() {
 }
 
 export function App() {
+  const { language, t } = useLanguage();
   const page = useRef(null);
   useLayoutEffect(() => {
     const cleanUpMotion = animatePage(page.current);
@@ -224,15 +233,20 @@ export function App() {
     return cleanUpMotion;
   }, []);
 
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh(true);
+  }, [language]);
+
   return (
     <div ref={page}>
       <a className="skip-link" href="#conteudo">
-        Ir para o guia
+        {t('Ir para o guia')}
       </a>
+      <LanguagePicker />
       <SiteMap />
       <Hero />
       <main id="conteudo" tabIndex={-1}>
-        <section id="parte-1" aria-label="Parte 1 da quest">
+        <section id="parte-1" aria-label={t('Parte 1 da quest')}>
           <Preparation />
           <div className="rocket-battles-layout">
             <RocketTeam />

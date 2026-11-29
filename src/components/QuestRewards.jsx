@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import moneySuitcase from '../../assets/rewards/money-suitcase.png';
 import dice from '../../assets/rewards/dice.png';
 import teleportUpgrade from '../../assets/rewards/teleport-upgrade.png';
@@ -141,15 +142,16 @@ function RewardIcon({ icon }) {
 }
 
 function RewardTable({ items, exchange = false, label, experience = [] }) {
+  const { t } = useLanguage();
   return (
     <div className="reward-table-wrap" role="region" aria-label={label} tabIndex={0}>
       <table className="reward-table">
         <thead>
           <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Descrição</th>
-            {exchange && <th scope="col">Custo</th>}
-            {exchange && <th scope="col">Limite</th>}
+            <th scope="col">{t('Item')}</th>
+            <th scope="col">{t('Descrição')}</th>
+            {exchange && <th scope="col">{t('Custo')}</th>}
+            {exchange && <th scope="col">{t('Limite')}</th>}
           </tr>
         </thead>
         <tbody>
@@ -158,10 +160,10 @@ function RewardTable({ items, exchange = false, label, experience = [] }) {
               <th scope="row">
                 <span className="reward-table-item">
                   <RewardIcon icon={icon} />
-                  <span>{name}</span>
+                  <span>{t(name)}</span>
                 </span>
               </th>
-              <td>{description || '—'}</td>
+              <td>{description ? t(description) : '—'}</td>
               {exchange && (
                 <td>
                   <span className="quest-reward-coins">
@@ -170,7 +172,7 @@ function RewardTable({ items, exchange = false, label, experience = [] }) {
                   {cash && <> + {cash}</>}
                 </td>
               )}
-              {exchange && <td>{limit ? `${limit} por personagem` : 'Sem limite'}</td>}
+              {exchange && <td>{limit ? t('{limit} por personagem', { limit }) : t('Sem limite')}</td>}
             </tr>
           ))}
         </tbody>
@@ -181,8 +183,8 @@ function RewardTable({ items, exchange = false, label, experience = [] }) {
                 <td colSpan={2}>
                   <span className="reward-experience">
                     <RewardIcon icon={icon} />
-                    <strong>{name}</strong>
-                    <span>{condition}</span>
+                    <strong>{t(name)}</strong>
+                    <span>{t(condition)}</span>
                   </span>
                 </td>
               </tr>
@@ -207,29 +209,30 @@ function EarnedRewardGroup({ title, id, items, note, experience }) {
 }
 
 export function QuestRewards() {
+  const { t } = useLanguage();
   return (
     <section className="quest-rewards" id="recompensas-quest" aria-labelledby="recompensas-quest-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">Parte final</p>
-          <h2 id="recompensas-quest-titulo">Recompensas da quest</h2>
-          <p>Recompensas por concluir a quest e itens disponíveis em troca de Rocket Coins.</p>
+          <p className="chapter-label">{t('Parte final')}</p>
+          <h2 id="recompensas-quest-titulo">{t('Recompensas da quest')}</h2>
+          <p>{t('Recompensas por concluir a quest e itens disponíveis em troca de Rocket Coins.')}</p>
         </div>
         <EarnedRewardGroup
-          title="Recompensas de conclusão"
+          title={t('Recompensas de conclusão')}
           id="recompensas-conclusao"
           items={completionRewards}
           experience={experienceRewards}
-          note="A experiência recebida depende do nível do personagem."
+          note={t('A experiência recebida depende do nível do personagem.')}
         />
         <EarnedRewardGroup
-          title="Recompensas do Extremo"
+          title={t('Recompensas do Extremo')}
           id="recompensas-extremo"
           items={extremeRewards}
-          note="Recompensas indicadas para a dificuldade Extremo."
+          note={t('Recompensas indicadas para a dificuldade Extremo.')}
         />
         <h3 className="quest-reward-exchange-title" id="trocas-pos-quest">
-          Trocas pós-quest
+          {t('Trocas pós-quest')}
         </h3>
         {['Gold', 'Silver'].map((metal) => {
           const groupId = `recompensas-${metal.toLowerCase()}`;
@@ -247,14 +250,14 @@ export function QuestRewards() {
               </h3>
               <RewardTable
                 items={rewards.filter((reward) => reward.metal === metal)}
-                label={`Trocas por ${metal} Rocket Coins`}
+                label={t('Trocas por {metal} Rocket Coins', { metal })}
                 exchange
               />
             </section>
           );
         })}
         <p className="quest-nav-back">
-          <a href="#recompensas">Ver recompensas dos duelos iniciais ↑</a>
+          <a href="#recompensas">{t('Ver recompensas dos duelos iniciais ↑')}</a>
         </p>
       </div>
     </section>

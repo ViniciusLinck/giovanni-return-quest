@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import gsap from 'gsap';
+import { useLanguage } from '../../localization/LanguageProvider.jsx';
 
 /**
  * Card Fan Carousel — cartões de imagem abertos em leque, como cartas na mão. Eles entram com uma mola elástica, o
@@ -72,6 +73,7 @@ function getSlotConfig(totalCards, slot) {
 }
 
 export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
+  const { t } = useLanguage();
   const rootRef = React.useRef(null);
   const containerRef = React.useRef(null);
   const isAnimating = React.useRef(false);
@@ -280,7 +282,12 @@ export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
             {cards.map((card, index) => {
               const image = (
                 <div className="cf-media">
-                  <img src={card.imgUrl} loading="lazy" alt={card.alt || `Cartão ${index + 1}`} className="cf-img" />
+                  <img
+                    src={card.imgUrl}
+                    loading="lazy"
+                    alt={card.alt || t('Cartão {number}', { number: index + 1 })}
+                    className="cf-img"
+                  />
                 </div>
               );
               return card.linkUrl ? (
@@ -304,7 +311,7 @@ export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
 
         {needsPagination && (
           <div className="cf-controls">
-            <button type="button" className="cf-arrow" onClick={() => cycle('left')} aria-label="Anterior">
+            <button type="button" className="cf-arrow" onClick={() => cycle('left')} aria-label={t('Anterior')}>
               {chevron('left')}
             </button>
             <div className="cf-dots">
@@ -312,7 +319,7 @@ export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
                 <span key={i} className={'cf-dot' + (i === centerIndex ? ' cf-dot--active' : '')} />
               ))}
             </div>
-            <button type="button" className="cf-arrow" onClick={() => cycle('right')} aria-label="Próximo">
+            <button type="button" className="cf-arrow" onClick={() => cycle('right')} aria-label={t('Próximo')}>
               {chevron('right')}
             </button>
           </div>

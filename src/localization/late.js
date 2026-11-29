@@ -1,0 +1,232 @@
+export default {
+  'Parte 6 da quest': ['Quest part 6', 'Parte 6 de la misión', 'Część 6 zadania'],
+  'Quartel-General da Equipe Rocket': [
+    'Team Rocket Headquarters',
+    'Cuartel general del Equipo Rocket',
+    'Kwatera główna Zespołu R',
+  ],
+  'Entre pelo bueiro de Olivine e vista a roupa Rocket que você recebeu na Radio Tower.': [
+    'Enter through the manhole in Olivine and put on the Team Rocket uniform you received at Radio Tower.',
+    'Entra por la alcantarilla de Olivine y ponte el uniforme del Equipo Rocket que recibiste en Radio Tower.',
+    'Wejdź przez właz w Olivine i załóż strój Zespołu R otrzymany w Radio Tower.',
+  ],
+  'Entrada e preparação': ['Entry and preparation', 'Entrada y preparación', 'Wejście i przygotowania'],
+  'Entre no bueiro e voe até {0}.': [
+    'Enter the manhole and fly to {0}.',
+    'Entra por la alcantarilla y vuela hasta {0}.',
+    'Wejdź przez właz i poleć na współrzędne {0}.',
+  ],
+  '1 hora e 10 minutos': ['1 hour and 10 minutes', '1 hora y 10 minutos', '1 godzinę i 10 minut'],
+  'A dungeon dura {0}. Leve speedsters variados.': [
+    'The dungeon lasts {0}. Bring a variety of Speedsters.',
+    'La mazmorra dura {0}. Lleva varios Pokémon velocistas.',
+    'Na ukończenie lochu masz {0}. Zabierz różne Pokémony z rolą Speedster.',
+  ],
+  'Não é permitido colocar Device dentro da dungeon.': [
+    'You cannot place a Device inside the dungeon.',
+    'No puedes colocar ningún Device dentro de la mazmorra.',
+    'W lochu nie można rozstawiać przedmiotów typu Device.',
+  ],
+  'Primeira fase': ['First phase', 'Primera fase', 'Pierwszy etap'],
+  'Evite os Rockets, as câmeras e as armadilhas que explodem no piso.': [
+    'Avoid Team Rocket members, cameras, and explosive floor traps.',
+    'Evita a los miembros del Equipo Rocket, las cámaras y las trampas explosivas del suelo.',
+    'Omijaj członków Zespołu R, kamery i wybuchowe pułapki w podłodze.',
+  ],
+  'Pisar na marcação vermelha te devolve ao início. O cronômetro continua correndo.': [
+    'Stepping on a red marker sends you back to the start. The timer keeps running.',
+    'Si pisas una marca roja, vuelves al inicio. El cronómetro sigue corriendo.',
+    'Nadepnięcie na czerwone oznaczenie przenosi cię na początek. Czas nadal płynie.',
+  ],
+  'A explosão de Electrode tira metade da sua vida e derrota seu Pokémon na hora. Sua vida não regenera dentro da dungeon.':
+    [
+      'Electrode’s explosion takes away half your health and instantly knocks out your Pokémon. Your health does not regenerate inside the dungeon.',
+      'La explosión de Electrode te quita la mitad de la salud y debilita al instante a tu Pokémon. Tu salud no se regenera dentro de la mazmorra.',
+      'Wybuch Electrode’a odbiera ci połowę punktów życia i natychmiast pokonuje twojego Pokémona. W lochu twoje zdrowie się nie odnawia.',
+    ],
+  'Siga para o sul e interaja com o Rocket em {0}.': [
+    'Head south and interact with the Team Rocket member at {0}.',
+    'Ve hacia el sur e interactúa con el miembro del Equipo Rocket en {0}.',
+    'Rusz na południe i wejdź w interakcję z członkiem Zespołu R na współrzędnych {0}.',
+  ],
+  'Vá até {0} para duelar contra Butch e Cassidy. Use speedsters, como na Rocket Hideout.': [
+    'Go to {0} to battle Butch and Cassidy. Use Speedsters as you did in Rocket Hideout.',
+    'Ve a {0} para enfrentarte a Butch y Cassidy. Usa Pokémon velocistas, como en Rocket Hideout.',
+    'Udaj się na współrzędne {0} i stocz pojedynek z Butchem i Cassidy. Używaj Pokémonów z rolą Speedster, tak jak w Rocket Hideout.',
+  ],
+  'Pegue o pé de cabra': ['Get the crowbar', 'Recoge la palanca', 'Podnieś łom'],
+  'Após vencer o duelo, pegue o pé de cabra em {0}.': [
+    'After winning the battle, pick up the crowbar at {0}.',
+    'Tras ganar el combate, recoge la palanca en {0}.',
+    'Po wygraniu pojedynku podnieś łom na współrzędnych {0}.',
+  ],
+  'Volte ao Rocket com quem você interagiu e use o pé de cabra nele em {0}.': [
+    'Return to the same Team Rocket member and use the crowbar on them at {0}.',
+    'Vuelve con el mismo miembro del Equipo Rocket y usa la palanca sobre él en {0}.',
+    'Wróć do tego samego członka Zespołu R i użyj na nim łomu na współrzędnych {0}.',
+  ],
+  'Siga pela passagem à direita para ver a interação com o mapa.': [
+    'Follow the passage on the right to see the map interaction.',
+    'Sigue por el pasaje de la derecha para ver la interacción con el mapa.',
+    'Idź przejściem po prawej, aby zobaczyć interakcję z mapą.',
+  ],
+  'Segunda fase': ['Second phase', 'Segunda fase', 'Drugi etap'],
+  'Se uma câmera te pegar, você fica com 50% de vida.': [
+    'If a camera spots you, your health drops to 50%.',
+    'Si una cámara te detecta, tu salud baja al 50%.',
+    'Jeśli zauważy cię kamera, zostanie ci 50% punktów życia.',
+  ],
+  'Ser pego por um NPC ativa um duelo de três Pokémon no próprio local. Evite os dois NPCs ou derrote quem você ativar.':
+    [
+      'If an NPC catches you, a three-Pokémon battle starts on the spot. Avoid both NPCs or defeat whoever challenges you.',
+      'Si un NPC te atrapa, empieza en el acto un combate de tres Pokémon. Evita a los dos NPC o derrota a quien te desafíe.',
+      'Jeśli NPC cię złapie, od razu rozpocznie się pojedynek z trzema Pokémonami. Omiń obu NPC lub pokonaj tego, który cię wyzwie.',
+    ],
+  'Os NPCs ficam em {0} e {1}.': [
+    'The NPCs are at {0} and {1}.',
+    'Los NPC están en {0} y {1}.',
+    'NPC znajdziesz na współrzędnych {0} i {1}.',
+  ],
+  'Entre na sala com a chave e pegue o Card em cima da mesa em {0}.': [
+    'Use the key to enter the room and pick up the Card from the table at {0}.',
+    'Usa la llave para entrar en la sala y recoge el Card de la mesa en {0}.',
+    'Użyj klucza, aby wejść do pomieszczenia, i zabierz przedmiot Card ze stołu na współrzędnych {0}.',
+  ],
+  'Fale com o Chef Roux em {0}. Jessie, James e Meowth aparecerão.': [
+    'Talk to Chef Roux at {0}. Jessie, James, and Meowth will appear.',
+    'Habla con Chef Roux en {0}. Aparecerán Jessie, James y Meowth.',
+    'Porozmawiaj z postacią Chef Roux na współrzędnych {0}. Pojawią się Jessie, James i Meowth.',
+  ],
+  'Duelo contra Jessie e James': [
+    'Battle against Jessie and James',
+    'Combate contra Jessie y James',
+    'Pojedynek z Jessie i Jamesem',
+  ],
+  'O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.': [
+    'The battle is similar to those in Rocket Hideout. Use the food islands as safe spots.',
+    'El combate es parecido a los de Rocket Hideout. Usa las islas de comida como zonas seguras.',
+    'To pojedynek podobny do tych w Rocket Hideout. Na wyspach z jedzeniem możesz bezpiecznie się zatrzymać.',
+  ],
+  Recompensa: ['Reward', 'Recompensa', 'Nagroda'],
+  'Após vencer, você recebe os cards de Jessie e James.': [
+    'After winning, you receive Jessie’s and James’s cards.',
+    'Al ganar, recibes las cartas de Jessie y James.',
+    'Po zwycięstwie otrzymasz karty Jessie i Jamesa.',
+  ],
+  'Ver recompensas da quest': ['See quest rewards', 'Ver recompensas de la misión', 'Zobacz nagrody za zadanie'],
+
+  'Contém uma Mega Stone que concede um Pokémon T1H da função Velocista.': [
+    'Contains a Mega Stone that grants a T1H Speedster Pokémon.',
+    'Contiene una Mega Stone que te da un Pokémon velocista de categoría T1H.',
+    'Zawiera Mega Stone, który daje Pokémona kategorii T1H z rolą Speedster.',
+  ],
+  'Recupera 40 de Energia Vermelha.': [
+    'Restores 40 Red Energy.',
+    'Recupera 40 puntos de energía roja.',
+    'Przywraca 40 punktów czerwonej energii.',
+  ],
+  'Aumenta em 20% a chance de encontrar itens raros em Mystery Dungeons.': [
+    'Increases the chance of finding rare items in Mystery Dungeons by 20%.',
+    'Aumenta un 20% la probabilidad de encontrar objetos raros en Mystery Dungeons.',
+    'Zwiększa o 20% szansę na znalezienie rzadkich przedmiotów w Mystery Dungeons.',
+  ],
+  'Dispositivo da Equipe Rocket que aumenta o boost de um Pokémon de +70 para +80.': [
+    'A Team Rocket device that raises a Pokémon’s boost from +70 to +80.',
+    'Dispositivo del Equipo Rocket que aumenta el boost de un Pokémon de +70 a +80.',
+    'Urządzenie Zespołu R, które zwiększa wzmocnienie Pokémona z +70 do +80.',
+  ],
+  'Evolui o Y-Teleport do Tier 6 para o Tier 7.': [
+    'Upgrades Y-Teleport from Tier 6 to Tier 7.',
+    'Mejora Y-Teleport de Tier 6 a Tier 7.',
+    'Ulepsza Y-Teleport z Tier 6 do Tier 7.',
+  ],
+  'Evolui o Y-Wing do Tier 6 para o Tier 7.': [
+    'Upgrades Y-Wing from Tier 6 to Tier 7.',
+    'Mejora Y-Wing de Tier 6 a Tier 7.',
+    'Ulepsza Y-Wing z Tier 6 do Tier 7.',
+  ],
+  'Contém gravações policiais da investigação do caso Giovanni e permite refazer os desafios da investigação.': [
+    'Contains police recordings from the Giovanni investigation and lets you replay the investigation challenges.',
+    'Contiene grabaciones policiales del caso de Giovanni y te permite repetir los desafíos de la investigación.',
+    'Zawiera nagrania policyjne ze śledztwa w sprawie Giovanniego i pozwala powtórzyć wyzwania śledztwa.',
+  ],
+  'Contém uma coleção de TMs da função Causador de Dano Explosivo.': [
+    'Contains a collection of TMs for the Burst Damage Dealer role.',
+    'Contiene una colección de TMs para la función de daño explosivo.',
+    'Zawiera zestaw TM-ów dla Pokémonów, które zadają duże obrażenia w krótkim czasie.',
+  ],
+  'Uma mochila usada por Giovanni durante sua longa ausência.': [
+    'A backpack Giovanni used during his long absence.',
+    'Mochila que Giovanni usó durante su larga ausencia.',
+    'Plecak, którego Giovanni używał podczas swojej długiej nieobecności.',
+  ],
+  'Uma estátua em nome do jogador que completou a quest.': [
+    'A statue honoring the player who completed the quest.',
+    'Estatua en honor al jugador que completó la misión.',
+    'Statua upamiętniająca gracza, który ukończył zadanie.',
+  ],
+  'Aumenta em 10% a chance de captura ao usar uma Premier Ball e desbloqueia um novo efeito de captura para ela.': [
+    'Increases the catch chance when using a Premier Ball by 10% and unlocks a new catch effect for it.',
+    'Aumenta un 10% la probabilidad de captura con una Premier Ball y desbloquea un nuevo efecto de captura para ella.',
+    'Zwiększa o 10% szansę na złapanie Pokémona za pomocą Premier Ball i odblokowuje nowy efekt złapania dla tej kuli.',
+  ],
+  'Traje Team Rocket Boss': ['Team Rocket Boss Outfit', 'Traje de jefe del Equipo Rocket', 'Strój szefa Zespołu R'],
+  'Use para trocar por recompensas pós-quest.': [
+    'Exchange these for rewards after the quest.',
+    'Cámbialas por recompensas después de la misión.',
+    'Wymień je na nagrody po ukończeniu zadania.',
+  ],
+  'Desbloqueia o cartão de avatar de Giovanni e Mewtwo.': [
+    'Unlocks the Giovanni and Mewtwo avatar card.',
+    'Desbloquea la tarjeta de avatar de Giovanni y Mewtwo.',
+    'Odblokowuje kartę awatara z Giovannim i Mewtwo.',
+  ],
+  '40 KK de Experiência': ['40 KK Experience', '40 KK de experiencia', '40 KK doświadczenia'],
+  'Personagens abaixo do level 600': [
+    'Characters below level 600',
+    'Personajes de nivel inferior a 600',
+    'Postacie poniżej 600. poziomu',
+  ],
+  '20 KK de Improved XP': ['20 KK Improved XP', '20 KK de Improved XP', '20 KK Improved XP'],
+  'Personagens a partir do level 600': [
+    'Characters at level 600 or higher',
+    'Personajes de nivel 600 o superior',
+    'Postacie od 600. poziomu',
+  ],
+  Item: ['Item', 'Objeto', 'Przedmiot'],
+  Descrição: ['Description', 'Descripción', 'Opis'],
+  Custo: ['Cost', 'Costo', 'Koszt'],
+  Limite: ['Limit', 'Límite', 'Limit'],
+  '{limit} por personagem': ['{limit} per character', '{limit} por personaje', '{limit} na postać'],
+  'Sem limite': ['No limit', 'Sin límite', 'Bez limitu'],
+  'Parte final': ['Final part', 'Parte final', 'Ostatnia część'],
+  'Recompensas da quest': ['Quest rewards', 'Recompensas de la misión', 'Nagrody za zadanie'],
+  'Recompensas por concluir a quest e itens disponíveis em troca de Rocket Coins.': [
+    'Rewards for completing the quest and items you can get with Rocket Coins.',
+    'Recompensas por completar la misión y objetos que puedes obtener a cambio de Rocket Coins.',
+    'Nagrody za ukończenie zadania i przedmioty, które możesz zdobyć w zamian za Rocket Coins.',
+  ],
+  'Recompensas de conclusão': ['Completion rewards', 'Recompensas por completar la misión', 'Nagrody za ukończenie'],
+  'A experiência recebida depende do nível do personagem.': [
+    'The experience reward depends on your character’s level.',
+    'La experiencia que recibes depende del nivel de tu personaje.',
+    'Ilość otrzymanego doświadczenia zależy od poziomu postaci.',
+  ],
+  'Recompensas do Extremo': ['Extreme rewards', 'Recompensas de Extremo', 'Nagrody za poziom ekstremalny'],
+  'Recompensas indicadas para a dificuldade Extremo.': [
+    'Rewards for the Extreme difficulty setting.',
+    'Recompensas del nivel de dificultad Extremo.',
+    'Nagrody na ekstremalnym poziomie trudności.',
+  ],
+  'Trocas pós-quest': ['Post-quest exchanges', 'Intercambios tras la misión', 'Wymiana po ukończeniu zadania'],
+  'Trocas por {metal} Rocket Coins': [
+    'Exchanges for {metal} Rocket Coins',
+    'Intercambios por {metal} Rocket Coins',
+    'Wymiana za {metal} Rocket Coins',
+  ],
+  'Ver recompensas dos duelos iniciais ↑': [
+    'See rewards for the opening battles ↑',
+    'Ver recompensas de los primeros combates ↑',
+    'Zobacz nagrody za pierwsze pojedynki ↑',
+  ],
+};

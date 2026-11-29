@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../analytics.js';
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 
 export function CopyCoordinates({ coordinates }) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState('idle');
   const text = useRef(null);
   const reset = useRef(null);
@@ -34,20 +36,20 @@ export function CopyCoordinates({ coordinates }) {
 
   return (
     <span className="copy-coordinates">
-      <span className="coordinates-label">Coordenadas</span>
+      <span className="coordinates-label">{t('Coordenadas')}</span>
       <code ref={text}>{coordinates}</code>
       <button
         className="copy-coordinates-button"
         type="button"
         data-copied={copied}
-        aria-label={copied ? `Copiado: ${coordinates}` : `Copiar coordenadas ${coordinates}`}
+        aria-label={t(copied ? 'Copiado: {coordinates}' : 'Copiar coordenadas {coordinates}', { coordinates })}
         onClick={copy}
       >
-        {copied ? 'Copiado' : 'Copiar'}
+        {t(copied ? 'Copiado' : 'Copiar')}
       </button>
       <span className={status === 'failed' ? 'copy-coordinates-note' : 'sr-only'} role="status">
-        {copied && 'Coordenadas copiadas.'}
-        {status === 'failed' && 'Cópia bloqueada. Copie a coordenada manualmente.'}
+        {copied && t('Coordenadas copiadas.')}
+        {status === 'failed' && t('Cópia bloqueada. Copie a coordenada manualmente.')}
       </span>
     </span>
   );

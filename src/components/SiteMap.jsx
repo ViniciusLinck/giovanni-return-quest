@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
@@ -18,6 +19,7 @@ const entries = [
 ];
 
 export function SiteMap() {
+  const { t } = useLanguage();
   const [active, setActive] = useState('inicio');
   const activeRef = useRef(active);
   const navRef = useRef(null);
@@ -58,8 +60,8 @@ export function SiteMap() {
   }, []);
 
   return (
-    <nav ref={navRef} className="site-map" data-home={active === 'inicio' || undefined} aria-label="Mapa do site">
-      {active === 'inicio' && <span className="site-map-title">Explore o guia</span>}
+    <nav ref={navRef} className="site-map" data-home={active === 'inicio' || undefined} aria-label={t('Mapa do site')}>
+      {active === 'inicio' && <span className="site-map-title">{t('Explore o guia')}</span>}
       <ul className="site-map-parts">
         {entries.map((entry, index) => {
           const isActive = active === entry.id;
@@ -67,6 +69,7 @@ export function SiteMap() {
             <li key={entry.id} data-active={isActive || undefined}>
               <a
                 href={`#${entry.id}`}
+                aria-label={t(entry.label)}
                 aria-current={isActive ? 'location' : undefined}
                 data-umami-event="navegar-pelo-mapa"
                 data-umami-event-secao={entry.id}
@@ -75,7 +78,7 @@ export function SiteMap() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="site-map-dot" aria-hidden="true" />
-                <span className="site-map-label">{entry.label}</span>
+                <span className="site-map-label">{t(entry.label)}</span>
               </a>
             </li>
           );

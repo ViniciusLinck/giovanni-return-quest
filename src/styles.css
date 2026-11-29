@@ -129,6 +129,33 @@ h3 {
   color: var(--white);
 }
 
+.language-picker {
+  position: fixed;
+  z-index: 5;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-picker:focus-visible {
+  outline: 2px solid var(--rocket);
+  outline-offset: 3px;
+}
+
+:root[lang='pl'] h2 {
+  font-family: Arial, sans-serif;
+  font-weight: 800;
+  -webkit-text-stroke-width: 0.045em;
+}
+
 .hero {
   position: relative;
   isolation: isolate;

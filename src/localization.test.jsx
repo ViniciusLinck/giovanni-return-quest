@@ -1,0 +1,106 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import { App } from './App.jsx';
+import { LanguageProvider } from './localization/LanguageProvider.jsx';
+import { readLanguage, saveLanguage } from './localization/languages.js';
+
+function renderGuide(language) {
+  const storage = { getItem: () => language };
+  return renderToStaticMarkup(
+    <LanguageProvider storage={storage}>
+      <App />
+    </LanguageProvider>,
+  );
+}
+
+describe('idiomas do guia', () => {
+  it('usa português como padrão e recupera a preferência salva', () => {
+    expect(readLanguage()).toBe('pt-BR');
+    expect(readLanguage({ getItem: () => 'fr' })).toBe('pt-BR');
+    const values = new Map();
+    const storage = { getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value) };
+    saveLanguage(storage, 'pl');
+    expect(readLanguage(storage)).toBe('pl');
+    saveLanguage(storage, 'fr');
+    expect(readLanguage(storage)).toBe('pl');
+  });
+
+  it('tolera armazenamento indisponível', () => {
+    const fail = vi.fn(() => {
+      throw new Error('Storage is blocked');
+    });
+    expect(readLanguage({ getItem: fail })).toBe('pt-BR');
+    expect(() => saveLanguage({ setItem: fail }, 'es')).not.toThrow();
+    expect(fail).toHaveBeenCalledTimes(2);
+  });
+
+  it('oferece os quatro idiomas com o português selecionado por padrão', () => {
+    const html = renderGuide(null);
+    expect(html).toContain('aria-label="Idioma"');
+    expect(html).toMatch(/<option\b(?=[^>]*value="pt-BR")(?=[^>]*selected="")[^>]*>Português \(Brasil\)<\/option>/);
+    for (const name of ['English', 'Español', 'Polski']) expect(html).toContain(name);
+  });
+
+  it.each([
+    [
+      'en',
+      'Getting started',
+      'Mt. Silver Dungeons',
+      'Johto League',
+      'Celebi Route',
+      'Team Rocket Airship',
+      'Team Rocket Headquarters',
+      'Quest rewards',
+      'Credits and Acknowledgments',
+      'Inside Olivine Lighthouse.',
+      'Copy coordinates',
+      'aria-label="Home"',
+      '2 coins + 1KK XP per win',
+      '2 Pokémon are still unidentified.',
+      'Restores 40 Red Energy.',
+    ],
+    [
+      'es',
+      'Primeros pasos',
+      'Mazmorras del Monte Plateado',
+      'Liga de Johto',
+      'Ruta de Celebi',
+      'Nave del Equipo Rocket',
+      'Cuartel general del Equipo Rocket',
+      'Recompensas de la misión',
+      'Créditos y agradecimientos',
+      'Dentro del faro de Olivine.',
+      'Copiar coordenadas',
+      'aria-label="Inicio"',
+      '2 monedas + 1KK de EXP por victoria',
+      'Aún quedan 2 Pokémon por identificar.',
+      'Recupera 40 puntos de energía roja.',
+    ],
+    [
+      'pl',
+      'Pierwsze kroki',
+      'Lochy Mt. Silver',
+      'Liga Johto',
+      'Trasa Celebiego',
+      'Sterowiec Zespołu R',
+      'Kwatera główna Zespołu R',
+      'Nagrody za zadanie',
+      'Autorzy i podziękowania',
+      'W latarni w Olivine.',
+      'Kopiuj współrzędne',
+      'aria-label="Początek"',
+      '2 monety + 1KK XP za zwycięstwo',
+      '2 Pokémony wciąż czekają na identyfikację.',
+      'Przywraca 40 punktów czerwonej energii.',
+    ],
+  ])('localiza o guia completo em %s e preserva referências da rota', (language, ...words) => {
+    const html = renderGuide(language);
+    for (const word of words) expect(html.includes(word), word).toBe(true);
+    const portuguese = renderGuide('pt-BR');
+    for (const attribute of ['href', 'id']) {
+      const pattern = new RegExp(`\\b${attribute}="[^"]+"`, 'g');
+      expect(html.match(pattern)).toEqual(portuguese.match(pattern));
+    }
+    expect(html).toContain('<code>2641, 30362, 6</code>');
+  });
+});

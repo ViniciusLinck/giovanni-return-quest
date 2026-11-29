@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { headquartersTeams } from '../data/rocket-headquarters.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -23,47 +24,52 @@ function TeamCard({ name, team }) {
 }
 
 export function RocketHeadquarters() {
+  const { t } = useLanguage();
   return (
     <section className="dungeon-stage" id="parte-6" aria-labelledby="parte-6-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">Parte 6 da quest</p>
-          <h2 id="parte-6-titulo">Quartel-General da Equipe Rocket</h2>
-          <p>Entre pelo bueiro de Olivine e vista a roupa Rocket que você recebeu na Radio Tower.</p>
+          <p className="chapter-label">{t('Parte 6 da quest')}</p>
+          <h2 id="parte-6-titulo">{t('Quartel-General da Equipe Rocket')}</h2>
+          <p>{t('Entre pelo bueiro de Olivine e vista a roupa Rocket que você recebeu na Radio Tower.')}</p>
         </div>
 
         <div className="dungeon-brief" data-reveal>
-          <h3>Entrada e preparação</h3>
+          <h3>{t('Entrada e preparação')}</h3>
           <ul>
+            <li>{t.rich('Entre no bueiro e voe até {0}.', <CopyCoordinates coordinates="2568, 30338, 9" />)}</li>
             <li>
-              Entre no bueiro e voe até <CopyCoordinates coordinates="2568, 30338, 9" />.
+              {t.rich('A dungeon dura {0}. Leve speedsters variados.', <strong>{t('1 hora e 10 minutos')}</strong>)}
             </li>
             <li>
-              A dungeon dura <strong>1 hora e 10 minutos</strong>. Leve speedsters variados.
-            </li>
-            <li>
-              <strong>Não é permitido colocar Device dentro da dungeon.</strong>
+              <strong>{t('Não é permitido colocar Device dentro da dungeon.')}</strong>
             </li>
           </ul>
         </div>
 
         <div className="dungeon-brief" id="primeira-fase" data-reveal>
-          <h3>Primeira fase</h3>
+          <h3>{t('Primeira fase')}</h3>
           <ul>
-            <li>Evite os Rockets, as câmeras e as armadilhas que explodem no piso.</li>
-            <li>Pisar na marcação vermelha te devolve ao início. O cronômetro continua correndo.</li>
+            <li>{t('Evite os Rockets, as câmeras e as armadilhas que explodem no piso.')}</li>
+            <li>{t('Pisar na marcação vermelha te devolve ao início. O cronômetro continua correndo.')}</li>
             <li>
-              A explosão de Electrode tira metade da sua vida e derrota seu Pokémon na hora. Sua vida não regenera
-              dentro da dungeon.
+              {t(
+                'A explosão de Electrode tira metade da sua vida e derrota seu Pokémon na hora. Sua vida não regenera dentro da dungeon.',
+              )}
             </li>
           </ul>
           <ol>
             <li>
-              Siga para o sul e interaja com o Rocket em <CopyCoordinates coordinates="8047, 29464, 6" />.
+              {t.rich(
+                'Siga para o sul e interaja com o Rocket em {0}.',
+                <CopyCoordinates coordinates="8047, 29464, 6" />,
+              )}
             </li>
             <li>
-              Vá até <CopyCoordinates coordinates="8064, 29452, 6" /> para duelar contra Butch e Cassidy. Use
-              speedsters, como na Rocket Hideout.
+              {t.rich(
+                'Vá até {0} para duelar contra Butch e Cassidy. Use speedsters, como na Rocket Hideout.',
+                <CopyCoordinates coordinates="8064, 29452, 6" />,
+              )}
             </li>
           </ol>
         </div>
@@ -73,57 +79,70 @@ export function RocketHeadquarters() {
         </div>
 
         <div className="dungeon-finish" data-reveal>
-          <h3>Pegue o pé de cabra</h3>
+          <h3>{t('Pegue o pé de cabra')}</h3>
           <ol>
             <li>
-              Após vencer o duelo, pegue o pé de cabra em <CopyCoordinates coordinates="8059, 29457, 6" />.
+              {t.rich(
+                'Após vencer o duelo, pegue o pé de cabra em {0}.',
+                <CopyCoordinates coordinates="8059, 29457, 6" />,
+              )}
             </li>
             <li>
-              Volte ao Rocket com quem você interagiu e use o pé de cabra nele em{' '}
-              <CopyCoordinates coordinates="8040, 29459, 6" />.
+              {t.rich(
+                'Volte ao Rocket com quem você interagiu e use o pé de cabra nele em {0}.',
+                <CopyCoordinates coordinates="8040, 29459, 6" />,
+              )}
             </li>
-            <li>Siga pela passagem à direita para ver a interação com o mapa.</li>
+            <li>{t('Siga pela passagem à direita para ver a interação com o mapa.')}</li>
           </ol>
         </div>
 
         <div className="dungeon-finish" id="segunda-fase" data-reveal>
-          <h3>Segunda fase</h3>
+          <h3>{t('Segunda fase')}</h3>
           <ul className="quest-rules quest-boss-rules">
-            <li>Se uma câmera te pegar, você fica com 50% de vida.</li>
+            <li>{t('Se uma câmera te pegar, você fica com 50% de vida.')}</li>
             <li>
-              Ser pego por um NPC ativa um duelo de três Pokémon no próprio local. Evite os dois NPCs ou derrote quem
-              você ativar.
+              {t(
+                'Ser pego por um NPC ativa um duelo de três Pokémon no próprio local. Evite os dois NPCs ou derrote quem você ativar.',
+              )}
             </li>
             <li>
-              Os NPCs ficam em <CopyCoordinates coordinates="8116, 29452, 6" /> e{' '}
-              <CopyCoordinates coordinates="8133, 29452, 6" />.
+              {t.rich(
+                'Os NPCs ficam em {0} e {1}.',
+                <CopyCoordinates coordinates="8116, 29452, 6" />,
+                <CopyCoordinates coordinates="8133, 29452, 6" />,
+              )}
             </li>
           </ul>
           <ol>
             <li>
-              Entre na sala com a chave e pegue o Card em cima da mesa em{' '}
-              <CopyCoordinates coordinates="8127, 29458, 6" />.
+              {t.rich(
+                'Entre na sala com a chave e pegue o Card em cima da mesa em {0}.',
+                <CopyCoordinates coordinates="8127, 29458, 6" />,
+              )}
             </li>
             <li>
-              Fale com o Chef Roux em <CopyCoordinates coordinates="8197, 29437, 6" />. Jessie, James e Meowth
-              aparecerão.
+              {t.rich(
+                'Fale com o Chef Roux em {0}. Jessie, James e Meowth aparecerão.',
+                <CopyCoordinates coordinates="8197, 29437, 6" />,
+              )}
             </li>
           </ol>
         </div>
 
         <div className="chapter-intro league-intro" id="duelo-jessie-james" data-reveal>
-          <h3>Duelo contra Jessie e James</h3>
-          <p>O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.</p>
+          <h3>{t('Duelo contra Jessie e James')}</h3>
+          <p>{t('O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.')}</p>
         </div>
         <div className="battle-grid">
           <TeamCard name="Jessie" team={headquartersTeams.jessie} />
           <TeamCard name="James" team={headquartersTeams.james} />
         </div>
         <div className="dungeon-finish" data-reveal>
-          <h3>Recompensa</h3>
-          <p className="quest-card-detail">Após vencer, você recebe os cards de Jessie e James.</p>
+          <h3>{t('Recompensa')}</h3>
+          <p className="quest-card-detail">{t('Após vencer, você recebe os cards de Jessie e James.')}</p>
           <a className="pill pill-dark quest-next" href="#recompensas-quest">
-            Ver recompensas da quest
+            {t('Ver recompensas da quest')}
           </a>
         </div>
       </div>

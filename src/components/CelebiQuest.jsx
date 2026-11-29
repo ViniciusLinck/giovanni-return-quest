@@ -1,16 +1,18 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { celebiFloors, celebiRoute } from '../data/celebi-quest.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardHeader } from './ui/card.jsx';
 
 function CelebiRoute() {
+  const { t } = useLanguage();
   return (
-    <ol className="battle-grid quest-card-list" aria-label="Etapas até o Mt. Quena">
+    <ol className="battle-grid quest-card-list" aria-label={t('Etapas até o Mt. Quena')}>
       {celebiRoute.map(({ title, pokemon, coordinates, steps }) => (
         <li key={title}>
           <Card data-reveal>
             <CardHeader>
-              <h4>{title}</h4>
+              <h4>{t(title)}</h4>
               {(pokemon || coordinates) && (
                 <div className="dungeon-location">
                   {pokemon && <PokemonEntry name={pokemon} />}
@@ -21,7 +23,7 @@ function CelebiRoute() {
             <CardContent>
               <ul className="quest-rules">
                 {steps.map((step, index) => (
-                  <li key={index}>{step}</li>
+                  <li key={index}>{t(step)}</li>
                 ))}
               </ul>
             </CardContent>
@@ -33,47 +35,50 @@ function CelebiRoute() {
 }
 
 function CelebiDungeon() {
+  const { t } = useLanguage();
   return (
     <section id="dungeon-do-celebi" aria-labelledby="dungeon-do-celebi-titulo">
       <div className="chapter-intro league-intro" data-reveal>
-        <h3 id="dungeon-do-celebi-titulo">Dungeon do Celebi</h3>
-        <p>Controle Celebi e conclua os três andares em até 40 minutos.</p>
+        <h3 id="dungeon-do-celebi-titulo">{t('Dungeon do Celebi')}</h3>
+        <p>{t('Controle Celebi e conclua os três andares em até 40 minutos.')}</p>
       </div>
       <div className="dungeon-brief" data-reveal>
-        <h4>Como jogar com Celebi</h4>
+        <h4>{t('Como jogar com Celebi')}</h4>
         <ul>
-          <li>Use as habilidades de cura e invulnerabilidade do Celebi.</li>
-          <li>A dungeon não tem armadilhas.</li>
+          <li>{t('Use as habilidades de cura e invulnerabilidade do Celebi.')}</li>
+          <li>{t('A dungeon não tem armadilhas.')}</li>
           <li>
-            <strong>Dica não confirmada:</strong> a planilha menciona que Kasib Lum Tea pode funcionar no Celebi. A
-            disponibilidade pode mudar após atualizações.
+            {t.rich(
+              '{0} a planilha menciona que Kasib Lum Tea pode funcionar no Celebi. A disponibilidade pode mudar após atualizações.',
+              <strong>{t('Dica não confirmada:')}</strong>,
+            )}
           </li>
         </ul>
       </div>
-      <ol className="battle-grid quest-card-list quest-floor-list" aria-label="Andares da dungeon">
+      <ol className="battle-grid quest-card-list quest-floor-list" aria-label={t('Andares da dungeon')}>
         {celebiFloors.map(({ floor, enemies, boss, tip }) => (
           <li key={floor}>
             <Card data-reveal>
               <CardHeader>
-                <h4>{floor}º andar</h4>
+                <h4>{t.rich('{0}º andar', floor)}</h4>
               </CardHeader>
               <CardContent>
-                <p>
-                  <strong>{enemies}</strong> inimigos · <strong>{boss}</strong>
-                </p>
-                <p className="quest-card-detail">{tip}</p>
+                <p>{t.rich('{0} inimigos · {1}', <strong>{enemies}</strong>, <strong>{boss}</strong>)}</p>
+                <p className="quest-card-detail">{t(tip)}</p>
               </CardContent>
             </Card>
           </li>
         ))}
       </ol>
       <div className="dungeon-finish" id="recompensa-celebi" data-reveal>
-        <h4>Recompensa do 3º andar</h4>
+        <h4>{t('Recompensa do 3º andar')}</h4>
         <p className="league-prizes">
-          <strong>5KK de XP</strong> e <strong>Radio Tape Number 030</strong>.
+          {t.rich('{0} e {1}.', <strong>{t('5KK de XP')}</strong>, <strong>Radio Tape Number 030</strong>)}
         </p>
         <p className="quest-card-detail">
-          Fale com Celebi após concluir o andar. Aqui há um checkpoint antes da Mystery Dungeon do Mecha Rhyperior.
+          {t(
+            'Fale com Celebi após concluir o andar. Aqui há um checkpoint antes da Mystery Dungeon do Mecha Rhyperior.',
+          )}
         </p>
       </div>
     </section>
@@ -81,14 +86,17 @@ function CelebiDungeon() {
 }
 
 export function CelebiQuest() {
+  const { t } = useLanguage();
   return (
     <section className="dungeon-stage" id="parte-4" aria-labelledby="parte-4-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">Parte 4 da quest</p>
-          <h2 id="parte-4-titulo">Rota do Celebi</h2>
+          <p className="chapter-label">{t('Parte 4 da quest')}</p>
+          <h2 id="parte-4-titulo">{t('Rota do Celebi')}</h2>
           <p>
-            Siga as pistas da Equipe Rocket até o Mt. Quena. Conclua a dungeon do Celebi para enfrentar Mecha Rhyperior.
+            {t(
+              'Siga as pistas da Equipe Rocket até o Mt. Quena. Conclua a dungeon do Celebi para enfrentar Mecha Rhyperior.',
+            )}
           </p>
         </div>
         <CelebiRoute />
@@ -96,19 +104,13 @@ export function CelebiQuest() {
         <section className="dungeon-finish" id="mecha-rhyperior" aria-labelledby="mecha-rhyperior-titulo" data-reveal>
           <h3 id="mecha-rhyperior-titulo">Mystery Dungeon: Mecha Rhyperior</h3>
           <ul className="quest-rules quest-boss-rules">
-            <li>
-              <strong>Tempo:</strong> 6 minutos.
-            </li>
-            <li>
-              <strong>Dificuldades:</strong> Normal, Hard e Extreme.
-            </li>
-            <li>
-              <strong>Boss:</strong> elemento e dano neutros.
-            </li>
-            <li>Você pode usar Berry e Food.</li>
+            <li>{t.rich('{0} 6 minutos.', <strong>{t('Tempo:')}</strong>)}</li>
+            <li>{t.rich('{0} Normal, Hard e Extreme.', <strong>{t('Dificuldades:')}</strong>)}</li>
+            <li>{t.rich('{0} elemento e dano neutros.', <strong>{t('Boss:')}</strong>)}</li>
+            <li>{t('Você pode usar Berry e Food.')}</li>
           </ul>
           <a className="pill pill-dark quest-next" href="#parte-5">
-            Ver a Parte 5
+            {t('Ver a Parte 5')}
           </a>
         </section>
       </div>

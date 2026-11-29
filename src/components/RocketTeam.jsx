@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import apollo from '../../assets/apollo-hero.png';
 import athena from '../../assets/cutouts/athena.png';
 import giovanni from '../../assets/cutouts/giovanni.png';
@@ -19,15 +20,17 @@ const cards = [
 ];
 
 export function RocketTeam() {
+  const { t } = useLanguage();
   return (
     <section className="team-stage" id="equipe" aria-labelledby="equipe-titulo">
       <div className="container">
         <h2 id="equipe-titulo" data-reveal>
-          Equipe Rocket
+          {t('Equipe Rocket')}
         </h2>
         <p className="team-caption">
-          Galeria de personagens da Equipe Rocket. Nesta etapa, os duelos são contra os clãs listados em NPCs para
-          duelar.
+          {t(
+            'Galeria de personagens da Equipe Rocket. Nesta etapa, os duelos são contra os clãs listados em NPCs para duelar.',
+          )}
         </p>
         <CardFanCarousel cards={cards} className="rocket-fan" />
       </div>

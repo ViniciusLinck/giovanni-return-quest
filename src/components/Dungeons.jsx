@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { Fragment } from 'react';
 import { dungeons, meteorCave } from '../data/dungeons.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
@@ -18,11 +19,12 @@ function PokemonList({ names }) {
 }
 
 function DungeonLocation({ entrance, coordinates }) {
+  const { t } = useLanguage();
   return (
     <div className="dungeon-location">
       <PokemonEntry name={entrance} />
       <div className="dungeon-address">
-        <span>Mt. Silver 150+</span>
+        <span>{t('Mt. Silver 150+')}</span>
         <CopyCoordinates coordinates={coordinates} />
       </div>
     </div>
@@ -30,9 +32,10 @@ function DungeonLocation({ entrance, coordinates }) {
 }
 
 function Speedsters({ options }) {
+  const { t } = useLanguage();
   return (
     <div className="dungeon-speedsters">
-      <strong>Opções de speedster</strong>
+      <strong>{t('Opções de speedster')}</strong>
       <ul>
         {options.map(({ team, note }) => (
           <li key={team.join('-')}>
@@ -42,7 +45,7 @@ function Speedsters({ options }) {
                 <PokemonEntry name={name} />
               </Fragment>
             ))}
-            {note && <span className="dungeon-note">({note})</span>}
+            {note && <span className="dungeon-note">({t(note)})</span>}
           </li>
         ))}
       </ul>
@@ -51,6 +54,7 @@ function Speedsters({ options }) {
 }
 
 function DungeonCard({ dungeon }) {
+  const { t } = useLanguage();
   const {
     id,
     name,
@@ -75,33 +79,37 @@ function DungeonCard({ dungeon }) {
       <CardContent>
         <dl className="dungeon-stats">
           <div>
-            <dt>Tempo</dt>
+            <dt>{t('Tempo')}</dt>
             <dd>{formatMinutes(minutes)}</dd>
           </div>
           <div>
-            <dt>Pokémon a derrotar</dt>
+            <dt>{t('Pokémon a derrotar')}</dt>
             <dd>{defeats}</dd>
           </div>
           <div>
-            <dt>NPC final</dt>
+            <dt>{t('NPC final')}</dt>
             <dd>{boss}</dd>
           </div>
         </dl>
         <Speedsters options={speedsters} />
-        {tip && <p className="dungeon-note">{tip}</p>}
+        {tip && <p className="dungeon-note">{t(tip)}</p>}
       </CardContent>
       <CardFooter>
         <details className="dungeon-details">
-          <summary>Ver Pokémon e duelo final</summary>
+          <summary>{t('Ver Pokémon e duelo final')}</summary>
           <div className="dungeon-teams">
             <div>
-              <h4>Pokémon encontrados</h4>
+              <h4>{t('Pokémon encontrados')}</h4>
               <PokemonList names={encounters} />
             </div>
             <div>
-              <h4>Time de {boss}</h4>
+              <h4>{t('Time de {boss}', { boss })}</h4>
               <PokemonList names={bossTeam} />
-              {unconfirmedSlots && <p className="dungeon-note">{unconfirmedSlots} Pokémon ainda não identificados.</p>}
+              {unconfirmedSlots && (
+                <p className="dungeon-note">
+                  {t('{count} Pokémon ainda não identificados.', { count: unconfirmedSlots })}
+                </p>
+              )}
             </div>
           </div>
         </details>
@@ -111,27 +119,33 @@ function DungeonCard({ dungeon }) {
 }
 
 export function Dungeons() {
+  const { t } = useLanguage();
   return (
     <section className="dungeon-stage" id="parte-2" aria-labelledby="parte-2-titulo">
       <div className="chapter">
         <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">Parte 2 da quest</p>
-          <h2 id="parte-2-titulo">Dungeons do Mt. Silver</h2>
+          <p className="chapter-label">{t('Parte 2 da quest')}</p>
+          <h2 id="parte-2-titulo">{t('Dungeons do Mt. Silver')}</h2>
           <p>
-            Fale com Silver na entrada do Mt. Silver. Complete as quatro dungeons indicadas abaixo e encontre-o na
-            Meteor Cave.
+            {t(
+              'Fale com Silver na entrada do Mt. Silver. Complete as quatro dungeons indicadas abaixo e encontre-o na Meteor Cave.',
+            )}
           </p>
         </div>
         <div className="dungeon-brief" data-reveal>
-          <h3>Antes de entrar</h3>
+          <h3>{t('Antes de entrar')}</h3>
           <ul>
-            <li>Leve um Pokémon tanque para atrair os inimigos e se posicionar.</li>
+            <li>{t('Leve um Pokémon tanque para atrair os inimigos e se posicionar.')}</li>
             <li>
-              As dungeons podem ser acessadas pelo Mt. Silver 150+ ou 250+. As coordenadas abaixo são do acesso 150+.
+              {t(
+                'As dungeons podem ser acessadas pelo Mt. Silver 150+ ou 250+. As coordenadas abaixo são do acesso 150+.',
+              )}
             </li>
-            <li>Todos os personagens têm a mesma velocidade dentro das dungeons.</li>
-            <li>Há um checkpoint ao chegar ao duelo final.</li>
-            <li>Cada dungeon rende 3KK de XP. Você não perde XP nem Bless e pode tentar quantas vezes precisar.</li>
+            <li>{t('Todos os personagens têm a mesma velocidade dentro das dungeons.')}</li>
+            <li>{t('Há um checkpoint ao chegar ao duelo final.')}</li>
+            <li>
+              {t('Cada dungeon rende 3KK de XP. Você não perde XP nem Bless e pode tentar quantas vezes precisar.')}
+            </li>
           </ul>
         </div>
         <div className="battle-grid">
@@ -143,11 +157,13 @@ export function Dungeons() {
           <h3 id="meteor-cave-titulo">{meteorCave.name}</h3>
           <DungeonLocation entrance={meteorCave.entrance} coordinates={meteorCave.coordinates} />
           <ol>
-            <li>Depois de completar as quatro dungeons, encontre Silver na Meteor Cave e fale com ele.</li>
-            <li>Após a cena, teletransporte-se para Goldenrod e fale com Looker no segundo andar da delegacia.</li>
+            <li>{t('Depois de completar as quatro dungeons, encontre Silver na Meteor Cave e fale com ele.')}</li>
+            <li>
+              {t('Após a cena, teletransporte-se para Goldenrod e fale com Looker no segundo andar da delegacia.')}
+            </li>
           </ol>
           <a className="pill pill-dark quest-next" href="#parte-3">
-            Ver a Parte 3
+            {t('Ver a Parte 3')}
           </a>
         </section>
       </div>

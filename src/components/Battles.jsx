@@ -1,3 +1,4 @@
+import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,6 +15,7 @@ const clanIcons = import.meta.glob('../../assets/clans/*.png', {
 });
 
 function BattleCard({ npc }) {
+  const { t } = useLanguage();
   const detailsRef = useRef(null);
   useEffect(() => animateClan(detailsRef.current, gsap, () => ScrollTrigger.refresh()), []);
   const clan = npc.name.toLowerCase();
@@ -40,7 +42,7 @@ function BattleCard({ npc }) {
         )}
         <span className="battle-heading-copy">
           <strong id={titleId}>{npc.name}</strong>
-          <span>Rota e Pokémon</span>
+          <span>{t('Rota e Pokémon')}</span>
         </span>
         <span className="battle-toggle" aria-hidden="true" />
       </summary>
@@ -51,7 +53,7 @@ function BattleCard({ npc }) {
               {npc.route.map(({ coordinates, instruction }) => (
                 <li key={coordinates}>
                   <CopyCoordinates coordinates={coordinates} />
-                  {instruction && <p>{instruction}</p>}
+                  {instruction && <p>{t(instruction)}</p>}
                 </li>
               ))}
             </ul>
@@ -64,7 +66,7 @@ function BattleCard({ npc }) {
                 data-umami-event="abrir-print-da-rota"
                 data-umami-event-cla={clan}
               >
-                Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
+                {t('Ver print da rota')} <span className="sr-only">{t('de {name}', { name: npc.name })}</span> ↗
               </a>
             )}
           </div>
@@ -72,7 +74,7 @@ function BattleCard({ npc }) {
             <thead>
               <tr>
                 <th scope="col">Pokémon</th>
-                <th scope="col">Tipo de ataque</th>
+                <th scope="col">{t('Tipo de ataque')}</th>
               </tr>
             </thead>
             <tbody>
@@ -81,7 +83,7 @@ function BattleCard({ npc }) {
                   <th scope="row">
                     <PokemonEntry name={name} sprite={sprite} />
                   </th>
-                  <td>{type}</td>
+                  <td>{t(type)}</td>
                 </tr>
               ))}
             </tbody>
@@ -93,11 +95,12 @@ function BattleCard({ npc }) {
 }
 
 export function Battles() {
+  const { t } = useLanguage();
   return (
     <section className="chapter" id="duelos" aria-labelledby="duelos-titulo">
       <div className="chapter-intro" data-reveal>
-        <h2 id="duelos-titulo">NPCs para duelar</h2>
-        <p>Selecione um clã para ver a localização, a rota e os Pokémon do NPC.</p>
+        <h2 id="duelos-titulo">{t('NPCs para duelar')}</h2>
+        <p>{t('Selecione um clã para ver a localização, a rota e os Pokémon do NPC.')}</p>
       </div>
       <div className="battle-grid npc-grid">
         {npcs.map((npc) => (
