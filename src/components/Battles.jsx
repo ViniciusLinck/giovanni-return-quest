@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { trackEvent } from '../analytics.js';
 import { animateClan } from './animate-clan.js';
 import { npcs } from '../data/npcs.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
@@ -26,6 +27,9 @@ function BattleCard({ npc }) {
       className="card battle-card"
       style={{ '--npc-color': npc.color }}
       aria-labelledby={titleId}
+      onToggle={(event) => {
+        if (event.currentTarget.open) trackEvent('abrir-npc', { cla: clan });
+      }}
       data-reveal
     >
       <summary className="battle-heading">
@@ -52,7 +56,14 @@ function BattleCard({ npc }) {
               ))}
             </ul>
             {npc.screenshot && (
-              <a className="route-link" href={npc.screenshot} target="_blank" rel="noreferrer">
+              <a
+                className="route-link"
+                href={npc.screenshot}
+                target="_blank"
+                rel="noreferrer"
+                data-umami-event="abrir-print-da-rota"
+                data-umami-event-cla={clan}
+              >
                 Ver print da rota <span className="sr-only">de {npc.name}</span> ↗
               </a>
             )}

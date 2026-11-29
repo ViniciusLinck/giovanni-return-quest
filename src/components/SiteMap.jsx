@@ -65,7 +65,12 @@ export function SiteMap() {
           const isActive = active === entry.id;
           return (
             <li key={entry.id} data-active={isActive || undefined}>
-              <a href={`#${entry.id}`} aria-current={isActive ? 'location' : undefined}>
+              <a
+                href={`#${entry.id}`}
+                aria-current={isActive ? 'location' : undefined}
+                data-umami-event="navegar-pelo-mapa"
+                data-umami-event-secao={entry.id}
+              >
                 <span className="site-map-number" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>

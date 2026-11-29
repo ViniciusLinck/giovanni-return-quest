@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../analytics.js';
 
 export function CopyCoordinates({ coordinates }) {
   const [status, setStatus] = useState('idle');
@@ -23,7 +24,10 @@ export function CopyCoordinates({ coordinates }) {
         selection.removeAllRanges();
         selection.addRange(range);
       }
+      return;
     }
+
+    trackEvent('copiar-coordenadas');
   }
 
   const copied = status === 'copied';
