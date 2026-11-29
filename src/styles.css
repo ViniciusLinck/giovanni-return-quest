@@ -134,20 +134,80 @@ h3 {
   z-index: 5;
   top: max(8px, env(safe-area-inset-top));
   right: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
-  min-height: 40px;
-  padding: 6px 9px;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--black);
   color: var(--white);
   font-size: 13px;
   font-weight: 700;
+}
+
+.language-picker-trigger,
+.language-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 9px;
   cursor: pointer;
 }
 
-.language-picker:focus-visible {
+.language-picker-trigger,
+.language-picker-options {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--black);
+}
+
+.language-picker-trigger {
+  list-style: none;
+}
+
+.language-picker-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.language-picker-trigger::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 1px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+.language-picker-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: max(100%, 156px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  box-shadow: 0 8px 20px #0007;
+}
+
+.language-picker-option {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.language-picker-option:hover,
+.language-picker-option[aria-current='true'] {
+  background: var(--tile);
+}
+
+.language-picker-trigger:focus-visible,
+.language-picker-option:focus-visible {
   outline: 2px solid var(--rocket);
-  outline-offset: 3px;
+  outline-offset: 1px;
+}
+
+.language-flag {
+  flex: none;
+  border-radius: 2px;
 }
 
 :root[lang='pl'] h2 {

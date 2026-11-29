@@ -34,11 +34,17 @@ describe('idiomas do guia', () => {
     expect(fail).toHaveBeenCalledTimes(2);
   });
 
-  it('oferece os quatro idiomas com o português selecionado por padrão', () => {
+  it('oferece os quatro idiomas com bandeiras e destaca o português por padrão', () => {
     const html = renderGuide(null);
-    expect(html).toContain('aria-label="Idioma"');
-    expect(html).toMatch(/<option\b(?=[^>]*value="pt-BR")(?=[^>]*selected="")[^>]*>Português \(Brasil\)<\/option>/);
-    for (const name of ['English', 'Español', 'Polski']) expect(html).toContain(name);
+    expect(html.includes('aria-label="Idioma: Português (Brasil)"')).toBe(true);
+    expect(html.includes('lang="pt-BR" aria-current="true"')).toBe(true);
+    for (const name of ['Português (Brasil)', 'English', 'Español', 'Polski'])
+      expect(html.includes(name), name).toBe(true);
+
+    const flags = [...html.matchAll(/<img class="language-flag" src="([^"]+)" alt=""/g)].map((match) => match[1]);
+    expect(flags).toHaveLength(5);
+    expect(new Set(flags)).toHaveLength(4);
+    expect(flags[0]).toBe(flags[1]);
   });
 
   it.each([
