@@ -1,7 +1,7 @@
-"use client"
+'use client';
 
-import * as React from "react"
-import gsap from "gsap"
+import * as React from 'react';
+import gsap from 'gsap';
 
 /**
  * Card Fan Carousel — cartões de imagem abertos em leque, como cartas na mão. Eles entram com uma mola elástica, o
@@ -16,8 +16,8 @@ import gsap from "gsap"
  */
 
 // com mais de sete cartões, o leque mostra sete e as setas giram
-const MAX_VISIBLE = 7
-const HALF = 3
+const MAX_VISIBLE = 7;
+const HALF = 3;
 
 // o leque de sete: a inclinação (graus), a escala, o deslocamento (rem) e a ordem de cada lugar, da esquerda para a direita
 const FAN_POSITIONS = [
@@ -28,23 +28,23 @@ const FAN_POSITIONS = [
   { rot: 7, scale: 0.9346, x: 11, y: 1.3, zIndex: 3 },
   { rot: 14, scale: 0.8498, x: 22, y: 4.0, zIndex: 2 },
   { rot: 21, scale: 0.7756, x: 30, y: 7.3, zIndex: 1 },
-]
+];
 
 // as faixas de largura do carrossel, as mesmas das container queries do CSS: a abertura do leque e a altura ideal dele
 function getResponsiveMultiplier(width) {
-  if (width < 480) return 0.28
-  if (width < 640) return 0.38
-  if (width < 768) return 0.5
-  if (width < 1024) return 0.75
-  return 1.0
+  if (width < 480) return 0.28;
+  if (width < 640) return 0.38;
+  if (width < 768) return 0.5;
+  if (width < 1024) return 0.75;
+  return 1.0;
 }
 
 function getIdealHeight(width) {
-  if (width < 480) return 22 * 16
-  if (width < 640) return 26 * 16
-  if (width < 768) return 28 * 16
-  if (width < 1024) return 34 * 16
-  return 38 * 16
+  if (width < 480) return 22 * 16;
+  if (width < 640) return 26 * 16;
+  if (width < 768) return 28 * 16;
+  if (width < 1024) return 34 * 16;
+  return 38 * 16;
 }
 
 /**
@@ -52,116 +52,116 @@ function getIdealHeight(width) {
  * encolhem na mesma proporção.
  */
 function getHeightMultiplier(width, height) {
-  const ideal = getIdealHeight(width)
-  return height >= ideal ? 1 : height / ideal
+  const ideal = getIdealHeight(width);
+  return height >= ideal ? 1 : height / ideal;
 }
 
 // com menos de sete cartões, o leque se abre na mesma curva, só com os lugares que eles ocupam
 function getSlotConfig(totalCards, slot) {
-  if (totalCards >= MAX_VISIBLE) return FAN_POSITIONS[slot]
-  const center = totalCards >> 1
-  const distance = totalCards > 1 ? (slot - center) / center : 0
-  const absDistance = Math.abs(distance)
+  if (totalCards >= MAX_VISIBLE) return FAN_POSITIONS[slot];
+  const center = totalCards >> 1;
+  const distance = totalCards > 1 ? (slot - center) / center : 0;
+  const absDistance = Math.abs(distance);
   return {
     rot: distance * 21,
     scale: 1.0 - 0.2244 * absDistance * absDistance,
     x: distance * 30,
     y: absDistance * absDistance * 7.3,
     zIndex: 10 - Math.abs(slot - center),
-  }
+  };
 }
 
-export function CardFanCarousel({ cards, theme = "dark", className, style }) {
-  const rootRef = React.useRef(null)
-  const containerRef = React.useRef(null)
-  const isAnimating = React.useRef(false)
-  const hasEntered = React.useRef(false)
-  const directionRef = React.useRef(null)
-  const prevVisible = React.useRef(new Set())
+export function CardFanCarousel({ cards, theme = 'dark', className, style }) {
+  const rootRef = React.useRef(null);
+  const containerRef = React.useRef(null);
+  const isAnimating = React.useRef(false);
+  const hasEntered = React.useRef(false);
+  const directionRef = React.useRef(null);
+  const prevVisible = React.useRef(new Set());
   // a entrada espera o carrossel aparecer na tela
-  const [inView, setInView] = React.useState(false)
+  const [inView, setInView] = React.useState(false);
 
-  const totalCards = cards.length
-  const needsPagination = totalCards > MAX_VISIBLE
-  const [centerIndex, setCenterIndex] = React.useState(needsPagination ? HALF : totalCards >> 1)
+  const totalCards = cards.length;
+  const needsPagination = totalCards > MAX_VISIBLE;
+  const [centerIndex, setCenterIndex] = React.useState(needsPagination ? HALF : totalCards >> 1);
 
   const getVisibleMap = React.useCallback(
     (center) => {
-      const map = new Map()
+      const map = new Map();
       if (!needsPagination) {
-        for (let i = 0; i < totalCards; i++) map.set(i, i)
-        return map
+        for (let i = 0; i < totalCards; i++) map.set(i, i);
+        return map;
       }
       for (let slot = 0; slot < MAX_VISIBLE; slot++) {
-        map.set((((center + slot - HALF) % totalCards) + totalCards) % totalCards, slot)
+        map.set((((center + slot - HALF) % totalCards) + totalCards) % totalCards, slot);
       }
-      return map
+      return map;
     },
-    [totalCards, needsPagination]
-  )
+    [totalCards, needsPagination],
+  );
 
   const cycle = React.useCallback(
     (direction) => {
-      if (isAnimating.current || !needsPagination) return
-      isAnimating.current = true
-      directionRef.current = direction
-      setCenterIndex(prev =>
-        direction === "right" ? (prev + 1) % totalCards : (prev - 1 + totalCards) % totalCards
-      )
+      if (isAnimating.current || !needsPagination) return;
+      isAnimating.current = true;
+      directionRef.current = direction;
+      setCenterIndex((prev) =>
+        direction === 'right' ? (prev + 1) % totalCards : (prev - 1 + totalCards) % totalCards,
+      );
     },
-    [totalCards, needsPagination]
-  )
+    [totalCards, needsPagination],
+  );
 
   React.useEffect(() => {
-    const root = rootRef.current
-    if (!root || inView) return
+    const root = rootRef.current;
+    if (!root || inView) return;
     const io = new IntersectionObserver(
-      entries => {
-        if (entries.some(e => e.isIntersecting)) {
-          setInView(true)
-          io.disconnect()
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
         }
       },
-      { threshold: 0.2 }
-    )
-    io.observe(root)
-    return () => io.disconnect()
-  }, [inView])
+      { threshold: 0.2 },
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, [inView]);
 
   React.useEffect(() => {
-    const root = rootRef.current
-    const container = containerRef.current
-    if (!root || !container || !totalCards || !inView) return
+    const root = rootRef.current;
+    const container = containerRef.current;
+    if (!root || !container || !totalCards || !inView) return;
 
-    const cardElements = Array.from(container.querySelectorAll(".cf-card"))
-    if (!cardElements.length) return
+    const cardElements = Array.from(container.querySelectorAll('.cf-card'));
+    if (!cardElements.length) return;
 
-    const visibleMap = getVisibleMap(centerIndex)
-    const previouslyVisible = prevVisible.current
-    const direction = directionRef.current
-    const isFirstMount = !hasEntered.current
-    const multiplier = getResponsiveMultiplier(root.clientWidth)
-    const hMult = getHeightMultiplier(root.clientWidth, container.clientHeight)
-    const slotCount = needsPagination ? MAX_VISIBLE : totalCards
-    const config = (slot) => getSlotConfig(slotCount, slot)
+    const visibleMap = getVisibleMap(centerIndex);
+    const previouslyVisible = prevVisible.current;
+    const direction = directionRef.current;
+    const isFirstMount = !hasEntered.current;
+    const multiplier = getResponsiveMultiplier(root.clientWidth);
+    const hMult = getHeightMultiplier(root.clientWidth, container.clientHeight);
+    const slotCount = needsPagination ? MAX_VISIBLE : totalCards;
+    const config = (slot) => getSlotConfig(slotCount, slot);
 
-    if (isFirstMount) isAnimating.current = true
+    if (isFirstMount) isAnimating.current = true;
 
-    let completedCount = 0
-    const visibleCount = visibleMap.size
+    let completedCount = 0;
+    const visibleCount = visibleMap.size;
     const onCardDone = () => {
       if (++completedCount >= visibleCount) {
-        isAnimating.current = false
-        if (isFirstMount) hasEntered.current = true
+        isAnimating.current = false;
+        if (isFirstMount) hasEntered.current = true;
       }
-    }
+    };
 
     cardElements.forEach((card, cardIndex) => {
-      const slot = visibleMap.get(cardIndex)
-      const wasVisible = previouslyVisible.has(cardIndex)
+      const slot = visibleMap.get(cardIndex);
+      const wasVisible = previouslyVisible.has(cardIndex);
 
       if (slot !== undefined) {
-        const { x, y, rot, scale, zIndex } = config(slot)
+        const { x, y, rot, scale, zIndex } = config(slot);
         const target = {
           x: `${x * multiplier}rem`,
           y: `${y * hMult}rem`,
@@ -169,137 +169,184 @@ export function CardFanCarousel({ cards, theme = "dark", className, style }) {
           scale,
           opacity: 1,
           zIndex,
-        }
+        };
 
         if (isFirstMount) {
-          gsap.set(card, { x: 0, y: `${12 * hMult}rem`, rotation: 0, scale: 0.5, opacity: 0 })
-          gsap.to(card, { ...target, duration: 1.2, ease: "elastic.out(1.05,.78)", delay: 0.2 + slot * 0.06, onComplete: onCardDone })
+          gsap.set(card, { x: 0, y: `${12 * hMult}rem`, rotation: 0, scale: 0.5, opacity: 0 });
+          gsap.to(card, {
+            ...target,
+            duration: 1.2,
+            ease: 'elastic.out(1.05,.78)',
+            delay: 0.2 + slot * 0.06,
+            onComplete: onCardDone,
+          });
         } else if (!wasVisible) {
-          const enterX = direction === "right" ? 40 : -40
-          gsap.set(card, { x: `${enterX}rem`, y: `${y * hMult}rem`, rotation: direction === "right" ? 30 : -30, scale: 0.5, opacity: 0 })
-          gsap.to(card, { ...target, duration: 0.6, ease: "power2.out", onComplete: onCardDone })
+          const enterX = direction === 'right' ? 40 : -40;
+          gsap.set(card, {
+            x: `${enterX}rem`,
+            y: `${y * hMult}rem`,
+            rotation: direction === 'right' ? 30 : -30,
+            scale: 0.5,
+            opacity: 0,
+          });
+          gsap.to(card, { ...target, duration: 0.6, ease: 'power2.out', onComplete: onCardDone });
         } else {
-          gsap.to(card, { ...target, duration: 0.5, ease: "power2.out", onComplete: onCardDone })
+          gsap.to(card, { ...target, duration: 0.5, ease: 'power2.out', onComplete: onCardDone });
         }
       } else if (wasVisible) {
-        const exitX = direction === "right" ? -40 : 40
-        gsap.to(card, { x: `${exitX}rem`, opacity: 0, scale: 0.5, rotation: direction === "right" ? -30 : 30, duration: 0.4, ease: "power2.in", zIndex: 0 })
+        const exitX = direction === 'right' ? -40 : 40;
+        gsap.to(card, {
+          x: `${exitX}rem`,
+          opacity: 0,
+          scale: 0.5,
+          rotation: direction === 'right' ? -30 : 30,
+          duration: 0.4,
+          ease: 'power2.in',
+          zIndex: 0,
+        });
       } else if (isFirstMount) {
-        gsap.set(card, { opacity: 0, scale: 0.3, x: 0, y: 0, zIndex: 0 })
+        gsap.set(card, { opacity: 0, scale: 0.3, x: 0, y: 0, zIndex: 0 });
       }
-    })
+    });
 
-    prevVisible.current = new Set(visibleMap.keys())
+    prevVisible.current = new Set(visibleMap.keys());
 
     // o hover: o cartão sob o mouse sobe e cresce, e os vizinhos se afastam e inclinam um pouco mais
-    const visibleEntries = []
+    const visibleEntries = [];
     cardElements.forEach((el, i) => {
-      const slot = visibleMap.get(i)
-      if (slot !== undefined) visibleEntries.push({ el, slot })
-    })
-    visibleEntries.sort((a, b) => a.slot - b.slot)
+      const slot = visibleMap.get(i);
+      if (slot !== undefined) visibleEntries.push({ el, slot });
+    });
+    visibleEntries.sort((a, b) => a.slot - b.slot);
 
-    let activeSlot = null
-    let leaveTimer = null
-    const centerSlot = visibleEntries.length >> 1
+    let activeSlot = null;
+    let leaveTimer = null;
+    const centerSlot = visibleEntries.length >> 1;
 
     const updateHoverLayout = (hoveredSlot) => {
-      const mult = getResponsiveMultiplier(root.clientWidth)
-      const hM = getHeightMultiplier(root.clientWidth, container.clientHeight)
+      const mult = getResponsiveMultiplier(root.clientWidth);
+      const hM = getHeightMultiplier(root.clientWidth, container.clientHeight);
 
       visibleEntries.forEach(({ el, slot }) => {
-        const base = config(slot)
-        let targetX = base.x * mult
-        let targetY = base.y * hM
-        let targetRot = base.rot
-        let targetScale = base.scale
-        let delay = 0
+        const base = config(slot);
+        let targetX = base.x * mult;
+        let targetY = base.y * hM;
+        let targetRot = base.rot;
+        let targetScale = base.scale;
+        let delay = 0;
 
         if (hoveredSlot !== null) {
-          const distance = Math.abs(slot - hoveredSlot)
-          delay = distance * 0.02
+          const distance = Math.abs(slot - hoveredSlot);
+          delay = distance * 0.02;
 
           if (slot === hoveredSlot) {
-            targetY -= 2.5 * hM
-            targetScale *= 1.08
+            targetY -= 2.5 * hM;
+            targetScale *= 1.08;
           } else {
-            const normalized = centerSlot > 0 ? (slot - centerSlot) / centerSlot : 0
-            const pushStrength = 8 * (1 - Math.abs(normalized)) * (1 + 0.2 * Math.max(0, 3 - distance))
+            const normalized = centerSlot > 0 ? (slot - centerSlot) / centerSlot : 0;
+            const pushStrength = 8 * (1 - Math.abs(normalized)) * (1 + 0.2 * Math.max(0, 3 - distance));
 
             if (slot < hoveredSlot) {
-              targetX -= pushStrength * mult
-              targetRot -= 3 / (distance + 1)
+              targetX -= pushStrength * mult;
+              targetRot -= 3 / (distance + 1);
             } else {
-              targetX += pushStrength * mult
-              targetRot += 3 / (distance + 1)
+              targetX += pushStrength * mult;
+              targetRot += 3 / (distance + 1);
             }
 
-            if (slot === visibleEntries.length - 1 && hoveredSlot < centerSlot) targetY -= 1 * hM
-            if (slot === 0 && hoveredSlot > centerSlot) targetY -= 1 * hM
+            if (slot === visibleEntries.length - 1 && hoveredSlot < centerSlot) targetY -= 1 * hM;
+            if (slot === 0 && hoveredSlot > centerSlot) targetY -= 1 * hM;
           }
         } else {
-          delay = Math.abs(slot - centerSlot) * 0.02
+          delay = Math.abs(slot - centerSlot) * 0.02;
         }
 
         gsap.to(el, {
-          x: `${targetX}rem`, y: `${targetY}rem`, rotation: targetRot, scale: targetScale,
-          duration: 0.5, delay, ease: "elastic.out(1,.75)", overwrite: "auto",
-        })
-        gsap.set(el, { zIndex: base.zIndex })
-      })
-    }
+          x: `${targetX}rem`,
+          y: `${targetY}rem`,
+          rotation: targetRot,
+          scale: targetScale,
+          duration: 0.5,
+          delay,
+          ease: 'elastic.out(1,.75)',
+          overwrite: 'auto',
+        });
+        gsap.set(el, { zIndex: base.zIndex });
+      });
+    };
 
     const enterHandlers = visibleEntries.map(({ el, slot }) => {
       const handler = () => {
-        if (isAnimating.current) return
-        if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null }
-        if (activeSlot !== slot) { activeSlot = slot; updateHoverLayout(slot) }
-      }
-      el.addEventListener("mouseenter", handler)
-      return { el, handler }
-    })
+        if (isAnimating.current) return;
+        if (leaveTimer) {
+          clearTimeout(leaveTimer);
+          leaveTimer = null;
+        }
+        if (activeSlot !== slot) {
+          activeSlot = slot;
+          updateHoverLayout(slot);
+        }
+      };
+      el.addEventListener('mouseenter', handler);
+      return { el, handler };
+    });
 
     const onMouseLeave = () => {
-      if (isAnimating.current) return
-      if (leaveTimer) clearTimeout(leaveTimer)
-      leaveTimer = setTimeout(() => { activeSlot = null; updateHoverLayout(null) }, 50)
-    }
-    container.addEventListener("mouseleave", onMouseLeave)
+      if (isAnimating.current) return;
+      if (leaveTimer) clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(() => {
+        activeSlot = null;
+        updateHoverLayout(null);
+      }, 50);
+    };
+    container.addEventListener('mouseleave', onMouseLeave);
 
     // a largura do carrossel mudou: o leque se abre de novo na faixa nova (a primeira medida é a de agora, e não conta)
-    let measured = false
+    let measured = false;
     const ro = new ResizeObserver(() => {
-      if (!measured) { measured = true; return }
-      if (!isAnimating.current) updateHoverLayout(activeSlot)
-    })
-    ro.observe(root)
+      if (!measured) {
+        measured = true;
+        return;
+      }
+      if (!isAnimating.current) updateHoverLayout(activeSlot);
+    });
+    ro.observe(root);
 
     return () => {
-      enterHandlers.forEach(({ el, handler }) => el.removeEventListener("mouseenter", handler))
-      container.removeEventListener("mouseleave", onMouseLeave)
-      ro.disconnect()
-      if (leaveTimer) clearTimeout(leaveTimer)
-    }
-  }, [centerIndex, totalCards, getVisibleMap, needsPagination, inView])
+      enterHandlers.forEach(({ el, handler }) => el.removeEventListener('mouseenter', handler));
+      container.removeEventListener('mouseleave', onMouseLeave);
+      ro.disconnect();
+      if (leaveTimer) clearTimeout(leaveTimer);
+    };
+  }, [centerIndex, totalCards, getVisibleMap, needsPagination, inView]);
 
   // ao sair da página, as animações que ainda estão rodando param junto
   React.useEffect(() => {
-    const container = containerRef.current
+    const container = containerRef.current;
     return () => {
-      if (container) gsap.killTweensOf(container.querySelectorAll(".cf-card"))
-    }
-  }, [])
+      if (container) gsap.killTweensOf(container.querySelectorAll('.cf-card'));
+    };
+  }, []);
 
-  if (!totalCards) return null
+  if (!totalCards) return null;
 
   const chevron = (direction) => (
-    <svg className="cf-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points={direction === "left" ? "15 18 9 12 15 6" : "9 18 15 12 9 6"} />
+    <svg
+      className="cf-chevron"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points={direction === 'left' ? '15 18 9 12 15 6' : '9 18 15 12 9 6'} />
     </svg>
-  )
+  );
 
   return (
-    <div ref={rootRef} className={"cf-root" + (className ? " " + className : "")} data-theme={theme} style={style}>
+    <div ref={rootRef} className={'cf-root' + (className ? ' ' + className : '')} data-theme={theme} style={style}>
       {/* o CSS cru: como filho de texto, o SSR do React 18 escaparia as aspas e quebraria os seletores */}
       <style dangerouslySetInnerHTML={{ __html: CF_CSS }} />
       <section className="cf-section">
@@ -310,45 +357,47 @@ export function CardFanCarousel({ cards, theme = "dark", className, style }) {
                 <div className="cf-media">
                   <img src={card.imgUrl} loading="lazy" alt={card.alt || `Cartão ${index + 1}`} className="cf-img" />
                 </div>
-              )
+              );
               return card.linkUrl ? (
                 <a
                   key={index}
                   href={card.linkUrl}
-                  target={card.linkUrl.startsWith("http") ? "_blank" : "_self"}
+                  target={card.linkUrl.startsWith('http') ? '_blank' : '_self'}
                   rel="noopener noreferrer"
                   className="cf-card cf-card--link"
                 >
                   {image}
                 </a>
               ) : (
-                <div key={index} className="cf-card">{image}</div>
-              )
+                <div key={index} className="cf-card">
+                  {image}
+                </div>
+              );
             })}
           </div>
         </div>
 
         {needsPagination && (
           <div className="cf-controls">
-            <button type="button" className="cf-arrow" onClick={() => cycle("left")} aria-label="Anterior">
-              {chevron("left")}
+            <button type="button" className="cf-arrow" onClick={() => cycle('left')} aria-label="Anterior">
+              {chevron('left')}
             </button>
             <div className="cf-dots">
               {cards.map((_, i) => (
-                <span key={i} className={"cf-dot" + (i === centerIndex ? " cf-dot--active" : "")} />
+                <span key={i} className={'cf-dot' + (i === centerIndex ? ' cf-dot--active' : '')} />
               ))}
             </div>
-            <button type="button" className="cf-arrow" onClick={() => cycle("right")} aria-label="Próximo">
-              {chevron("right")}
+            <button type="button" className="cf-arrow" onClick={() => cycle('right')} aria-label="Próximo">
+              {chevron('right')}
             </button>
           </div>
         )}
       </section>
     </div>
-  )
+  );
 }
 
-export default CardFanCarousel
+export default CardFanCarousel;
 
 const CF_CSS = `
 /* o que o projeto pode trocar com uma classe (largura, margem): na camada base, que vem antes das classes de componente
@@ -535,4 +584,4 @@ const CF_CSS = `
     border-radius: min(1.2rem, calc(3.82 * var(--cf-vh, 1vh)));
   }
 }
-`
+`;

@@ -22,7 +22,13 @@ export function RocketTeam() {
   return (
     <section className="team-stage" id="equipe" aria-labelledby="equipe-titulo">
       <div className="container">
-        <h2 id="equipe-titulo" data-reveal>Equipe Rocket</h2>
+        <h2 id="equipe-titulo" data-reveal>
+          Equipe Rocket
+        </h2>
+        <p className="team-caption">
+          Galeria de personagens da Equipe Rocket. Nesta etapa, os duelos são contra os clãs listados em NPCs para
+          duelar.
+        </p>
         <CardFanCarousel cards={cards} className="rocket-fan" />
       </div>
     </section>
