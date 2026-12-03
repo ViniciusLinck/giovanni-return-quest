@@ -1,0 +1,39 @@
+.league-card .league-duel-header {
+  min-height: calc(clamp(8rem, 16vw, 12rem) + 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  border-radius: 11px 11px 0 0;
+  background: radial-gradient(ellipse at 75% 72%, #ed1c241f, transparent 66%), var(--tile);
+}
+
+.league-duel-order {
+  margin: 0 0 0.45rem;
+  color: #ff6970;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.league-duel-header h4 {
+  margin: 0;
+}
+
+.league-duel-portrait {
+  margin: 0;
+}
+
+.league-duel-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 16vw, 12rem);
+  object-fit: contain;
+}
+
+.league-duel-portrait figcaption {
+  margin-block-start: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+}
