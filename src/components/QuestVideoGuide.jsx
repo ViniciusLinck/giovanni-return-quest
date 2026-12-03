@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { embedUrl, hyooChannel, thumbnailQualities, thumbnailUrl, watchUrl } from '../data/video-guides.js';
+import { embedUrl, hyooProfiles, thumbnailQualities, thumbnailUrl, watchUrl } from '../data/video-guides.js';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { YouTubeIcon } from './StreamIcons.jsx';
@@ -137,7 +137,7 @@ export function QuestVideoGuide({ guide, title, titleId, dungeon = false }) {
           <YouTubeIcon />
           <span>
             {t(dungeon ? 'Spoiler' : 'Guia')} ·{' '}
-            <a href={hyooChannel} target="_blank" rel="noreferrer">
+            <a href={hyooProfiles.youtube} target="_blank" rel="noreferrer">
               Hyoo
             </a>
           </span>
