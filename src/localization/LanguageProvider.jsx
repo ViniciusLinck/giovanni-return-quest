@@ -7,7 +7,7 @@ import shellMessages from './shell.js';
 import videoMessages from './video.js';
 import finaleMessages from './finale.js';
 
-const translationColumn = { en: 0, es: 1, pl: 2 };
+const translationColumn = { en: 0, es: 1, pl: 2, vi: 3 };
 const messages = {
   ...shellMessages,
   ...earlyMessages,

@@ -34,16 +34,16 @@ describe('idiomas do guia', () => {
     expect(fail).toHaveBeenCalledTimes(2);
   });
 
-  it('oferece os quatro idiomas com bandeiras e destaca o português por padrão', () => {
+  it('oferece os cinco idiomas com bandeiras e destaca o português por padrão', () => {
     const html = renderGuide(null);
     expect(html.includes('aria-label="Idioma: Português (Brasil)"')).toBe(true);
     expect(html.includes('lang="pt-BR" aria-current="true"')).toBe(true);
-    for (const name of ['Português (Brasil)', 'English', 'Español', 'Polski'])
+    for (const name of ['Português (Brasil)', 'English', 'Español', 'Polski', 'Tiếng Việt'])
       expect(html.includes(name), name).toBe(true);
 
     const flags = [...html.matchAll(/<img class="language-flag" src="([^"]+)" alt=""/g)].map((match) => match[1]);
-    expect(flags).toHaveLength(5);
-    expect(new Set(flags)).toHaveLength(4);
+    expect(flags).toHaveLength(6);
+    expect(new Set(flags)).toHaveLength(5);
     expect(flags[0]).toBe(flags[1]);
   });
 
@@ -102,6 +102,24 @@ describe('idiomas do guia', () => {
       'Niezidentyfikowane Pokémony: 2',
       'Przywraca 40 punktów czerwonej energii.',
     ],
+    [
+      'vi',
+      'Bước đầu tiên',
+      'Các dungeon ở Mt. Silver',
+      'Liên đoàn Johto',
+      'Tuyến đường Celebi',
+      'Phi thuyền Đội Rocket',
+      'Tổng hành dinh Đội Rocket',
+      'Phần thưởng quest',
+      'Ghi công và lời cảm ơn',
+      'Hoàn thành mọi thử thách ở độ khó Extreme ngay lần đầu làm quest để nhận các phần thưởng này.',
+      'Bên trong Ngọn hải đăng Olivine.',
+      'Sao chép tọa độ',
+      'aria-label="Trang đầu"',
+      '2 coins + 1KK XP mỗi trận thắng',
+      'Còn 2 Pokémon chưa xác định.',
+      'Hồi 40 Năng lượng Đỏ.',
+    ],
   ])('localiza o guia completo em %s e preserva referências da rota', (language, ...words) => {
     const html = renderGuide(language);
     for (const word of words) expect(html.includes(word), word).toBe(true);
@@ -113,7 +131,7 @@ describe('idiomas do guia', () => {
     expect(html).toContain('<code>2641, 30362, 6</code>');
   });
 
-  it.each(['pt-BR', 'en', 'es', 'pl'])('mostra os nomes das dificuldades do jogo em %s', (language) => {
+  it.each(['pt-BR', 'en', 'es', 'pl', 'vi'])('mostra os nomes das dificuldades do jogo em %s', (language) => {
     const cards = [...renderGuide(language).matchAll(/class="reward-card"><h3>([^<]+)<\/h3>/g)];
     expect(cards.map(([, label]) => label)).toEqual(['Normal', 'Hard', 'Extreme']);
   });
