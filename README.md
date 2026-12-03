@@ -22,7 +22,7 @@ Encontre os dez NPCs, prepare seu time para os duelos e acompanhe cada etapa da 
 
 ### Idiomas e versão para celular
 
-O guia está disponível em **Português (Brasil)**, **English**, **Español** e **Polski**. Use o seletor no canto superior direito para escolher um idioma. O navegador guarda sua preferência.
+O guia está disponível em **Português (Brasil)**, **English**, **Español**, **Polski** e **Tiếng Việt**. Use o seletor no canto superior direito para escolher um idioma. O navegador guarda sua preferência.
 
 <p align="center">
   <img src="docs/images/guia-celular.webp" alt="Versão para celular com as quatro opções de idioma e suas bandeiras" width="320" />
@@ -60,7 +60,7 @@ Encontrou uma coordenada incorreta, um time diferente ou um trecho que pode fica
 | [`src/localization/`](src/localization/) | Catálogos de tradução usados pelo seletor de idioma.                                |
 | [`assets/`](assets/)                     | Imagens, sprites, bandeiras e fontes.                                               |
 
-Nos catálogos, cada texto em português identifica suas versões em inglês, espanhol e polonês, nessa ordem. Ao editar um texto em português, atualize a chave no catálogo correspondente e revise as três versões. Preserve nomes de itens, coordenadas e marcadores como `{0}` e `{coordinates}`.
+Nos catálogos, cada texto em português identifica suas versões em inglês, espanhol, polonês e vietnamita, nessa ordem. Ao editar um texto em português, atualize a chave no catálogo correspondente e revise as quatro versões. Preserve nomes de itens, coordenadas e marcadores como `{0}` e `{coordinates}`.
 
 ## Créditos
 

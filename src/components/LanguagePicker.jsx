@@ -3,10 +3,11 @@ import brazil from '../../assets/flags/br.svg';
 import spain from '../../assets/flags/es.svg';
 import poland from '../../assets/flags/pl.svg';
 import unitedStates from '../../assets/flags/us.svg';
+import vietnam from '../../assets/flags/vn.svg';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { languages } from '../localization/languages.js';
 
-const flags = { 'pt-BR': brazil, en: unitedStates, es: spain, pl: poland };
+const flags = { 'pt-BR': brazil, en: unitedStates, es: spain, pl: poland, vi: vietnam };
 
 function Flag({ language }) {
   return <img className="language-flag" src={flags[language]} alt="" width="18" height="12" loading="lazy" />;

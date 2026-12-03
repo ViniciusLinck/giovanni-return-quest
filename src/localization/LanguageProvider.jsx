@@ -5,7 +5,7 @@ import middleMessages from './middle.js';
 import lateMessages from './late.js';
 import shellMessages from './shell.js';
 
-const translationColumn = { en: 0, es: 1, pl: 2 };
+const translationColumn = { en: 0, es: 1, pl: 2, vi: 3 };
 const messages = { ...shellMessages, ...earlyMessages, ...middleMessages, ...lateMessages };
 
 const pageTitle = 'Giovanni’s Return Quest · Guia da comunidade';
