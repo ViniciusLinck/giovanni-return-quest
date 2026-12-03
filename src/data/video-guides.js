@@ -4,6 +4,14 @@
  */
 
 export const hyooChannel = 'https://www.youtube.com/@HyooOficial';
+export const hyooVideos = {
+  johtoLeague: 'B0ToUj6INhs',
+  celebiDungeon: '88E05VCCSVc',
+  mechaRhyperior: 'Pa_xLGouMWU',
+  airship: 'jYTInUt94fU',
+  headquarters: 'gZXrA0Nwh-w',
+};
+
 export const npcVideo = { id: 'HdiRu1YJ3nE' };
 
 /** @type {Record<string, VideoGuide>} */

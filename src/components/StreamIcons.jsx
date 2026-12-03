@@ -22,3 +22,12 @@ export function GithubIcon() {
     </svg>
   );
 }
+
+export function YouTubeIcon() {
+  return (
+    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+      <rect width="20" height="14" rx="4" fill="currentColor" />
+      <path d="m8 3.5 6 3.5-6 3.5z" fill="var(--black)" />
+    </svg>
+  );
+}

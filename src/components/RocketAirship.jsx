@@ -1,3 +1,5 @@
+import { hyooVideos } from '../data/video-guides.js';
+import { HyooGuideLink } from './HyooGuideLink.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -36,6 +38,7 @@ export function RocketAirship() {
               )}
             </li>
           </ul>
+          <HyooGuideLink videoId={hyooVideos.airship} topic="Nave da Equipe Rocket" />
         </div>
         <QuestArtwork name="mewtwo" />
       </section>
