@@ -1,3 +1,4 @@
+import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { headquartersTeams } from '../data/rocket-headquarters.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
@@ -130,20 +131,26 @@ export function RocketHeadquarters() {
           </ol>
         </div>
 
-        <div className="chapter-intro league-intro" id="duelo-jessie-james" data-reveal>
-          <h3>{t('Duelo contra Jessie e James')}</h3>
-          <p>{t('O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.')}</p>
+        <div className="chapter-intro league-intro quest-art-panel" id="duelo-jessie-james" data-reveal>
+          <div>
+            <h3>{t('Duelo contra Jessie e James')}</h3>
+            <p>{t('O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.')}</p>
+          </div>
+          <QuestArtwork name="wobbuffet" />
         </div>
         <div className="battle-grid">
           <TeamCard name="Jessie" team={headquartersTeams.jessie} />
           <TeamCard name="James" team={headquartersTeams.james} />
         </div>
-        <div className="dungeon-finish" data-reveal>
-          <h3>{t('Recompensa')}</h3>
-          <p className="quest-card-detail">{t('Após vencer, você recebe os cards de Jessie e James.')}</p>
-          <a className="pill pill-dark quest-next" href="#recompensas-quest">
-            {t('Ver recompensas da quest')}
-          </a>
+        <div className="dungeon-finish quest-art-panel" data-reveal>
+          <div>
+            <h3>{t('Recompensa')}</h3>
+            <p className="quest-card-detail">{t('Após vencer, você recebe os cards de Jessie e James.')}</p>
+            <a className="pill pill-dark quest-next" href="#recompensas-quest">
+              {t('Ver recompensas da quest')}
+            </a>
+          </div>
+          <QuestArtwork name="wobbuffetCelebrating" />
         </div>
       </div>
     </section>

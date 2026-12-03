@@ -1,0 +1,53 @@
+.quest-art-panel {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.quest-art-panel > div {
+  min-width: 0;
+}
+
+.quest-artwork {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(5rem, 17vw, 11rem);
+  object-fit: contain;
+  justify-self: center;
+}
+
+.quest-artwork-scene {
+  height: clamp(12rem, 25vw, 19rem);
+  border-radius: 0.65rem;
+}
+
+.quest-art-panel-compact .quest-artwork {
+  height: 5.5rem;
+}
+
+.quest-art-panel-compact .quest-artwork-scene {
+  height: clamp(11rem, 22vw, 14rem);
+}
+
+.quest-art-rewards .quest-artwork {
+  height: clamp(7rem, 17vw, 12rem);
+}
+
+@media (min-width: 40rem) {
+  .quest-art-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 64rem) {
+  .quest-art-panel-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .quest-art-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
