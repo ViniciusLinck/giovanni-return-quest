@@ -24,6 +24,8 @@ Encontre os dez NPCs, prepare seu time para os duelos e acompanhe cada etapa da 
 | **10 · Mew contra Mewtwo**    | Confronto final de Mew com Mega Mewtwo Y.                                                    |
 | **Recompensas finais**        | Prêmios de conclusão, requisitos do desafio Extreme e trocas por Rocket Coins.               |
 
+Os cards da Liga apresentam Domino, Carr, Orm e Sird. No [duelo da Sird](https://viniciuslinck.github.io/giovanni-return-quest/#league-sird), o retrato mostra a personagem recortada sobre o fundo do card.
+
 ### Idiomas e versão para celular
 
 O guia está disponível em **Português (Brasil)**, **English**, **Español**, **Polski** e **Tiếng Việt**. Use o seletor no canto superior direito para escolher um idioma. O navegador guarda sua preferência.
@@ -70,8 +72,10 @@ Nos catálogos, cada texto em português identifica suas versões em inglês, es
 
 - **Vinícius Linck** — criação, desenvolvimento e manutenção do guia. [GitHub](https://github.com/ViniciusLinck)
 - **Thiago Ferreira** — experiência do usuário, design e refinamento visual. [GitHub](https://github.com/thiagoferreiradev)
-- **Rio (Hyoo)** — obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto. [Twitch](https://www.twitch.tv/hyoogplays) · [YouTube](https://www.youtube.com/@HyooOficial) · [Kick](https://kick.com/hyoostream)
+- **Hyoo** — obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto. [Twitch](https://www.twitch.tv/hyoogplays) · [YouTube](https://www.youtube.com/@HyooOficial) · [Kick](https://kick.com/hyoostream)
 - **@MassRoon** — rotas e gravações do quartel-general e dos confrontos finais. [Twitch](https://www.twitch.tv/massroon) · [Kick](https://kick.com/massroon)
+
+A ilustração original da Sird é de Ken Sugimori, com aprimoramento de Fleckaben e Hi-Res Pokémon.
 
 Os ícones e sprites vêm da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/gen5-shiny/) e da [PokéAPI](https://github.com/PokeAPI/sprites). Os cards foram adaptados do [Card do shadcn](https://21st.dev/@shadcn/components/card).
 
