@@ -70,7 +70,7 @@ Nos catálogos, cada texto em português identifica suas versões em inglês, es
 
 - **Vinícius Linck** — criação, desenvolvimento e manutenção do guia. [GitHub](https://github.com/ViniciusLinck)
 - **Thiago Ferreira** — experiência do usuário, design e refinamento visual. [GitHub](https://github.com/thiagoferreiradev)
-- **Hyoo** — guias em vídeo dos NPCs e das dungeons e coordenadas dos spots da Murky Cave. [YouTube](https://www.youtube.com/@HyooOficial)
+- **Rio (Hyoo)** — obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto. [Twitch](https://www.twitch.tv/hyoogplays) · [YouTube](https://www.youtube.com/@HyooOficial) · [Kick](https://kick.com/hyoostream)
 - **@MassRoon** — rotas e gravações do quartel-general e dos confrontos finais. [Twitch](https://www.twitch.tv/massroon) · [Kick](https://kick.com/massroon)
 
 Os ícones e sprites vêm da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/gen5-shiny/) e da [PokéAPI](https://github.com/PokeAPI/sprites). Os cards foram adaptados do [Card do shadcn](https://21st.dev/@shadcn/components/card).

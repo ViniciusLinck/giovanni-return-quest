@@ -23,3 +23,14 @@ it('apresenta os créditos com os papéis e perfis separados', () => {
   expect(html).toContain('GitHub de Vinícius Linck');
   expect(html).toContain('GitHub de Thiago Ferreira');
 });
+
+it('agradece ao Rio pelos vídeos e pela divulgação e reúne os seus três perfis', () => {
+  const html = renderToString(<App />);
+  const rio = html.split('<h3>Rio (Hyoo)</h3>')[1]?.split('</article>')[0];
+  expect(rio).toContain('por divulgar o projeto');
+  expect(rio).toContain('href="https://www.twitch.tv/hyoogplays"');
+  expect(rio).toContain('href="https://www.youtube.com/@HyooOficial"');
+  expect(rio).toContain('href="https://kick.com/hyoostream"');
+  expect(html).toContain('href="https://www.twitch.tv/massroon"');
+  expect(html).toContain('href="https://kick.com/massroon"');
+});
