@@ -1,3 +1,5 @@
+import { hyooVideos } from '../data/video-guides.js';
+import { HyooGuideLink } from './HyooGuideLink.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { celebiFloors, celebiRoute } from '../data/celebi-quest.js';
@@ -48,6 +50,7 @@ function CelebiDungeon() {
       <div className="chapter-intro league-intro" data-reveal>
         <h3 id="dungeon-do-celebi-titulo">{t('Dungeon do Celebi')}</h3>
         <p>{t('Controle Celebi e conclua os três andares em até 40 minutos.')}</p>
+        <HyooGuideLink videoId={hyooVideos.celebiDungeon} topic="Dungeon do Celebi" />
       </div>
       <div className="dungeon-brief quest-art-panel" data-reveal>
         <div>
@@ -116,6 +119,7 @@ export function CelebiQuest() {
         <CelebiDungeon />
         <section className="dungeon-finish" id="mecha-rhyperior" aria-labelledby="mecha-rhyperior-titulo" data-reveal>
           <h3 id="mecha-rhyperior-titulo">Mystery Dungeon: Mecha Rhyperior</h3>
+          <HyooGuideLink videoId={hyooVideos.mechaRhyperior} topic="Mecha Rhyperior" />
           <ul className="quest-rules quest-boss-rules">
             <li>{t.rich('{0} 6 minutos.', <strong>{t('Tempo:')}</strong>)}</li>
             <li>{t.rich('{0} Normal, Hard e Extreme.', <strong>{t('Dificuldades:')}</strong>)}</li>

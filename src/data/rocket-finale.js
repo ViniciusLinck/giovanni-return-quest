@@ -84,6 +84,7 @@ export const rocketFinale = [
         title: 'Batalha contra Mewtwo e Giovanni',
         description: 'Veja a transição para a arena psíquica e o início do confronto.',
         vod: { id: finaleVod, time: '9:10:00' },
+        hyooId: 'XmePzcbImWY',
       },
     ],
   },
@@ -98,6 +99,7 @@ export const rocketFinale = [
         description:
           'Você controla Mew no duelo contra Mega Mewtwo Y. Use Shadow Ball e fique de olho nas áreas marcadas no piso.',
         vod: { id: finaleVod, time: '9:28:00' },
+        hyooId: 'yscW0XBPdmQ',
       },
     ],
   },

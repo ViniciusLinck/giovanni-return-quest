@@ -1,5 +1,5 @@
 import { rocketFinale } from '../data/rocket-finale.js';
-import { watchUrl } from '../data/video-guides.js';
+import { HyooGuideLink } from './HyooGuideLink.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { TwitchVodLink } from './TwitchVodLink.jsx';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
@@ -18,11 +18,7 @@ function EncounterCard({ encounter }) {
       </CardContent>
       <CardFooter>
         <TwitchVodLink vod={encounter.vod} />
-        {encounter.hyooId && (
-          <a className="quest-video-link" href={watchUrl(encounter.hyooId)} target="_blank" rel="noreferrer">
-            {t('Guia do Hyoo no YouTube')} ↗
-          </a>
-        )}
+        {encounter.hyooId && <HyooGuideLink videoId={encounter.hyooId} topic={encounter.title} />}
       </CardFooter>
     </Card>
   );
