@@ -25,10 +25,14 @@ it.each([
   expect(card).not.toContain('<iframe');
 });
 
-it('publica apenas os spots verificados e identifica a coordenada de Pokémon perdidos', () => {
+it('preserva os dois grupos de spots e separa a coordenada dos Pokémon perdidos', () => {
   const html = renderToStaticMarkup(<Dungeons />);
-  expect(html.match(/<code>2738, 28913, 3<\/code>/g)).toHaveLength(1);
-  expect(html.match(/<code>2779, 28928, 4<\/code>/g)).toHaveLength(1);
-  expect(html).toContain('Pokémon perdidos');
+  const card = html.split('aria-labelledby="murky-cave"')[1].split('</article>')[0];
+  const groups = [...card.matchAll(/<h4>([12]º andar)<\/h4><ul>(.+?)<\/ul>/g)];
+  expect(groups.map(([, , list]) => list.match(/<li>/g).length)).toEqual([15, 16]);
+  expect(groups[0][2]).toContain('<code>2738, 28913, 3</code>');
+  expect(groups[1][2]).toContain('<code>2779, 28928, 4</code>');
+  expect(groups.every(([, , list]) => !list.includes('2764, 28852, 3'))).toBe(true);
+  expect(card).toMatch(/<h4>Pokémon perdidos<\/h4>[^]*?<code>2764, 28852, 3<\/code>/);
   expect(html.match(/Consultar spots safe/g)).toHaveLength(1);
 });
