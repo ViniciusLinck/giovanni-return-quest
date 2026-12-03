@@ -112,6 +112,18 @@
   text-underline-offset: 0.2em;
 }
 
+.hyoo-guide-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hyoo-guide-link svg {
+  flex-shrink: 0;
+  color: #ff6970;
+}
+
 .quest-video-spots {
   margin-top: 0.85rem;
 }

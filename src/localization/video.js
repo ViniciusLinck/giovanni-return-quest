@@ -1,4 +1,10 @@
 export default {
+  'Guia do Hyoo no YouTube': ['Hyoo’s guide on YouTube', 'Guía de Hyoo en YouTube', 'Poradnik Hyoo na YouTube'],
+  'Guia do Hyoo no YouTube sobre {title}': [
+    'Hyoo’s YouTube guide for {title}',
+    'Guía de Hyoo en YouTube sobre {title}',
+    'Poradnik Hyoo na YouTube — {title}',
+  ],
   'Localização dos NPCs': ['NPC locations', 'Ubicación de los NPC', 'Lokalizacje NPC'],
   NPCs: ['NPCs', 'NPC', 'NPC'],
   Dungeon: ['Dungeon', 'Mazmorra', 'Loch'],

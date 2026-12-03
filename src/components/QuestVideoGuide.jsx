@@ -2,16 +2,8 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { embedUrl, hyooChannel, thumbnailQualities, thumbnailUrl, watchUrl } from '../data/video-guides.js';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
+import { YouTubeIcon } from './StreamIcons.jsx';
 import './quest-video.css';
-
-function YouTubeIcon() {
-  return (
-    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
-      <rect width="20" height="14" rx="4" fill="currentColor" />
-      <path d="m8 3.5 6 3.5-6 3.5z" fill="var(--black)" />
-    </svg>
-  );
-}
 
 function VideoThumbnail({ videoId, label, onPlay }) {
   const [qualityIndex, setQualityIndex] = useState(0);

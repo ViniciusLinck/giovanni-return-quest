@@ -10,7 +10,7 @@ export default {
   ],
   'VOD por laboratório': ['VOD by laboratory', 'VOD por laboratorio', 'Nagranie według laboratorium'],
   'VOD de MassRoon': ['MassRoon’s VOD', 'VOD de MassRoon', 'Nagranie MassRoona'],
-  'Guia do Hyoo no YouTube': ['Hyoo’s guide on YouTube', 'Guía de Hyoo en YouTube', 'Poradnik Hyoo na YouTube'],
+
   'Dungeons dos dez clãs': ['Dungeons of the ten clans', 'Mazmorras de los diez clanes', 'Lochy dziesięciu klanów'],
   'Depois do quartel-general, acompanhe a passagem pelo complexo dos Laboratórios dos Megas, onde ficam as dungeons dos clãs.':
     [
