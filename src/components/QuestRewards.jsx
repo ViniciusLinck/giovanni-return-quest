@@ -1,3 +1,4 @@
+import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import moneySuitcase from '../../assets/rewards/money-suitcase.png';
 import dice from '../../assets/rewards/dice.png';
@@ -213,10 +214,13 @@ export function QuestRewards() {
   return (
     <section className="quest-rewards" id="recompensas-quest" aria-labelledby="recompensas-quest-titulo">
       <div className="chapter">
-        <div className="chapter-intro" data-reveal>
-          <p className="chapter-label">{t('Parte final')}</p>
-          <h2 id="recompensas-quest-titulo">{t('Recompensas da quest')}</h2>
-          <p>{t('Recompensas por concluir a quest e itens disponíveis em troca de Rocket Coins.')}</p>
+        <div className="chapter-intro quest-art-panel quest-art-rewards" data-reveal>
+          <div>
+            <p className="chapter-label">{t('Parte final')}</p>
+            <h2 id="recompensas-quest-titulo">{t('Recompensas da quest')}</h2>
+            <p>{t('Recompensas por concluir a quest e itens disponíveis em troca de Rocket Coins.')}</p>
+          </div>
+          <QuestArtwork name="megaMewtwo" />
         </div>
         <EarnedRewardGroup
           title={t('Recompensas de conclusão')}

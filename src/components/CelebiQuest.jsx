@@ -1,8 +1,14 @@
+import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { celebiFloors, celebiRoute } from '../data/celebi-quest.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardHeader } from './ui/card.jsx';
+
+const routeArtwork = {
+  'Goldenrod e Lake of Life': 'celebiResting',
+  'New Island': 'mewAndMewtwo',
+};
 
 function CelebiRoute() {
   const { t } = useLanguage();
@@ -20,12 +26,13 @@ function CelebiRoute() {
                 </div>
               )}
             </CardHeader>
-            <CardContent>
+            <CardContent className={routeArtwork[title] ? 'quest-art-panel quest-art-panel-compact' : undefined}>
               <ul className="quest-rules">
                 {steps.map((step, index) => (
                   <li key={index}>{t(step)}</li>
                 ))}
               </ul>
+              {routeArtwork[title] && <QuestArtwork name={routeArtwork[title]} />}
             </CardContent>
           </Card>
         </li>
@@ -42,18 +49,21 @@ function CelebiDungeon() {
         <h3 id="dungeon-do-celebi-titulo">{t('Dungeon do Celebi')}</h3>
         <p>{t('Controle Celebi e conclua os três andares em até 40 minutos.')}</p>
       </div>
-      <div className="dungeon-brief" data-reveal>
-        <h4>{t('Como jogar com Celebi')}</h4>
-        <ul>
-          <li>{t('Use as habilidades de cura e invulnerabilidade do Celebi.')}</li>
-          <li>{t('A dungeon não tem armadilhas.')}</li>
-          <li>
-            {t.rich(
-              '{0} a planilha menciona que Kasib Lum Tea pode funcionar no Celebi. A disponibilidade pode mudar após atualizações.',
-              <strong>{t('Dica não confirmada:')}</strong>,
-            )}
-          </li>
-        </ul>
+      <div className="dungeon-brief quest-art-panel" data-reveal>
+        <div>
+          <h4>{t('Como jogar com Celebi')}</h4>
+          <ul>
+            <li>{t('Use as habilidades de cura e invulnerabilidade do Celebi.')}</li>
+            <li>{t('A dungeon não tem armadilhas.')}</li>
+            <li>
+              {t.rich(
+                '{0} a planilha menciona que Kasib Lum Tea pode funcionar no Celebi. A disponibilidade pode mudar após atualizações.',
+                <strong>{t('Dica não confirmada:')}</strong>,
+              )}
+            </li>
+          </ul>
+        </div>
+        <QuestArtwork name="celebiFlying" />
       </div>
       <ol className="battle-grid quest-card-list quest-floor-list" aria-label={t('Andares da dungeon')}>
         {celebiFloors.map(({ floor, enemies, boss, tip }) => (
@@ -70,16 +80,19 @@ function CelebiDungeon() {
           </li>
         ))}
       </ol>
-      <div className="dungeon-finish" id="recompensa-celebi" data-reveal>
-        <h4>{t('Recompensa do 3º andar')}</h4>
-        <p className="league-prizes">
-          {t.rich('{0} e {1}.', <strong>{t('5KK de XP')}</strong>, <strong>Radio Tape Number 030</strong>)}
-        </p>
-        <p className="quest-card-detail">
-          {t(
-            'Fale com Celebi após concluir o andar. Aqui há um checkpoint antes da Mystery Dungeon do Mecha Rhyperior.',
-          )}
-        </p>
+      <div className="dungeon-finish quest-art-panel" id="recompensa-celebi" data-reveal>
+        <div>
+          <h4>{t('Recompensa do 3º andar')}</h4>
+          <p className="league-prizes">
+            {t.rich('{0} e {1}.', <strong>{t('5KK de XP')}</strong>, <strong>Radio Tape Number 030</strong>)}
+          </p>
+          <p className="quest-card-detail">
+            {t(
+              'Fale com Celebi após concluir o andar. Aqui há um checkpoint antes da Mystery Dungeon do Mecha Rhyperior.',
+            )}
+          </p>
+        </div>
+        <QuestArtwork name="celebiCheckpoint" />
       </div>
     </section>
   );
