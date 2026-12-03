@@ -4,6 +4,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { trackEvent } from '../analytics.js';
 import { animateClan } from './animate-clan.js';
+import { npcVideo } from '../data/video-guides.js';
+import { QuestVideoGuide } from './QuestVideoGuide.jsx';
+import { Card } from './ui/card.jsx';
 import { npcs } from '../data/npcs.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -102,6 +105,9 @@ export function Battles() {
         <h2 id="duelos-titulo">{t('NPCs para duelar')}</h2>
         <p>{t('Selecione um clã para ver a localização, a rota e os Pokémon do NPC.')}</p>
       </div>
+      <Card className="quest-video-npcs" aria-labelledby="guia-npcs" data-reveal>
+        <QuestVideoGuide guide={npcVideo} title={t('Localização dos NPCs')} titleId="guia-npcs" />
+      </Card>
       <div className="battle-grid npc-grid">
         {npcs.map((npc) => (
           <BattleCard key={npc.name} npc={npc} />
