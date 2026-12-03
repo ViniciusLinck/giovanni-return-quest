@@ -172,7 +172,7 @@ function Credits() {
             </div>
           </article>
           <article className="credit-card">
-            <h3>Rio (Hyoo)</h3>
+            <h3>Hyoo</h3>
             <p>{t('Obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto.')}</p>
             <div className="stream-links">
               <a
