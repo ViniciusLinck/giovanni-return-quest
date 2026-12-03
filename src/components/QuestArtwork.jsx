@@ -9,6 +9,7 @@ import mewAndMewtwo from '../../assets/mew-mewtwo.webp';
 import giovanniAndMewtwo from '../../assets/giovanni-mewtwo.webp';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import './quest-artwork.css';
+import './quest-art-duel.css';
 
 const artwork = {
   celebiResting: { src: celebiResting, width: 239, height: 327 },
@@ -18,12 +19,6 @@ const artwork = {
   megaMewtwo: { src: megaMewtwo, width: 389, height: 640 },
   wobbuffet: { src: wobbuffet, width: 228, height: 207 },
   wobbuffetCelebrating: { src: wobbuffetCelebrating, width: 542, height: 640 },
-  mewAndMewtwo: {
-    src: mewAndMewtwo,
-    width: 736,
-    height: 1307,
-    alt: 'Ilustração de Mew e Mewtwo entre ruínas flutuantes',
-  },
   giovanniAndMewtwo: {
     src: giovanniAndMewtwo,
     width: 736,
@@ -34,6 +29,31 @@ const artwork = {
 
 export function QuestArtwork({ name }) {
   const { t } = useLanguage();
+  if (name === 'mewAndMewtwo') {
+    return (
+      <div className="quest-art-duel" role="img" aria-label={t('Mew e Mewtwo frente a frente')}>
+        <img
+          className="quest-art-duel-mew"
+          src={mewAndMewtwo}
+          alt=""
+          width="736"
+          height="1307"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="quest-art-duel-mewtwo"
+          src={mewAndMewtwo}
+          alt=""
+          width="736"
+          height="1307"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
+  }
+
   const { src, width, height, alt = '' } = artwork[name];
   return (
     <img

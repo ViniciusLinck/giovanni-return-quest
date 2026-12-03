@@ -234,10 +234,10 @@ export default {
     'Ver recompensas de los primeros combates ↑',
     'Zobacz nagrody za pierwsze pojedynki ↑',
   ],
-  'Ilustração de Mew e Mewtwo entre ruínas flutuantes': [
-    'Illustration of Mew and Mewtwo among floating ruins',
-    'Ilustración de Mew y Mewtwo entre ruinas flotantes',
-    'Ilustracja Mew i Mewtwo wśród unoszących się ruin',
+  'Mew e Mewtwo frente a frente': [
+    'Mew and Mewtwo face to face',
+    'Mew y Mewtwo frente a frente',
+    'Mew i Mewtwo naprzeciw siebie',
   ],
   'Ilustração de Giovanni e Mewtwo em uma cidade': [
     'Illustration of Giovanni and Mewtwo in a city',
