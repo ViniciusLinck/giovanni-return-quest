@@ -1,4 +1,9 @@
 export default {
+  'Enfrente Butch e Cassidy': [
+    'Battle Butch and Cassidy',
+    'Enfréntate a Butch y Cassidy',
+    'Zmierz się z Butchem i Cassidy',
+  ],
   'Parte 6 da quest': ['Quest Part 6', 'Parte 6 de la misión', 'Część 6 zadania'],
   'Quartel-General da Equipe Rocket': [
     'Team Rocket Headquarters',

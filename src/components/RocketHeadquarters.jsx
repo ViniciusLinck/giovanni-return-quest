@@ -8,6 +8,19 @@ import { headquartersTeams } from '../data/rocket-headquarters.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardHeader } from './ui/card.jsx';
+import './headquarters-duel.css';
+
+function TeamRoster({ team }) {
+  return (
+    <ul className="dungeon-pokemon">
+      {team.map((pokemon, index) => (
+        <li key={index}>
+          <PokemonEntry name={pokemon} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function TeamCard({ name, team }) {
   return (
@@ -16,13 +29,7 @@ function TeamCard({ name, team }) {
         <h4>{name}</h4>
       </CardHeader>
       <CardContent>
-        <ul className="dungeon-pokemon">
-          {team.map((pokemon, index) => (
-            <li key={index}>
-              <PokemonEntry name={pokemon} />
-            </li>
-          ))}
-        </ul>
+        <TeamRoster team={team} />
       </CardContent>
     </Card>
   );
@@ -79,10 +86,29 @@ export function RocketHeadquarters() {
             </li>
           </ol>
         </div>
-        <div className="battle-grid">
-          <TeamCard name="Butch" team={headquartersTeams.butch} />
-          <TeamCard name="Cassidy" team={headquartersTeams.cassidy} />
-        </div>
+        <Card
+          className="headquarters-duel"
+          id="duelo-butch-cassidy"
+          aria-labelledby="duelo-butch-cassidy-titulo"
+          data-reveal
+        >
+          <CardHeader className="quest-art-panel">
+            <div>
+              <h3 id="duelo-butch-cassidy-titulo">{t('Enfrente Butch e Cassidy')}</h3>
+            </div>
+            <QuestArtwork name="butchAndCassidy" />
+          </CardHeader>
+          <CardContent className="battle-grid">
+            <div>
+              <h4>Butch</h4>
+              <TeamRoster team={headquartersTeams.butch} />
+            </div>
+            <div>
+              <h4>Cassidy</h4>
+              <TeamRoster team={headquartersTeams.cassidy} />
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="dungeon-finish" data-reveal>
           <h3>{t('Pegue o pé de cabra')}</h3>

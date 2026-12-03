@@ -8,7 +8,7 @@ import { RocketHeadquarters } from './RocketHeadquarters.jsx';
 it.each([
   [CelebiQuest, ['celebi-01', 'celebi-02', 'celebi-03']],
   [RocketAirship, ['mewtwo', 'giovanni-mewtwo']],
-  [RocketHeadquarters, ['wobbuffet-01', 'wobbuffet-02']],
+  [RocketHeadquarters, ['butch-cassidy', 'wobbuffet-01', 'wobbuffet-02']],
   [QuestRewards, ['mega-mewtwo-y']],
 ])('carrega as artes contextuais sob demanda no caso %#', (Section, names) => {
   const html = renderToStaticMarkup(<Section />);
