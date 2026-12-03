@@ -6,7 +6,7 @@ import { RocketAirship } from './RocketAirship.jsx';
 import { RocketHeadquarters } from './RocketHeadquarters.jsx';
 
 it.each([
-  [CelebiQuest, ['celebi-01', 'celebi-02', 'celebi-03', 'mew-mewtwo']],
+  [CelebiQuest, ['celebi-01', 'celebi-02', 'celebi-03']],
   [RocketAirship, ['mewtwo', 'giovanni-mewtwo']],
   [RocketHeadquarters, ['wobbuffet-01', 'wobbuffet-02']],
   [QuestRewards, ['mega-mewtwo-y']],
@@ -18,4 +18,12 @@ it.each([
     const image = images.find((tag) => tag.includes(`/${name}.webp`));
     expect(image).toMatch(/width="\d+" height="\d+" loading="lazy"/);
   }
+});
+
+it('apresenta Mew e Mewtwo juntos em New Island, a partir da arte original recortada', () => {
+  const html = renderToStaticMarkup(<CelebiQuest />);
+  const newIsland = html.split('New Island</h4>')[1].split('</article>')[0];
+  expect(newIsland).toContain('role="img" aria-label="Mew e Mewtwo frente a frente"');
+  expect(newIsland.match(/<img[^>]+src="[^"]+mew-mewtwo.webp"/g)).toHaveLength(2);
+  expect(newIsland).not.toContain('quest-artwork-scene');
 });
