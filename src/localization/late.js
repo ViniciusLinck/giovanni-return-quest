@@ -102,10 +102,10 @@ export default {
     'Combate contra Jessie y James',
     'Pojedynek z Jessie i Jamesem',
   ],
-  'O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.': [
-    'The battle works like the fights in the Rocket Hideout dungeon. Use the food islands as safe spots.',
-    'El combate es parecido a los de Rocket Hideout. Usa las islas de comida como zonas seguras.',
-    'To pojedynek podobny do tych w Rocket Hideout. Na wyspach z jedzeniem możesz bezpiecznie się zatrzymać.',
+  'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.': [
+    'After the cutscene with Chef Roux, follow Jessie and James to the cafeteria. Use the food islands as safe spots.',
+    'Después de la escena con Chef Roux, sigue a Jessie y James al comedor. Usa las islas de comida como zonas seguras.',
+    'Po scenie z Chef Roux podążaj za Jessie i Jamesem do stołówki. Korzystaj z wysp z jedzeniem jako bezpiecznych miejsc.',
   ],
   Recompensa: ['Reward', 'Recompensa', 'Nagroda'],
   'Após vencer, você recebe os cards de Jessie e James.': [

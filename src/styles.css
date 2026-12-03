@@ -1342,6 +1342,11 @@ section[id^='parte-'],
   animation: map-enter 250ms ease both;
 }
 .site-map:not([data-home]) {
+  max-height: calc(100svh - 2rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ed1c2480 transparent;
   padding: 14px 10px 14px 16px;
   border: 1px solid #ffffff12;
   border-radius: 12px;
@@ -1399,6 +1404,14 @@ section[id^='parte-'],
 @media (max-width: 600px) {
   .site-map[data-home] {
     left: 16px;
+  }
+  .site-map:not([data-home]) {
+    right: 0;
+    padding-inline: 2px 4px;
+  }
+  .site-map:not([data-home]) a {
+    min-width: 24px;
+    padding-right: 2px;
   }
 }
 

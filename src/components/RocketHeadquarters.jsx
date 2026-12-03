@@ -1,5 +1,7 @@
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
+import { TwitchVodLink } from './TwitchVodLink.jsx';
+import { jessieJamesVod } from '../data/rocket-finale.js';
 import { headquartersTeams } from '../data/rocket-headquarters.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -134,7 +136,12 @@ export function RocketHeadquarters() {
         <div className="chapter-intro league-intro quest-art-panel" id="duelo-jessie-james" data-reveal>
           <div>
             <h3>{t('Duelo contra Jessie e James')}</h3>
-            <p>{t('O duelo é semelhante aos da Rocket Hideout. Use as ilhas de comida como pontos seguros.')}</p>
+            <p>
+              {t(
+                'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.',
+              )}
+            </p>
+            <TwitchVodLink vod={jessieJamesVod} />
           </div>
           <QuestArtwork name="wobbuffet" />
         </div>
@@ -146,8 +153,8 @@ export function RocketHeadquarters() {
           <div>
             <h3>{t('Recompensa')}</h3>
             <p className="quest-card-detail">{t('Após vencer, você recebe os cards de Jessie e James.')}</p>
-            <a className="pill pill-dark quest-next" href="#recompensas-quest">
-              {t('Ver recompensas da quest')}
+            <a className="pill pill-dark quest-next" href="#parte-7">
+              {t('Avançar para a parte {number}', { number: 7 })}
             </a>
           </div>
           <QuestArtwork name="wobbuffetCelebrating" />

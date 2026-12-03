@@ -1,6 +1,7 @@
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { rocketFinale } from '../data/rocket-finale.js';
 import { Flip } from 'gsap/Flip';
 
 gsap.registerPlugin(Flip);
@@ -14,6 +15,7 @@ const entries = [
   { id: 'parte-4', label: 'Parte 4' },
   { id: 'parte-5', label: 'Parte 5' },
   { id: 'parte-6', label: 'Parte 6' },
+  ...rocketFinale.map(({ number, label }) => ({ id: `parte-${number}`, label })),
   { id: 'recompensas-quest', label: 'Parte Final' },
   { id: 'creditos', label: 'Créditos' },
 ];
