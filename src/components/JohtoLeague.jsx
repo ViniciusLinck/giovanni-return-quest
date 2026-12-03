@@ -1,5 +1,5 @@
 import { hyooVideos } from '../data/video-guides.js';
-import { HyooGuideLink } from './HyooGuideLink.jsx';
+import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { leagueDuels } from '../data/league.js';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -96,8 +96,8 @@ export function JohtoLeague() {
             'Enfrente os NPCs na ordem apresentada. Cada linha indica um Pokémon adversário e uma opção para enfrentá-lo. Moomoo Milk e Medicine são permitidos; os NPCs não usam Moomoo Milk.',
           )}
         </p>
-        <HyooGuideLink videoId={hyooVideos.johtoLeague} topic="Duelos da Liga" />
       </div>
+      <HyooVideoCard videoId={hyooVideos.johtoLeague} title="Guia dos duelos da Liga" />
       <div className="battle-grid">
         {leagueDuels.map((duel, index) => (
           <LeagueDuel key={duel.name} {...duel} order={index + 1} total={leagueDuels.length} />

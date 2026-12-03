@@ -1,5 +1,5 @@
 import { hyooVideos } from '../data/video-guides.js';
-import { HyooGuideLink } from './HyooGuideLink.jsx';
+import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
@@ -38,10 +38,10 @@ export function RocketAirship() {
               )}
             </li>
           </ul>
-          <HyooGuideLink videoId={hyooVideos.airship} topic="Nave da Equipe Rocket" />
         </div>
         <QuestArtwork name="mewtwo" />
       </section>
+      <HyooVideoCard videoId={hyooVideos.airship} title="Batalha na nave da Equipe Rocket" />
       <section
         className="dungeon-finish quest-art-panel"
         id="nave-final"

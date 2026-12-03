@@ -1,5 +1,5 @@
 import { hyooVideos } from '../data/video-guides.js';
-import { HyooGuideLink } from './HyooGuideLink.jsx';
+import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { TwitchVodLink } from './TwitchVodLink.jsx';
@@ -37,8 +37,8 @@ export function RocketHeadquarters() {
           <p className="chapter-label">{t('Parte 6 da quest')}</p>
           <h2 id="parte-6-titulo">{t('Quartel-General da Equipe Rocket')}</h2>
           <p>{t('Entre pelo bueiro de Olivine e vista a roupa Rocket que você recebeu na Radio Tower.')}</p>
-          <HyooGuideLink videoId={hyooVideos.headquarters} topic="Quartel-General da Equipe Rocket" />
         </div>
+        <HyooVideoCard videoId={hyooVideos.headquarters} title="Percurso pelo quartel-general" />
 
         <div className="dungeon-brief" data-reveal>
           <h3>{t('Entrada e preparação')}</h3>

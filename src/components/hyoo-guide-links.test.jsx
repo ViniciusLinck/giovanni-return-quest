@@ -2,8 +2,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { App } from '../App.jsx';
 
-it('oferece os treze vídeos do Hyoo uma vez nas seções correspondentes', () => {
+it('mostra as capas dos treze vídeos do Hyoo uma vez nas seções correspondentes', () => {
   const html = renderToStaticMarkup(<App />);
+  expect(html).not.toContain('<iframe');
   const parts = [
     ['parte-3', 'parte-4', ['B0ToUj6INhs']],
     ['parte-4', 'parte-5', ['88E05VCCSVc', 'Pa_xLGouMWU']],
@@ -20,6 +21,9 @@ it('oferece os treze vídeos do Hyoo uma vez nas seções correspondentes', () =
     for (const id of ids) {
       const href = `href="https://www.youtube.com/watch?v=${id}"`;
       expect(section).toContain(href);
+      const thumbnail = `src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg"`;
+      expect(section).toContain(thumbnail);
+      expect(html.split(thumbnail)).toHaveLength(2);
       expect(html.split(href)).toHaveLength(2);
     }
   }

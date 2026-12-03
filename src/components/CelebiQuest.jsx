@@ -1,5 +1,5 @@
 import { hyooVideos } from '../data/video-guides.js';
-import { HyooGuideLink } from './HyooGuideLink.jsx';
+import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { celebiFloors, celebiRoute } from '../data/celebi-quest.js';
@@ -50,8 +50,8 @@ function CelebiDungeon() {
       <div className="chapter-intro league-intro" data-reveal>
         <h3 id="dungeon-do-celebi-titulo">{t('Dungeon do Celebi')}</h3>
         <p>{t('Controle Celebi e conclua os três andares em até 40 minutos.')}</p>
-        <HyooGuideLink videoId={hyooVideos.celebiDungeon} topic="Dungeon do Celebi" />
       </div>
+      <HyooVideoCard videoId={hyooVideos.celebiDungeon} title="Percurso da dungeon do Celebi" titleAs="h4" />
       <div className="dungeon-brief quest-art-panel" data-reveal>
         <div>
           <h4>{t('Como jogar com Celebi')}</h4>
@@ -117,18 +117,20 @@ export function CelebiQuest() {
         </div>
         <CelebiRoute />
         <CelebiDungeon />
-        <section className="dungeon-finish" id="mecha-rhyperior" aria-labelledby="mecha-rhyperior-titulo" data-reveal>
-          <h3 id="mecha-rhyperior-titulo">Mystery Dungeon: Mecha Rhyperior</h3>
-          <HyooGuideLink videoId={hyooVideos.mechaRhyperior} topic="Mecha Rhyperior" />
-          <ul className="quest-rules quest-boss-rules">
-            <li>{t.rich('{0} 6 minutos.', <strong>{t('Tempo:')}</strong>)}</li>
-            <li>{t.rich('{0} Normal, Hard e Extreme.', <strong>{t('Dificuldades:')}</strong>)}</li>
-            <li>{t.rich('{0} elemento e dano neutros.', <strong>{t('Boss:')}</strong>)}</li>
-            <li>{t('Você pode usar Berry e Food.')}</li>
-          </ul>
-          <a className="pill pill-dark quest-next" href="#parte-5">
-            {t('Ver a Parte 5')}
-          </a>
+        <section id="mecha-rhyperior" aria-labelledby="mecha-rhyperior-titulo">
+          <HyooVideoCard videoId={hyooVideos.mechaRhyperior} title="Batalha contra Mecha Rhyperior" />
+          <div className="dungeon-finish" data-reveal>
+            <h3 id="mecha-rhyperior-titulo">Mystery Dungeon: Mecha Rhyperior</h3>
+            <ul className="quest-rules quest-boss-rules">
+              <li>{t.rich('{0} 6 minutos.', <strong>{t('Tempo:')}</strong>)}</li>
+              <li>{t.rich('{0} Normal, Hard e Extreme.', <strong>{t('Dificuldades:')}</strong>)}</li>
+              <li>{t.rich('{0} elemento e dano neutros.', <strong>{t('Boss:')}</strong>)}</li>
+              <li>{t('Você pode usar Berry e Food.')}</li>
+            </ul>
+            <a className="pill pill-dark quest-next" href="#parte-5">
+              {t('Ver a Parte 5')}
+            </a>
+          </div>
         </section>
       </div>
     </section>
