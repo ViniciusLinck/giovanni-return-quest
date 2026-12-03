@@ -74,7 +74,16 @@ function DungeonCard({ dungeon }) {
 
   return (
     <Card className="dungeon-card" aria-labelledby={id} data-reveal>
-      {dungeonVideos[id] && <QuestVideoGuide guide={dungeonVideos[id]} title={name} titleId={id} dungeon />}
+      {dungeonVideos[id] && (
+        <QuestVideoGuide
+          guide={dungeonVideos[id]}
+          title={name}
+          titleId={id}
+          category="Dungeon"
+          description="Veja o percurso completo da dungeon."
+          dungeon
+        />
+      )}
       <CardHeader>
         {!dungeonVideos[id] && <h3 id={id}>{name}</h3>}
         <DungeonLocation entrance={entrance} coordinates={coordinates} />

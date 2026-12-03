@@ -105,8 +105,14 @@ export function Battles() {
         <h2 id="duelos-titulo">{t('NPCs para duelar')}</h2>
         <p>{t('Selecione um clã para ver a localização, a rota e os Pokémon do NPC.')}</p>
       </div>
-      <Card className="quest-video-npcs" aria-labelledby="guia-npcs" data-reveal>
-        <QuestVideoGuide guide={npcVideo} title={t('Localização dos NPCs')} titleId="guia-npcs" />
+      <Card className="quest-video-npcs quest-video-wide" aria-labelledby="guia-npcs" data-reveal>
+        <QuestVideoGuide
+          guide={npcVideo}
+          title="Localização dos NPCs"
+          titleId="guia-npcs"
+          category="NPCs"
+          description="Veja como chegar aos dez NPCs da quest."
+        />
       </Card>
       <div className="battle-grid npc-grid">
         {npcs.map((npc) => (

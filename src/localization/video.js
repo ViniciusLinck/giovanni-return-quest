@@ -1,5 +1,25 @@
 export default {
-  'Guia do Hyoo no YouTube': ['Hyoo’s guide on YouTube', 'Guía de Hyoo en YouTube', 'Poradnik Hyoo na YouTube'],
+  'Guia dos duelos da Liga': ['League duels guide', 'Guía de duelos de la Liga', 'Poradnik pojedynków Ligi'],
+  'Percurso da dungeon do Celebi': [
+    'Celebi Dungeon walkthrough',
+    'Recorrido de la mazmorra de Celebi',
+    'Przejście lochu Celebiego',
+  ],
+  'Batalha contra Mecha Rhyperior': [
+    'Battle against Mecha Rhyperior',
+    'Combate contra Mecha Rhyperior',
+    'Walka z Mecha Rhyperiorem',
+  ],
+  'Batalha na nave da Equipe Rocket': [
+    'Battle aboard Team Rocket’s airship',
+    'Combate en la aeronave del Equipo Rocket',
+    'Walka na sterowcu Zespołu R',
+  ],
+  'Percurso pelo quartel-general': [
+    'Headquarters walkthrough',
+    'Recorrido del cuartel general',
+    'Przejście kwatery głównej',
+  ],
   'Guia do Hyoo no YouTube sobre {title}': [
     'Hyoo’s YouTube guide for {title}',
     'Guía de Hyoo en YouTube sobre {title}',
