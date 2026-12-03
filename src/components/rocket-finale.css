@@ -1,0 +1,70 @@
+.rocket-finale-card > [data-slot='card-header'] h3,
+.rocket-finale-card > [data-slot='card-content'] p {
+  margin: 0;
+}
+
+.rocket-finale-card > [data-slot='card-footer'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+
+.quest-vod-link {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.65rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.quest-vod-link:hover,
+.quest-vod-link:focus-visible {
+  border-color: #be9af9;
+}
+
+.quest-vod-link svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: #be9af9;
+}
+
+.quest-vod-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rocket-lab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rocket-lab-list > li {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+
+.rocket-lab-list h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+#duelo-jessie-james .quest-vod-link {
+  margin-top: 1rem;
+}
