@@ -1,4 +1,7 @@
 export default {
+  'Duelo {order} de {total}': ['Duel {order} of {total}', 'Duelo {order} de {total}', 'Pojedynek {order} z {total}'],
+  'Enfrente {name}': ['Battle {name}', 'Enfréntate a {name}', 'Zmierz się z {name}'],
+  'Ilustração da Equipe Rocket': ['Team Rocket illustration', 'Ilustración del Equipo Rocket', 'Ilustracja Zespołu R'],
   'Pokémon do NPC': ['Opposing Pokémon', 'Pokémon del NPC', 'Pokémon przeciwnika'],
   'Use contra ele': ['Recommended Pokémon', 'Pokémon recomendado', 'Polecany Pokémon'],
   'Parte 3 da quest': ['Quest Part 3', 'Parte 3 de la misión', 'Część 3 zadania'],

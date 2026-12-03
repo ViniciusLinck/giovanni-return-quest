@@ -4,15 +4,23 @@ import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { leagueDuels } from '../data/league.js';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { Card, CardContent, CardHeader } from './ui/card.jsx';
+import './league-duels.css';
 
-function LeagueDuel({ name, matchups }) {
+function LeagueDuel({ name, matchups, artwork, order, total }) {
   const { t } = useLanguage();
   const titleId = `league-${name.toLowerCase()}`;
 
   return (
     <Card className="league-card" aria-labelledby={titleId} data-reveal>
-      <CardHeader>
-        <h4 id={titleId}>{name}</h4>
+      <CardHeader className="league-duel-header">
+        <div>
+          <p className="league-duel-order">{t('Duelo {order} de {total}', { order, total })}</p>
+          <h4 id={titleId}>{t('Enfrente {name}', { name })}</h4>
+        </div>
+        <figure className="league-duel-portrait">
+          <img src={artwork.src} width={artwork.width} height={artwork.height} loading="lazy" decoding="async" alt="" />
+          {artwork.caption && <figcaption>{t(artwork.caption)}</figcaption>}
+        </figure>
       </CardHeader>
       <CardContent>
         <table className="team league-team" aria-labelledby={titleId}>
@@ -91,8 +99,8 @@ export function JohtoLeague() {
         <HyooGuideLink videoId={hyooVideos.johtoLeague} topic="Duelos da Liga" />
       </div>
       <div className="battle-grid">
-        {leagueDuels.map((duel) => (
-          <LeagueDuel key={duel.name} {...duel} />
+        {leagueDuels.map((duel, index) => (
+          <LeagueDuel key={duel.name} {...duel} order={index + 1} total={leagueDuels.length} />
         ))}
       </div>
 
