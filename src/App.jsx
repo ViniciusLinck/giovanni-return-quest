@@ -10,6 +10,7 @@ import { JohtoLeague } from './components/JohtoLeague.jsx';
 import { LanguagePicker } from './components/LanguagePicker.jsx';
 import { RocketTeam } from './components/RocketTeam.jsx';
 import { RocketAirship } from './components/RocketAirship.jsx';
+import { RocketFinale } from './components/RocketFinale.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
 import { QuestRewards } from './components/QuestRewards.jsx';
 import { SiteMap } from './components/SiteMap.jsx';
@@ -269,6 +270,7 @@ export function App() {
         <CelebiQuest />
         <RocketAirship />
         <RocketHeadquarters />
+        <RocketFinale />
         <QuestRewards />
         <Credits />
       </main>

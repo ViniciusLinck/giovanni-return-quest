@@ -12,7 +12,7 @@ it('renderiza a página inicial e o conteúdo do guia', () => {
 
 it('mostra somente as seções principais no mapa', () => {
   const html = renderToString(<SiteMap />);
-  expect(html.match(/href="#/g)).toHaveLength(9);
+  expect(html.match(/href="#/g)).toHaveLength(13);
   expect(html).not.toContain('site-map-subs');
 });
 

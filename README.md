@@ -18,6 +18,10 @@ Encontre os dez NPCs, prepare seu time para os duelos e acompanhe cada etapa da 
 | **4 · Rota do Celebi**        | Caminho até o Mt. Quena, os três andares da dungeon e o confronto com Mecha Rhyperior.       |
 | **5 · Nave da Equipe Rocket** | Mecânicas da batalha com Mewtwo e como evitar os ataques na arena.                           |
 | **6 · Quartel-general**       | Coordenadas, armadilhas e duelos contra Butch, Cassidy, Jessie e James.                      |
+| **7 · Dungeons dos clãs**     | Rota pelos Laboratórios dos Megas e marcações em vídeo dos dez clãs.                         |
+| **8 · Executivos da Rocket**  | Duelos individuais contra Ariana, Proton, Petrel e Archer.                                   |
+| **9 · Giovanni e Mewtwo**     | Duelo no escritório de Giovanni e batalha na arena psíquica.                                 |
+| **10 · Mew contra Mewtwo**    | Confronto final de Mew com Mega Mewtwo Y.                                                    |
 | **Recompensas finais**        | Prêmios de conclusão, requisitos do desafio Extreme e trocas por Rocket Coins.               |
 
 ### Idiomas e versão para celular
@@ -67,7 +71,7 @@ Nos catálogos, cada texto em português identifica suas versões em inglês, es
 - **Vinícius Linck** — criação, desenvolvimento e manutenção do guia. [GitHub](https://github.com/ViniciusLinck)
 - **Thiago Ferreira** — experiência do usuário, design e refinamento visual. [GitHub](https://github.com/thiagoferreiradev)
 - **Hyoo** — guias em vídeo dos NPCs e das dungeons e coordenadas dos spots da Murky Cave. [YouTube](https://www.youtube.com/@HyooOficial)
-- **@MassRoon** — rotas compartilhadas com a comunidade. [Twitch](https://www.twitch.tv/massroon) · [Kick](https://kick.com/massroon)
+- **@MassRoon** — rotas e gravações do quartel-general e dos confrontos finais. [Twitch](https://www.twitch.tv/massroon) · [Kick](https://kick.com/massroon)
 
 Os ícones e sprites vêm da [Wiki PokeXGames](https://wiki.pokexgames.com/index.php/Pok%C3%A9mon), do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/gen5-shiny/) e da [PokéAPI](https://github.com/PokeAPI/sprites). Os cards foram adaptados do [Card do shadcn](https://21st.dev/@shadcn/components/card).
 
