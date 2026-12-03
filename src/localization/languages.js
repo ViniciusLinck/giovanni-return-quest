@@ -5,6 +5,7 @@ export const languages = {
   en: 'English',
   es: 'Español',
   pl: 'Polski',
+  vi: 'Tiếng Việt',
 };
 
 const storageKey = 'giovanni-guide-language';
