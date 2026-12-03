@@ -14,8 +14,8 @@ import { RocketFinale } from './components/RocketFinale.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
 import { QuestRewards } from './components/QuestRewards.jsx';
 import { SiteMap } from './components/SiteMap.jsx';
-import { GithubIcon, KickIcon, TwitchIcon } from './components/StreamIcons.jsx';
-import { hyooChannel } from './data/video-guides.js';
+import { GithubIcon, KickIcon, TwitchIcon, YouTubeIcon } from './components/StreamIcons.jsx';
+import { hyooProfiles } from './data/video-guides.js';
 import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
 
@@ -172,12 +172,37 @@ function Credits() {
             </div>
           </article>
           <article className="credit-card">
-            <h3>
-              <a href={hyooChannel} target="_blank" rel="noreferrer">
-                Hyoo
+            <h3>Rio (Hyoo)</h3>
+            <p>{t('Obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto.')}</p>
+            <div className="stream-links">
+              <a
+                className="stream-twitch"
+                href={hyooProfiles.twitch}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('Rio na Twitch')}
+              >
+                <TwitchIcon />
               </a>
-            </h3>
-            <p>{t('Guias em vídeo e coordenadas dos spots da Murky Cave.')}</p>
+              <a
+                className="stream-youtube"
+                href={hyooProfiles.youtube}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('Rio no YouTube')}
+              >
+                <YouTubeIcon />
+              </a>
+              <a
+                className="stream-kick"
+                href={hyooProfiles.kick}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('Rio no Kick')}
+              >
+                <KickIcon />
+              </a>
+            </div>
           </article>
         </div>
       </section>

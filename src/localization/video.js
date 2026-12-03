@@ -35,9 +35,12 @@ export default {
   '1º andar': ['1st floor', '1.er piso', '1. piętro'],
   '2º andar': ['2nd floor', '2.º piso', '2. piętro'],
   'Pokémon perdidos': ['Stray Pokémon', 'Pokémon perdidos', 'Zagubione Pokémony'],
-  'Guias em vídeo e coordenadas dos spots da Murky Cave.': [
-    'Video guides and Murky Cave safe spot coordinates.',
-    'Guías en vídeo y coordenadas de los puntos seguros de Murky Cave.',
-    'Poradniki wideo i współrzędne bezpiecznych miejsc w Murky Cave.',
+  'Obrigado pelos guias em vídeo, pelas coordenadas da Murky Cave e por divulgar o projeto.': [
+    'Thank you for the video guides, the Murky Cave coordinates, and for sharing the project.',
+    'Gracias por las guías en vídeo, las coordenadas de Murky Cave y por difundir el proyecto.',
+    'Dziękujemy za poradniki wideo, współrzędne w Murky Cave i promowanie projektu.',
   ],
+  'Rio na Twitch': ['Rio on Twitch', 'Rio en Twitch', 'Rio na Twitchu'],
+  'Rio no YouTube': ['Rio on YouTube', 'Rio en YouTube', 'Rio na YouTube'],
+  'Rio no Kick': ['Rio on Kick', 'Rio en Kick', 'Rio na Kicku'],
 };

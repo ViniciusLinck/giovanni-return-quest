@@ -3,7 +3,11 @@
  * @typedef {{ id: string, spots?: SafeSpotGroup[], strayPokemon?: string }} VideoGuide
  */
 
-export const hyooChannel = 'https://www.youtube.com/@HyooOficial';
+export const hyooProfiles = {
+  twitch: 'https://www.twitch.tv/hyoogplays',
+  youtube: 'https://www.youtube.com/@HyooOficial',
+  kick: 'https://kick.com/hyoostream',
+};
 export const hyooVideos = {
   johtoLeague: 'B0ToUj6INhs',
   celebiDungeon: '88E05VCCSVc',
