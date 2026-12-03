@@ -1,6 +1,8 @@
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { Fragment } from 'react';
 import { dungeons, meteorCave } from '../data/dungeons.js';
+import { dungeonVideos } from '../data/video-guides.js';
+import { QuestVideoGuide } from './QuestVideoGuide.jsx';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 import { formatMinutes } from '../lib/format.js';
@@ -72,8 +74,9 @@ function DungeonCard({ dungeon }) {
 
   return (
     <Card className="dungeon-card" aria-labelledby={id} data-reveal>
+      {dungeonVideos[id] && <QuestVideoGuide guide={dungeonVideos[id]} title={name} titleId={id} dungeon />}
       <CardHeader>
-        <h3 id={id}>{name}</h3>
+        {!dungeonVideos[id] && <h3 id={id}>{name}</h3>}
         <DungeonLocation entrance={entrance} coordinates={coordinates} />
       </CardHeader>
       <CardContent>

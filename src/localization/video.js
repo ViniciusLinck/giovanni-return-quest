@@ -1,0 +1,37 @@
+export default {
+  'Localização dos NPCs': ['NPC locations', 'Ubicación de los NPC', 'Lokalizacje NPC'],
+  NPCs: ['NPCs', 'NPC', 'NPC'],
+  Dungeon: ['Dungeon', 'Mazmorra', 'Loch'],
+  Guia: ['Guide', 'Guía', 'Poradnik'],
+  Spoiler: ['Walkthrough', 'Recorrido', 'Przejście'],
+  'Assistir spoiler': ['Watch walkthrough', 'Ver recorrido', 'Obejrzyj przejście'],
+  'Assistir guia': ['Watch guide', 'Ver guía', 'Obejrzyj poradnik'],
+  'Assistir no YouTube': ['Watch on YouTube', 'Ver en YouTube', 'Obejrzyj na YouTube'],
+  'Fechar vídeo': ['Close video', 'Cerrar vídeo', 'Zamknij film'],
+  'Vídeo do Hyoo: {title}': ['Video by Hyoo: {title}', 'Vídeo de Hyoo: {title}', 'Film Hyoo: {title}'],
+  'Veja o percurso completo da dungeon.': [
+    'Watch the full dungeon walkthrough.',
+    'Mira el recorrido completo de la mazmorra.',
+    'Zobacz pełne przejście lochu.',
+  ],
+  'Veja como chegar aos dez NPCs da quest.': [
+    'Find your way to all ten quest NPCs.',
+    'Descubre cómo llegar a los diez NPC de la misión.',
+    'Zobacz, jak dotrzeć do wszystkich dziesięciu NPC z zadania.',
+  ],
+  'Descrição no YouTube': ['YouTube description', 'Descripción en YouTube', 'Opis na YouTube'],
+  'Consultar spots safe': ['View safe spots', 'Consultar puntos seguros', 'Sprawdź bezpieczne miejsca'],
+  'Coordenadas publicadas por Hyoo.': [
+    'Coordinates published by Hyoo.',
+    'Coordenadas publicadas por Hyoo.',
+    'Współrzędne opublikowane przez Hyoo.',
+  ],
+  '1º andar': ['1st floor', '1.er piso', '1. piętro'],
+  '2º andar': ['2nd floor', '2.º piso', '2. piętro'],
+  'Pokémon perdidos': ['Stray Pokémon', 'Pokémon perdidos', 'Zagubione Pokémony'],
+  'Guias em vídeo e coordenadas dos spots da Murky Cave.': [
+    'Video guides and Murky Cave safe spot coordinates.',
+    'Guías en vídeo y coordenadas de los puntos seguros de Murky Cave.',
+    'Poradniki wideo i współrzędne bezpiecznych miejsc w Murky Cave.',
+  ],
+};

@@ -14,6 +14,7 @@ import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
 import { QuestRewards } from './components/QuestRewards.jsx';
 import { SiteMap } from './components/SiteMap.jsx';
 import { GithubIcon, KickIcon, TwitchIcon } from './components/StreamIcons.jsx';
+import { hyooChannel } from './data/video-guides.js';
 import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
 
@@ -168,6 +169,14 @@ function Credits() {
                 <KickIcon />
               </a>
             </div>
+          </article>
+          <article className="credit-card">
+            <h3>
+              <a href={hyooChannel} target="_blank" rel="noreferrer">
+                Hyoo
+              </a>
+            </h3>
+            <p>{t('Guias em vídeo e coordenadas dos spots da Murky Cave.')}</p>
           </article>
         </div>
       </section>
