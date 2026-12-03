@@ -102,10 +102,10 @@ export default {
     'Habla con Chef Roux en {0}. Aparecerán Jessie, James y Meowth.',
     'Porozmawiaj z postacią Chef Roux na współrzędnych {0}. Pojawią się Jessie, James i Meowth.',
   ],
-  'Duelo contra Jessie e James': [
-    'Battle against Jessie and James',
-    'Combate contra Jessie y James',
-    'Pojedynek z Jessie i Jamesem',
+  'Enfrente Jessie e James': [
+    'Battle Jessie and James',
+    'Enfréntate a Jessie y James',
+    'Zmierz się z Jessie i Jamesem',
   ],
   'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.': [
     'After the cutscene with Chef Roux, follow Jessie and James to the cafeteria. Use the food islands as safe spots.',

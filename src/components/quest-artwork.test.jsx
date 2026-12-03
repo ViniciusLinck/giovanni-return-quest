@@ -6,16 +6,19 @@ import { RocketAirship } from './RocketAirship.jsx';
 import { RocketHeadquarters } from './RocketHeadquarters.jsx';
 
 it.each([
-  [CelebiQuest, ['celebi-01', 'celebi-02', 'celebi-03']],
-  [RocketAirship, ['mewtwo', 'giovanni-mewtwo']],
-  [RocketHeadquarters, ['butch-cassidy', 'wobbuffet-01', 'wobbuffet-02']],
-  [QuestRewards, ['mega-mewtwo-y']],
+  [CelebiQuest, ['celebi-01.webp', 'celebi-02.webp', 'celebi-03.webp']],
+  [RocketAirship, ['mewtwo.webp', 'giovanni-mewtwo.webp']],
+  [
+    RocketHeadquarters,
+    ['butch-cassidy.webp', 'jessie-hero.png', 'james-hero.png', 'wobbuffet-01.webp', 'wobbuffet-02.webp'],
+  ],
+  [QuestRewards, ['mega-mewtwo-y.webp']],
 ])('carrega as artes contextuais sob demanda no caso %#', (Section, names) => {
   const html = renderToStaticMarkup(<Section />);
   const images = html.match(/<img[^>]+class="quest-artwork[^"]*"[^>]*>/g) ?? [];
   expect(images).toHaveLength(names.length);
   for (const name of names) {
-    const image = images.find((tag) => tag.includes(`/${name}.webp`));
+    const image = images.find((tag) => tag.includes(`/${name}`));
     expect(image).toMatch(/width="\d+" height="\d+" loading="lazy"/);
   }
 });

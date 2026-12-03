@@ -1,4 +1,6 @@
 import butchAndCassidy from '../../assets/cutouts/butch-cassidy.webp';
+import jessie from '../../assets/jessie-hero.png';
+import james from '../../assets/james-hero.png';
 import celebiResting from '../../assets/cutouts/celebi-01.webp';
 import celebiFlying from '../../assets/cutouts/celebi-02.webp';
 import celebiCheckpoint from '../../assets/cutouts/celebi-03.webp';
@@ -14,6 +16,8 @@ import './quest-art-duel.css';
 
 const artwork = {
   butchAndCassidy: { src: butchAndCassidy, width: 596, height: 720 },
+  jessie: { src: jessie, width: 236, height: 500 },
+  james: { src: james, width: 1025, height: 1211 },
   celebiResting: { src: celebiResting, width: 239, height: 327 },
   celebiFlying: { src: celebiFlying, width: 600, height: 640 },
   celebiCheckpoint: { src: celebiCheckpoint, width: 360, height: 528 },

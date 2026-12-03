@@ -22,14 +22,29 @@ function TeamRoster({ team }) {
   );
 }
 
-function TeamCard({ name, team }) {
+function HeadquartersDuel({ id, title, artwork, rosters, children }) {
+  const { t } = useLanguage();
+  const titleId = `${id}-titulo`;
+
   return (
-    <Card data-reveal>
-      <CardHeader>
-        <h4>{name}</h4>
+    <Card className="headquarters-duel" id={id} aria-labelledby={titleId} data-reveal>
+      <CardHeader className="quest-art-panel">
+        <div>
+          <h3 id={titleId}>{t(title)}</h3>
+          {children}
+        </div>
+        {artwork}
       </CardHeader>
-      <CardContent>
-        <TeamRoster team={team} />
+      <CardContent className="battle-grid">
+        {rosters.map(({ name, team, artwork: rosterArtwork }) => (
+          <div key={name}>
+            <div className="headquarters-roster-heading">
+              <h4>{name}</h4>
+              {rosterArtwork && <QuestArtwork name={rosterArtwork} />}
+            </div>
+            <TeamRoster team={team} />
+          </div>
+        ))}
       </CardContent>
     </Card>
   );
@@ -86,29 +101,15 @@ export function RocketHeadquarters() {
             </li>
           </ol>
         </div>
-        <Card
-          className="headquarters-duel"
+        <HeadquartersDuel
           id="duelo-butch-cassidy"
-          aria-labelledby="duelo-butch-cassidy-titulo"
-          data-reveal
-        >
-          <CardHeader className="quest-art-panel">
-            <div>
-              <h3 id="duelo-butch-cassidy-titulo">{t('Enfrente Butch e Cassidy')}</h3>
-            </div>
-            <QuestArtwork name="butchAndCassidy" />
-          </CardHeader>
-          <CardContent className="battle-grid">
-            <div>
-              <h4>Butch</h4>
-              <TeamRoster team={headquartersTeams.butch} />
-            </div>
-            <div>
-              <h4>Cassidy</h4>
-              <TeamRoster team={headquartersTeams.cassidy} />
-            </div>
-          </CardContent>
-        </Card>
+          title="Enfrente Butch e Cassidy"
+          artwork={<QuestArtwork name="butchAndCassidy" />}
+          rosters={[
+            { name: 'Butch', team: headquartersTeams.butch },
+            { name: 'Cassidy', team: headquartersTeams.cassidy },
+          ]}
+        />
 
         <div className="dungeon-finish" data-reveal>
           <h3>{t('Pegue o pé de cabra')}</h3>
@@ -162,22 +163,27 @@ export function RocketHeadquarters() {
           </ol>
         </div>
 
-        <div className="chapter-intro league-intro quest-art-panel" id="duelo-jessie-james" data-reveal>
-          <div>
-            <h3>{t('Duelo contra Jessie e James')}</h3>
-            <p>
-              {t(
-                'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.',
-              )}
-            </p>
-            <TwitchVodLink vod={jessieJamesVod} />
-          </div>
-          <QuestArtwork name="wobbuffet" />
-        </div>
-        <div className="battle-grid">
-          <TeamCard name="Jessie" team={headquartersTeams.jessie} />
-          <TeamCard name="James" team={headquartersTeams.james} />
-        </div>
+        <HeadquartersDuel
+          id="duelo-jessie-james"
+          title="Enfrente Jessie e James"
+          artwork={
+            <div className="headquarters-duel-portraits">
+              <QuestArtwork name="jessie" />
+              <QuestArtwork name="james" />
+            </div>
+          }
+          rosters={[
+            { name: 'Jessie', team: headquartersTeams.jessie, artwork: 'wobbuffet' },
+            { name: 'James', team: headquartersTeams.james },
+          ]}
+        >
+          <p>
+            {t(
+              'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.',
+            )}
+          </p>
+          <TwitchVodLink vod={jessieJamesVod} />
+        </HeadquartersDuel>
         <div className="dungeon-finish quest-art-panel" data-reveal>
           <div>
             <h3>{t('Recompensa')}</h3>
