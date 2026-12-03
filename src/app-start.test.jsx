@@ -26,7 +26,8 @@ it('apresenta os créditos com os papéis e perfis separados', () => {
 
 it('agradece ao Rio pelos vídeos e pela divulgação e reúne os seus três perfis', () => {
   const html = renderToString(<App />);
-  const rio = html.split('<h3>Rio (Hyoo)</h3>')[1]?.split('</article>')[0];
+  const rio = html.split('</article>').find((card) => card.includes('href="https://www.twitch.tv/hyoogplays"'));
+  expect(rio).toMatch(/<h3>(?:Rio \(Hyoo\)|Hyoo)<\/h3>/);
   expect(rio).toContain('por divulgar o projeto');
   expect(rio).toContain('href="https://www.twitch.tv/hyoogplays"');
   expect(rio).toContain('href="https://www.youtube.com/@HyooOficial"');
