@@ -1,15 +1,3 @@
-.rocket-finale-card > [data-slot='card-header'] h3,
-.rocket-finale-card > [data-slot='card-content'] p {
-  margin: 0;
-}
-
-.rocket-finale-card > [data-slot='card-footer'] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem 1rem;
-}
-
 .quest-vod-link {
   display: inline-flex;
   max-width: 100%;

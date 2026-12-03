@@ -7,6 +7,10 @@
   margin-block: 0 1.25rem;
 }
 
+.quest-video-standalone {
+  margin-block: 1.25rem;
+}
+
 .quest-video-cover {
   position: relative;
   display: grid;
@@ -59,7 +63,7 @@
   color: #ff6970;
 }
 
-.quest-video-copy h3 {
+.quest-video-title {
   margin-block: 0.35rem;
   color: var(--white);
 }
@@ -112,16 +116,11 @@
   text-underline-offset: 0.2em;
 }
 
-.hyoo-guide-link {
+.quest-video-external {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   gap: 0.4rem;
-}
-
-.hyoo-guide-link svg {
-  flex-shrink: 0;
-  color: #ff6970;
 }
 
 .quest-video-spots {
@@ -203,14 +202,14 @@ html:has(.quest-video-dialog[open]) {
 }
 
 @media (min-width: 43rem) {
-  .quest-video-npcs .quest-video-guide {
+  .quest-video-wide > .quest-video-guide {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
   }
 
-  .quest-video-npcs .quest-video-cover {
+  .quest-video-wide .quest-video-cover {
     width: calc(100% - 0.75rem);
-    margin-inline-start: 0.75rem;
+    margin: 0.75rem 0 0.75rem 0.75rem;
     border-radius: 0.5rem;
   }
 }

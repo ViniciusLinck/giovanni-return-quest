@@ -3,6 +3,7 @@ import { embedUrl, hyooProfiles, thumbnailQualities, thumbnailUrl, watchUrl } fr
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { YouTubeIcon } from './StreamIcons.jsx';
+import { Card } from './ui/card.jsx';
 import './quest-video.css';
 
 function VideoThumbnail({ videoId, label, onPlay }) {
@@ -109,12 +110,31 @@ function SafeSpots({ guide }) {
   );
 }
 
-export function QuestVideoGuide({ guide, title, titleId, dungeon = false }) {
+export function HyooVideoCard({ videoId, title, titleAs }) {
+  const titleId = useId();
+
+  return (
+    <Card className="quest-video-wide quest-video-standalone" aria-labelledby={titleId} data-reveal>
+      <QuestVideoGuide guide={{ id: videoId }} title={title} titleId={titleId} titleAs={titleAs} />
+    </Card>
+  );
+}
+
+export function QuestVideoGuide({
+  guide,
+  title,
+  titleId,
+  titleAs: Heading = 'h3',
+  category,
+  description,
+  dungeon = false,
+}) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
   const action = t(dungeon ? 'Assistir spoiler' : 'Assistir guia');
-  const playLabel = t('{action}: {title}', { action, title });
+  const localizedTitle = t(title);
+  const playLabel = t('{action}: {title}', { action, title: localizedTitle });
 
   function play({ currentTarget }) {
     trigger.current = currentTarget;
@@ -130,9 +150,11 @@ export function QuestVideoGuide({ guide, title, titleId, dungeon = false }) {
     <div className="quest-video-guide">
       <VideoThumbnail videoId={guide.id} label={playLabel} onPlay={play} />
       <div className="quest-video-copy">
-        <p className="chapter-label">{t(dungeon ? 'Dungeon' : 'NPCs')}</p>
-        <h3 id={titleId}>{title}</h3>
-        <p>{t(dungeon ? 'Veja o percurso completo da dungeon.' : 'Veja como chegar aos dez NPCs da quest.')}</p>
+        {category && <p className="chapter-label">{t(category)}</p>}
+        <Heading className="quest-video-title" id={titleId}>
+          {localizedTitle}
+        </Heading>
+        {description && <p>{t(description)}</p>}
         <div className="quest-video-meta">
           <YouTubeIcon />
           <span>
@@ -146,11 +168,23 @@ export function QuestVideoGuide({ guide, title, titleId, dungeon = false }) {
           <button className="pill pill-dark" type="button" onClick={play} aria-label={playLabel}>
             {action}
           </button>
-          {dungeon && !guide.spots && <SafeSpots guide={guide} />}
+          {dungeon ? (
+            !guide.spots && <SafeSpots guide={guide} />
+          ) : (
+            <a
+              className="quest-video-link quest-video-external"
+              href={watchUrl(guide.id)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t('Guia do Hyoo no YouTube sobre {title}', { title: localizedTitle })}
+            >
+              {t('Assistir no YouTube')} <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
         {dungeon && guide.spots && <SafeSpots guide={guide} />}
       </div>
-      {open && <VideoDialog videoId={guide.id} title={title} onClose={close} />}
+      {open && <VideoDialog videoId={guide.id} title={localizedTitle} onClose={close} />}
     </div>
   );
 }
