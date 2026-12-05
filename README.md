@@ -2,41 +2,51 @@
 
 **Guia da comunidade para a missão de Giovanni em Johto, no PokeXGames.**
 
-Encontre os dez NPCs, prepare seu time para os duelos e acompanhe cada etapa da missão, das primeiras Strange Balls às recompensas finais. Abra os cards para consultar os Pokémon de cada adversário e copie as coordenadas direto do guia.
+Consulte as rotas, os times adversários e as mecânicas da missão enquanto joga, das primeiras Strange Balls às recompensas finais.
 
 [**Abrir o guia**](https://viniciuslinck.github.io/giovanni-return-quest/) · [Ver o trailer oficial](https://www.youtube.com/watch?v=qQC2CGjAbgc) · [Contribuir com o projeto](#como-contribuir)
 
 [![Página inicial do guia no desktop, com a arte do Giovanni, o mapa das etapas e o seletor de idiomas](docs/images/guia-desktop.webp)](https://viniciuslinck.github.io/giovanni-return-quest/)
 
+## Como usar o guia
+
+- Use o mapa da abertura para pular à etapa que você está jogando. O indicador acompanha a seção em leitura.
+- Abra os cards dos clãs para ver o time adversário, os tipos de ataque e a rota. Use **Copiar** para levar as coordenadas ao jogo.
+- Assista aos guias do **Hyoo** dentro da página. Os cards do **MassRoon** abrem a Twitch no horário marcado para cada laboratório ou duelo.
+
 ## O que você encontra no guia
 
-| Etapa                         | O que consultar                                                                              |
-| ----------------------------- | -------------------------------------------------------------------------------------------- |
-| **1 · Duelos iniciais**       | Localização dos dez NPCs, rotas, times e tipos de ataque para recuperar as 30 Strange Balls. |
-| **2 · Mt. Silver**            | Entradas das quatro dungeons, tempo, objetivos e adversários de cada duelo final.            |
-| **3 · Liga de Johto**         | Ordem dos confrontos e sugestões de Pokémon para enfrentar cada adversário.                  |
-| **4 · Rota do Celebi**        | Caminho até o Mt. Quena, os três andares da dungeon e o confronto com Mecha Rhyperior.       |
-| **5 · Nave da Equipe Rocket** | Mecânicas da batalha com Mewtwo e como evitar os ataques na arena.                           |
-| **6 · Quartel-general**       | Coordenadas, armadilhas e duelos contra Butch, Cassidy, Jessie e James.                      |
-| **7 · Dungeons dos clãs**     | Rota pelos Laboratórios dos Megas e marcações em vídeo dos dez clãs.                         |
-| **8 · Executivos da Rocket**  | Duelos individuais contra Ariana, Proton, Petrel e Archer.                                   |
-| **9 · Giovanni e Mewtwo**     | Duelo no escritório de Giovanni e batalha na arena psíquica.                                 |
-| **10 · Mew contra Mewtwo**    | Confronto final de Mew com Mega Mewtwo Y.                                                    |
-| **Recompensas finais**        | Prêmios de conclusão, requisitos do desafio Extreme e trocas por Rocket Coins.               |
+| Etapa                                                                                          | O que consultar                                                                                               |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [1 · Duelos iniciais](https://viniciuslinck.github.io/giovanni-return-quest/#parte-1)          | Localização dos dez NPCs, times, rotas e tipos de ataque para recuperar as 30 Strange Balls.                  |
+| [2 · Mt. Silver](https://viniciuslinck.github.io/giovanni-return-quest/#parte-2)               | Entradas, tempo, objetivos e duelos finais das quatro dungeons, além do reencontro com Silver na Meteor Cave. |
+| [3 · Liga de Johto](https://viniciuslinck.github.io/giovanni-return-quest/#parte-3)            | Ordem dos duelos contra Domino, Carr, Orm e Sird, sugestões de Pokémon e recompensas da Liga.                 |
+| [4 · Rota do Celebi](https://viniciuslinck.github.io/giovanni-return-quest/#parte-4)           | Caminho até o Mt. Quena, os três andares da dungeon e a batalha contra Mecha Rhyperior.                       |
+| [5 · Nave da Equipe Rocket](https://viniciuslinck.github.io/giovanni-return-quest/#parte-5)    | Mecânicas da batalha com Mewtwo e demonstração da faixa segura na arena.                                      |
+| [6 · Quartel-general](https://viniciuslinck.github.io/giovanni-return-quest/#parte-6)          | Coordenadas, armadilhas e duelos contra Butch, Cassidy, Jessie e James.                                       |
+| [7 · Dungeons dos clãs](https://viniciuslinck.github.io/giovanni-return-quest/#parte-7)        | Percurso pelos Laboratórios dos Megas e VODs com o ícone, a cor e o horário de cada clã.                      |
+| [8 · Executivos da Rocket](https://viniciuslinck.github.io/giovanni-return-quest/#parte-8)     | Duelos individuais contra Ariana, Proton, Petrel e Archer.                                                    |
+| [9 · Giovanni e Mewtwo](https://viniciuslinck.github.io/giovanni-return-quest/#parte-9)        | Duelo no escritório de Giovanni e batalha na arena psíquica.                                                  |
+| [10 · Mew contra Mewtwo](https://viniciuslinck.github.io/giovanni-return-quest/#parte-10)      | Confronto final de Mew com Mega Mewtwo Y.                                                                     |
+| [Recompensas finais](https://viniciuslinck.github.io/giovanni-return-quest/#recompensas-quest) | Prêmios de conclusão, requisitos do desafio Extreme e trocas por Rocket Coins.                                |
 
-Os cards da Liga apresentam Domino, Carr, Orm e Sird. No [duelo da Sird](https://viniciuslinck.github.io/giovanni-return-quest/#league-sird), o retrato mostra a personagem recortada sobre o fundo do card.
+### Vento na arena da nave
+
+Na Parte 5, abra **Ver o vento na arena** para identificar as duas faixas expostas ao vento e a faixa central segura. A cena 3D é carregada sob demanda. O esquema estático também está disponível quando o navegador usa movimento reduzido ou está sem WebGL. [Abrir a demonstração](https://viniciuslinck.github.io/giovanni-return-quest/#nave-mecanicas)
+
+[![Esquema isométrico da arena da nave, com as faixas de vento nas bordas e a faixa central segura destacada](docs/images/vento-na-arena.webp)](https://viniciuslinck.github.io/giovanni-return-quest/#nave-mecanicas)
 
 ### Idiomas e versão para celular
 
 O guia está disponível em **Português (Brasil)**, **English**, **Español**, **Polski** e **Tiếng Việt**. Use o seletor no canto superior direito para escolher um idioma. O navegador guarda sua preferência.
 
 <p align="center">
-  <img src="docs/images/guia-celular.webp" alt="Versão para celular com as quatro opções de idioma e suas bandeiras" width="320" />
+  <img src="docs/images/guia-celular.webp" alt="Abertura no celular, com o seletor de idiomas, o mapa de capítulos e o botão Começar a quest" width="320" />
 </p>
 
 ## Rodar localmente
 
-O projeto é um site estático feito com **React**, **Vite** e **GSAP**. Use o **Node.js 24**, a mesma versão usada nos workflows do GitHub.
+O projeto é um site estático feito com **React** e **Vite**. O **GSAP** cuida das transições, do indicador de capítulos e do movimento da abertura. O **Three.js** renderiza a demonstração da nave. Use o **Node.js 24**, a mesma versão usada nos workflows do GitHub.
 
 ```sh
 git clone https://github.com/ViniciusLinck/giovanni-return-quest.git
