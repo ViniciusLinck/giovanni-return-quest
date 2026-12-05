@@ -228,11 +228,10 @@ h3 {
   background: var(--black);
 }
 
-.hero-art img {
-  display: block;
+.hero-art-frame {
+  position: relative;
   width: min(100%, 1200px);
-  height: auto;
-  /* Tamanho natural da arte, sem esticar: as bordas somem no fundo com sombra. */
+  overflow: clip;
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 7% 93%, transparent),
     linear-gradient(to bottom, transparent 2%, #000 14% 82%, transparent);
@@ -242,6 +241,34 @@ h3 {
     linear-gradient(to bottom, transparent 2%, #000 14% 82%, transparent);
   mask-composite: intersect;
   opacity: 0.95;
+}
+
+.hero-art-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: url('../assets/giovanni-hero-office.jpg') center / 100% 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-layer {
+    display: block;
+  }
+
+  .hero-layer-person {
+    mask-image: radial-gradient(ellipse 27% 68% at 27% 55%, #000 56%, transparent 99%);
+  }
+
+  .hero-layer-desk {
+    mask-image: radial-gradient(ellipse 47% 55% at 91% 101%, #000 53%, transparent 98%);
+  }
 }
 
 .hero-art::after {
@@ -339,6 +366,29 @@ h3 {
   background: var(--rocket);
   border-color: var(--rocket);
   transform: scale(1.35);
+}
+.site-map[data-tracking] .site-map-parts > li[data-active] > a .site-map-dot {
+  background: var(--black);
+  border-color: var(--muted);
+  box-shadow: none;
+  transform: none;
+}
+.site-map-tracker {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rocket);
+  box-shadow:
+    0 0 0 3px #ed1c2433,
+    0 0 12px #ed1c2488;
+  pointer-events: none;
+}
+[data-chapter-arrival] {
+  text-shadow: 0 0 1.25rem rgb(237 28 36 / var(--chapter-arrival, 0.88));
 }
 .site-map-subs a {
   font-size: 11px;
@@ -1398,10 +1448,14 @@ section[id^='parte-'],
 }
 @media (max-width: 900px) {
   .site-map[data-home] {
-    top: 28px;
+    position: absolute;
+    top: max(60px, calc(env(safe-area-inset-top) + 48px));
     left: 24px;
     right: 40px;
     translate: none;
+  }
+  .hero-body {
+    padding-block-start: var(--home-map-clearance, 16rem);
   }
   .site-map-home {
     grid-template-columns: repeat(3, max-content);

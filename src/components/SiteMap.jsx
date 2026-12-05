@@ -2,9 +2,8 @@ import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { rocketFinale } from '../data/rocket-finale.js';
-import { Flip } from 'gsap/Flip';
-
-gsap.registerPlugin(Flip);
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motionAllowed, panelEase } from '../motion.js';
 
 // Seções na ordem em que aparecem na página.
 const entries = [
@@ -23,46 +22,148 @@ const entries = [
 export function SiteMap() {
   const { t } = useLanguage();
   const [active, setActive] = useState('inicio');
-  const activeRef = useRef(active);
-  const navRef = useRef(null);
-  const transitionRef = useRef(null);
+  const nav = useRef(null);
+  const tracker = useRef(null);
+  const pending = useRef(null);
+  const requestUpdate = useRef(null);
 
   useLayoutEffect(() => {
-    if (!transitionRef.current) return;
-    const transition = Flip.from(transitionRef.current, { duration: 0.65, ease: 'power2.inOut', absolute: false });
-    transitionRef.current = null;
-    return () => transition.kill();
+    const menu = nav.current;
+    const marker = tracker.current;
+    const dot = menu.querySelector('[data-active] .site-map-dot');
+    const page = menu.parentElement;
+    const wasTracking = menu.hasAttribute('data-tracking');
+    const motion = window.matchMedia(motionAllowed);
+
+    function updateLayout(animate) {
+      if (active === 'inicio') {
+        delete menu.dataset.tracking;
+        if (window.matchMedia('(max-width: 900px)').matches) {
+          page.style.setProperty('--home-map-clearance', `${menu.offsetTop + menu.offsetHeight + 20}px`);
+        }
+        return;
+      }
+
+      menu.dataset.tracking = '';
+      const menuBounds = menu.getBoundingClientRect();
+      const visibleTop = menuBounds.top + menu.clientTop + 8;
+      const visibleBottom = visibleTop + menu.clientHeight - 16;
+      const activeBounds = dot.getBoundingClientRect();
+      menu.scrollTop += Math.min(0, activeBounds.top - visibleTop) + Math.max(0, activeBounds.bottom - visibleBottom);
+      const dotBounds = dot.getBoundingClientRect();
+      const position = {
+        x:
+          dotBounds.left -
+          menuBounds.left -
+          menu.clientLeft +
+          menu.scrollLeft +
+          (dotBounds.width - marker.offsetWidth) / 2,
+        y:
+          dotBounds.top -
+          menuBounds.top -
+          menu.clientTop +
+          menu.scrollTop +
+          (dotBounds.height - marker.offsetHeight) / 2,
+      };
+      gsap.killTweensOf(marker);
+      if (animate)
+        gsap.to(marker, { ...position, duration: 0.32, ease: panelEase, onComplete: () => updateLayout(false) });
+      else gsap.set(marker, position);
+    }
+
+    const settle = () => updateLayout(false);
+    updateLayout(wasTracking && motion.matches);
+    const observer = new ResizeObserver(() => {
+      if (!gsap.isTweening(marker)) settle();
+    });
+    observer.observe(menu);
+    motion.addEventListener('change', settle);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', settle);
+      gsap.killTweensOf(marker);
+    };
   }, [active]);
 
   useEffect(() => {
     const targets = entries.map(({ id }) => document.getElementById(id)).filter(Boolean);
-    const ratios = new Map();
-    const pick = () => {
-      const visible = [...ratios.entries()].filter(([, ratio]) => ratio > 0).sort((a, b) => b[1] - a[1]);
-      const partId = visible[0]?.[0];
-      if (!partId || activeRef.current === partId) return;
-      const changesLayout = (activeRef.current === 'inicio') !== (partId === 'inicio');
-      if (changesLayout && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        transitionRef.current = Flip.getState(navRef.current);
+    const page = nav.current.parentElement;
+    const motion = window.matchMedia(motionAllowed);
+    let highlighted;
+    let highlight;
+    let reading;
+    let frame = 0;
+
+    function clearHighlight() {
+      highlight?.kill();
+      highlight = null;
+      if (!highlighted) return;
+      delete highlighted.dataset.chapterArrival;
+      highlighted.style.removeProperty('--chapter-arrival');
+      highlighted = null;
+    }
+
+    function update() {
+      const viewport = window.innerHeight;
+      const current = targets.findLast((target) => target.getBoundingClientRect().top <= viewport * 0.45);
+      if (current && current.id !== reading) {
+        reading = current.id;
+        setActive(reading);
       }
-      activeRef.current = partId;
-      setActive(partId);
+
+      const heading = pending.current;
+      if (!heading) return;
+      const { top } = heading.getBoundingClientRect();
+      if (top < 0 || top > viewport * 0.8) return;
+      pending.current = null;
+      clearHighlight();
+      highlighted = heading;
+      heading.dataset.chapterArrival = '';
+      highlight = motion.matches
+        ? gsap.fromTo(
+            heading,
+            { '--chapter-arrival': 1 },
+            { '--chapter-arrival': 0, duration: 1.1, onComplete: clearHighlight },
+          )
+        : gsap.delayedCall(0.9, clearHighlight);
+    }
+
+    const progress = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: update });
+    motion.addEventListener('change', clearHighlight);
+    requestUpdate.current = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
     };
-    const observer = new IntersectionObserver(
-      (records) => {
-        for (const record of records)
-          ratios.set(record.target.id, record.isIntersecting ? record.intersectionRatio : 0);
-        pick();
-      },
-      // Só a faixa do meio da tela marca a seção como atual.
-      { rootMargin: '-40% 0px -55% 0px' },
-    );
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    update();
+    return () => {
+      progress.kill();
+      motion.removeEventListener('change', clearHighlight);
+      clearHighlight();
+      cancelAnimationFrame(frame);
+      page.style.removeProperty('--home-map-clearance');
+      requestUpdate.current = null;
+    };
   }, []);
 
+  function highlightChapter(event, id) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) window.history.pushState(window.history.state, '', hash);
+    const heading = target.querySelector('h1, h2');
+    pending.current = heading;
+    if (heading && event.detail === 0) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ behavior: window.matchMedia(motionAllowed).matches ? 'smooth' : 'instant' });
+    requestUpdate.current?.();
+  }
+
   return (
-    <nav ref={navRef} className="site-map" data-home={active === 'inicio' || undefined} aria-label={t('Mapa do site')}>
+    <nav ref={nav} className="site-map" data-home={active === 'inicio' || undefined} aria-label={t('Mapa do site')}>
       {active === 'inicio' && <span className="site-map-title">{t('Explore o guia')}</span>}
       <ul className="site-map-parts">
         {entries.map((entry, index) => {
@@ -73,6 +174,7 @@ export function SiteMap() {
                 href={`#${entry.id}`}
                 aria-label={t(entry.label)}
                 aria-current={isActive ? 'location' : undefined}
+                onClick={(event) => highlightChapter(event, entry.id)}
                 data-umami-event="navegar-pelo-mapa"
                 data-umami-event-secao={entry.id}
               >
@@ -86,6 +188,7 @@ export function SiteMap() {
           );
         })}
       </ul>
+      <span ref={tracker} className="site-map-tracker" aria-hidden="true" hidden={active === 'inicio'} />
     </nav>
   );
 }

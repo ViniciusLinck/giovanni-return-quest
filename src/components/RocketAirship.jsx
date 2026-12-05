@@ -2,6 +2,7 @@ import { hyooVideos } from '../data/video-guides.js';
 import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
+import { AirshipWindDemo } from './AirshipWindDemo.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
 
 export function RocketAirship() {
@@ -40,6 +41,7 @@ export function RocketAirship() {
           </ul>
         </div>
         <QuestArtwork name="mewtwo" />
+        <AirshipWindDemo />
       </section>
       <HyooVideoCard videoId={hyooVideos.airship} title="Batalha na nave da Equipe Rocket" />
       <section

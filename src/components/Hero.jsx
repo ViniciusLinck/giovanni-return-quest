@@ -8,7 +8,11 @@ export function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero-art" aria-hidden="true">
-        <img src={giovanni} alt="" width="1200" height="600" fetchPriority="high" />
+        <div className="hero-art-frame">
+          <img src={giovanni} alt="" width="1200" height="600" fetchPriority="high" />
+          <div className="hero-layer hero-layer-person" />
+          <div className="hero-layer hero-layer-desk" />
+        </div>
       </div>
       <div className="hero-body container">
         <div className="hero-copy">

@@ -1,0 +1,170 @@
+.airship-wind {
+  --wind-fill: #622b39;
+  --wind-mark: #ff9396;
+  --safe-fill: #184039;
+  --safe-mark: #84e3c6;
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0.625rem;
+  background: var(--charcoal);
+}
+
+.airship-wind > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.airship-wind > summary::-webkit-details-marker {
+  display: none;
+}
+
+.airship-wind > summary::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border: solid var(--wind-mark);
+  border-width: 0 2px 2px 0;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.airship-wind[open] > summary::before {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.airship-wind > summary:focus-visible,
+.airship-wind-replay:focus-visible {
+  border-radius: 0.5rem;
+  outline: 2px solid var(--wind-mark);
+  outline-offset: 2px;
+}
+
+.airship-wind-content {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding: 0 1rem 1rem;
+}
+
+.airship-wind-stage {
+  position: relative;
+  display: grid;
+  height: clamp(8rem, 39vw, 16rem);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #48343c;
+  border-radius: 0.4rem;
+  background: radial-gradient(ellipse at 52% 48%, #351d29 0%, #140e16 70%), #140e16;
+}
+
+.airship-wind-renderer {
+  position: absolute;
+  inset: 0;
+}
+
+.airship-wind-renderer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.airship-wind-schematic {
+  width: min(80%, 24rem);
+  overflow: hidden;
+  border: 4px solid #4e3c49;
+  border-radius: 0.45rem;
+  box-shadow: 0 0.45rem #100c13;
+}
+
+.airship-wind-schematic span {
+  display: grid;
+  min-height: clamp(1.3rem, 5vw, 2.15rem);
+  align-items: center;
+}
+
+.airship-wind-schematic-wind {
+  justify-items: center;
+  background: repeating-linear-gradient(135deg, transparent 0 8px, #f992991f 8px 10px), var(--wind-fill);
+  color: var(--wind-mark);
+}
+
+.airship-wind-schematic-wind::after {
+  content: '›  ›  ›  ›';
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  line-height: 1;
+}
+
+.airship-wind-schematic-safe {
+  padding: 0 10%;
+  border-block: 1px solid var(--safe-mark);
+  background: var(--safe-fill);
+}
+
+.airship-wind-schematic-safe::after {
+  border-top: 1px dashed var(--safe-mark);
+  content: '';
+}
+
+.airship-wind-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.65rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.airship-wind-legend {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.airship-wind-legend::before {
+  width: 0.85rem;
+  height: 0.6rem;
+  flex: none;
+  border: 1px solid;
+  border-radius: 2px;
+  content: '';
+}
+
+.airship-wind-legend-wind::before {
+  border-color: var(--wind-mark);
+  background: repeating-linear-gradient(135deg, var(--wind-fill) 0 3px, var(--wind-mark) 3px 4px);
+}
+
+.airship-wind-legend-safe::before {
+  border-color: var(--safe-mark);
+  background: var(--safe-fill);
+}
+
+.airship-wind-note {
+  color: var(--muted);
+}
+
+.airship-wind-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  background: var(--tile);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.airship-wind-replay:hover {
+  border-color: var(--wind-mark);
+}
