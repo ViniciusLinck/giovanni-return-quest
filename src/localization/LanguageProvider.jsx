@@ -6,6 +6,7 @@ import lateMessages from './late.js';
 import shellMessages from './shell.js';
 import videoMessages from './video.js';
 import finaleMessages from './finale.js';
+import overlayMessages from './overlays.js';
 
 const translationColumn = { en: 0, es: 1, pl: 2, vi: 3 };
 const messages = {
@@ -15,6 +16,7 @@ const messages = {
   ...lateMessages,
   ...videoMessages,
   ...finaleMessages,
+  ...overlayMessages,
 };
 
 const pageTitle = 'Giovanni’s Return Quest · Guia da comunidade';

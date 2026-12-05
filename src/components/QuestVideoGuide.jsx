@@ -1,74 +1,38 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { embedUrl, hyooProfiles, thumbnailQualities, thumbnailUrl, watchUrl } from '../data/video-guides.js';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { YouTubeIcon } from './StreamIcons.jsx';
 import { Card } from './ui/card.jsx';
+import { MediaModal } from './ui/media-modal.jsx';
+import { useOverlay } from './ui/overlay.jsx';
 import './quest-video.css';
 
-function VideoThumbnail({ videoId, label, onPlay }) {
-  const [qualityIndex, setQualityIndex] = useState(0);
-  const quality = thumbnailQualities[qualityIndex];
-  const tryNext = () => setQualityIndex(qualityIndex + 1);
-
+function VideoThumbnail({ poster, label, onPlay, onUnavailable }) {
   return (
-    <button className="quest-video-cover" type="button" onClick={onPlay} aria-label={label}>
-      {quality && (
-        <img
-          src={thumbnailUrl(videoId, quality)}
-          alt=""
-          width="1280"
-          height="720"
-          loading="lazy"
-          decoding="async"
-          onError={tryNext}
-          onLoad={({ currentTarget }) => {
-            // Em algumas respostas o YouTube envia uma imagem padrão de 120 px com status 200.
-            if (currentTarget.naturalWidth <= 120) tryNext();
-          }}
-        />
-      )}
+    <button className="quest-video-cover" type="button" onClick={onPlay} aria-label={label} aria-haspopup="dialog">
+      <span className="quest-video-poster" data-overlay-part="media">
+        {poster && (
+          <img
+            key={poster}
+            src={poster}
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            onError={onUnavailable}
+            onLoad={({ currentTarget }) => {
+              // Algumas miniaturas indisponíveis retornam a imagem padrão de 120 px com status 200.
+              if (currentTarget.naturalWidth <= 120) onUnavailable();
+            }}
+          />
+        )}
+      </span>
       <span className="quest-video-play">
         <YouTubeIcon />
       </span>
     </button>
-  );
-}
-
-function VideoDialog({ videoId, title, onClose }) {
-  const dialog = useRef(null);
-  const titleId = useId();
-  const { language, t } = useLanguage();
-
-  useLayoutEffect(() => {
-    const element = dialog.current;
-    element.showModal();
-    return () => element.close();
-  }, []);
-
-  return (
-    <dialog ref={dialog} className="quest-video-dialog" aria-labelledby={titleId} onClose={onClose}>
-      <header>
-        <h2 id={titleId}>{title}</h2>
-        <form method="dialog">
-          <button className="quest-video-close" type="submit" autoFocus aria-label={t('Fechar vídeo')}>
-            ×
-          </button>
-        </form>
-      </header>
-      <iframe
-        title={t('Vídeo do Hyoo: {title}', { title })}
-        src={embedUrl(videoId, language)}
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
-      <footer>
-        <a className="pill pill-dark" href={watchUrl(videoId)} target="_blank" rel="noreferrer">
-          {t('Assistir no YouTube')} ↗
-        </a>
-      </footer>
-    </dialog>
   );
 }
 
@@ -129,29 +93,31 @@ export function QuestVideoGuide({
   description,
   dungeon = false,
 }) {
-  const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const trigger = useRef(null);
+  const { language, t } = useLanguage();
+  const { source, show, dismiss } = useOverlay();
+  const card = useRef(null);
+  const [qualityIndex, setQualityIndex] = useState(0);
+  const quality = thumbnailQualities[qualityIndex];
+  const poster = quality ? thumbnailUrl(guide.id, quality) : undefined;
   const action = t(dungeon ? 'Assistir spoiler' : 'Assistir guia');
   const localizedTitle = t(title);
   const playLabel = t('{action}: {title}', { action, title: localizedTitle });
 
   function play({ currentTarget }) {
-    trigger.current = currentTarget;
-    setOpen(true);
-  }
-
-  function close() {
-    setOpen(false);
-    trigger.current?.focus();
+    show(currentTarget, card.current);
   }
 
   return (
-    <div className="quest-video-guide">
-      <VideoThumbnail videoId={guide.id} label={playLabel} onPlay={play} />
+    <div className="quest-video-guide" ref={card}>
+      <VideoThumbnail
+        poster={poster}
+        label={playLabel}
+        onPlay={play}
+        onUnavailable={() => setQualityIndex((current) => (current === qualityIndex ? current + 1 : current))}
+      />
       <div className="quest-video-copy">
         {category && <p className="chapter-label">{t(category)}</p>}
-        <Heading className="quest-video-title" id={titleId}>
+        <Heading className="quest-video-title" id={titleId} data-overlay-part="title">
           {localizedTitle}
         </Heading>
         {description && <p>{t(description)}</p>}
@@ -165,7 +131,7 @@ export function QuestVideoGuide({
           </span>
         </div>
         <div className="quest-video-actions">
-          <button className="pill pill-dark" type="button" onClick={play} aria-label={playLabel}>
+          <button className="pill pill-dark" type="button" onClick={play} aria-label={playLabel} aria-haspopup="dialog">
             {action}
           </button>
           {dungeon ? (
@@ -184,7 +150,18 @@ export function QuestVideoGuide({
         </div>
         {dungeon && guide.spots && <SafeSpots guide={guide} />}
       </div>
-      {open && <VideoDialog videoId={guide.id} title={localizedTitle} onClose={close} />}
+      {source && (
+        <MediaModal
+          source={source}
+          onDismiss={dismiss}
+          title={localizedTitle}
+          playerLabel={t('Vídeo do Hyoo: {title}', { title: localizedTitle })}
+          closeLabel={t('Fechar vídeo')}
+          unavailableLabel={t('Mídia indisponível')}
+          externalLabel={t('Assistir no YouTube')}
+          media={{ kind: 'youtube', src: embedUrl(guide.id, language), poster, watchUrl: watchUrl(guide.id) }}
+        />
+      )}
     </div>
   );
 }

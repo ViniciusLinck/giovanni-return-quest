@@ -11,6 +11,14 @@ it('mostra o guia dos NPCs antes dos duelos sem carregar o player', () => {
   expect(html).not.toContain('<iframe');
 });
 
+it('identifica na capa e na ação textual que o guia abre um diálogo', () => {
+  const html = renderToStaticMarkup(<Battles />);
+  const triggers = [...html.matchAll(/<button[^>]*aria-haspopup="dialog"[^>]*>/g)].map(([tag]) => tag);
+  expect(triggers).toHaveLength(2);
+  expect(triggers[0]).toContain('quest-video-cover');
+  expect(triggers[1]).toContain('pill pill-dark');
+});
+
 it.each([
   ['silent-chasm', 'Uv-S10k2loE'],
   ['murky-cave', 'uYkxk75a1Zw'],

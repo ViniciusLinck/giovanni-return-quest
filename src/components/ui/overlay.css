@@ -1,0 +1,256 @@
+.quest-overlay {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+}
+
+.quest-overlay[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.quest-overlay::backdrop {
+  background: transparent;
+}
+
+html:has(.quest-overlay[open]) {
+  overflow: hidden;
+}
+
+html:has(.quest-overlay[open][data-retain-scrollbar]) {
+  scrollbar-gutter: stable;
+}
+
+[data-overlay-origin] {
+  visibility: hidden;
+}
+
+.quest-overlay-shade,
+.quest-overlay-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.quest-overlay-shade {
+  background: #080609cc;
+}
+
+.quest-overlay-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 46rem);
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+}
+
+.quest-overlay-player .quest-overlay-panel {
+  width: min(100%, 54rem);
+}
+
+.quest-overlay-card .quest-overlay-panel {
+  width: min(100%, 34rem);
+}
+
+.quest-overlay-background {
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+  background: var(--black);
+  box-shadow: 0 1.5rem 4rem #0007;
+}
+
+.quest-overlay-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.quest-overlay-header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--white);
+  font: 700 clamp(1.1rem, 2vw, 1.45rem) / 1.2 var(--body-font);
+  -webkit-text-stroke: 0;
+}
+
+.quest-overlay-close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--white);
+  font: 1.5rem / 1 var(--body-font);
+  cursor: pointer;
+}
+
+.quest-overlay-close:hover {
+  border-color: var(--muted);
+}
+
+.quest-overlay-close:focus-visible,
+.quest-expandable-trigger:focus-visible,
+.quest-artwork-trigger:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.quest-overlay-content {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.quest-overlay[data-transitioning] .quest-overlay-content:not(:focus-within) {
+  overflow: visible;
+}
+
+.quest-overlay-image-art,
+.quest-expandable-art {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 44rem);
+  max-height: min(70dvh, 44rem);
+  margin-inline: auto;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+
+.quest-expandable-art {
+  max-height: min(42dvh, 22rem);
+}
+
+.quest-overlay-unavailable {
+  display: grid;
+  min-height: 5rem;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.quest-overlay-player-frame {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  width: 100%;
+  min-height: 200px;
+  max-height: min(65dvh, 28.8rem);
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: #08080a;
+}
+
+.quest-overlay-player-frame video,
+.quest-overlay-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #08080a;
+}
+
+.quest-overlay-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quest-overlay-footer,
+.quest-expandable-copy {
+  margin-top: 0.85rem;
+}
+
+.quest-expandable-copy > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.quest-expandable-copy > p + p {
+  margin-top: 0.5rem;
+}
+
+.quest-expandable-trigger {
+  display: grid;
+  width: min(100%, 13rem);
+  min-width: min(100%, 9rem);
+  justify-self: center;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--tile);
+  color: var(--white);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.quest-expandable-trigger:hover {
+  border-color: var(--muted);
+}
+
+.quest-expandable-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quest-expandable-title {
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quest-expandable-icon {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--black);
+  line-height: 1;
+}
+
+.quest-expandable-summary {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}

@@ -26,9 +26,11 @@
 }
 
 .quest-video-cover:focus-visible {
+  outline: 2px solid var(--white);
   outline-offset: -4px;
 }
 
+.quest-video-poster,
 .quest-video-cover img {
   position: absolute;
   inset: 0;
@@ -144,61 +146,6 @@
   margin: 0.4rem 0 0;
   padding: 0;
   list-style: none;
-}
-
-.quest-video-dialog {
-  width: min(54rem, calc(100% - 1rem));
-  max-height: calc(100dvh - 1rem);
-  padding: clamp(0.75rem, 3vw, 1.25rem);
-  overflow: auto;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  background: var(--black);
-  color: var(--white);
-}
-
-.quest-video-dialog::backdrop {
-  background: #080609d9;
-}
-
-html:has(.quest-video-dialog[open]) {
-  overflow: hidden;
-}
-
-.quest-video-dialog header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.quest-video-dialog h2 {
-  margin: 0;
-  font-size: clamp(1rem, 4vw, 1.4rem);
-}
-
-.quest-video-close {
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--white);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.quest-video-dialog iframe {
-  display: block;
-  width: 100%;
-  height: max(200px, min(calc((100vw - 3.5rem) * 0.5625), 29rem, calc(100dvh - 9rem)));
-  border: 0;
-  background: #000;
-}
-
-.quest-video-dialog footer {
-  margin-top: 0.75rem;
 }
 
 @media (min-width: 43rem) {

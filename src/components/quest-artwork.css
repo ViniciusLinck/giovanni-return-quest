@@ -34,6 +34,43 @@
   height: clamp(7rem, 17vw, 12rem);
 }
 
+.quest-artwork-trigger {
+  position: relative;
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  justify-self: center;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.65rem;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.quest-artwork-enlarge {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0.15rem;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--black);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.quest-artwork-trigger:hover .quest-artwork-enlarge,
+.quest-artwork-trigger:focus-visible .quest-artwork-enlarge {
+  border-color: var(--muted);
+}
+
 @media (min-width: 40rem) {
   .quest-art-panel {
     grid-template-columns: minmax(0, 1fr) auto;

@@ -73,7 +73,7 @@ export default {
     'Mira la transición a la arena psíquica y el inicio del combate.',
     'Zobacz przejście na psychiczną arenę i początek walki.',
   ],
-  'Mew contra Mewtwo': ['Mew versus Mewtwo', 'Mew contra Mewtwo', 'Mew kontra Mewtwo'],
+  'Mew contra Mewtwo': ['Mew versus Mewtwo', 'Mew contra Mewtwo', 'Mew kontra Mewtwo', 'Mew đấu với Mewtwo'],
   'Acompanhe o último confronto antes de consultar as recompensas da quest.': [
     'Watch the final encounter before checking the quest rewards.',
     'Sigue el último combate antes de consultar las recompensas de la misión.',
@@ -88,5 +88,6 @@ export default {
     'You control Mew in the duel against Mega Mewtwo Y. Use Shadow Ball and watch the marked areas on the floor.',
     'Controlas a Mew en el duelo contra Mega Mewtwo Y. Usa Shadow Ball y presta atención a las zonas marcadas en el suelo.',
     'Sterujesz Mew w pojedynku z Mega Mewtwo Y. Używaj Shadow Ball i obserwuj oznaczone pola na podłodze.',
+    'Bạn điều khiển Mew trong trận đấu với Mega Mewtwo Y. Hãy dùng Shadow Ball và để ý các vùng được đánh dấu trên sàn.',
   ],
 };
