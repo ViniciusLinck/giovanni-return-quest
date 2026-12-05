@@ -74,12 +74,7 @@ export default {
   'Recompensas da Liga': ['League rewards', 'Recompensas de la Liga', 'Nagrody Ligi', 'Phần thưởng Liên đoàn'],
   '5KK de XP': ['5KK XP', '5KK de EXP', '5 mln XP', '5KK XP'],
   '28, 29, 26 e 27': ['28, 29, 26, and 27', '28, 29, 26 y 27', '28, 29, 26 i 27', '28, 29, 26 và 27'],
-  '{0} e Radio Tapes {1}.': [
-    '{0} and Radio Tapes {1}.',
-    '{0} y las Radio Tapes {1}.',
-    '{0} i taśmy radiowe (Radio Tapes) nr {1}.',
-    '{0} và Radio Tapes {1}.',
-  ],
+  'Radio Tapes': ['Radio Tapes', 'Radio Tapes', 'Taśmy radiowe (Radio Tapes) nr', 'Radio Tapes'],
   'Ver a Parte 4': ['Go to Part 4', 'Ir a la parte 4', 'Przejdź do części 4', 'Xem phần 4'],
   'Etapas até o Mt. Quena': [
     'Steps to Mt. Quena',

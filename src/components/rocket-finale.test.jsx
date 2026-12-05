@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { App } from '../App.jsx';
+import { npcs } from '../data/npcs.js';
 
 it('liga a saída de Jessie e James às partes 7 a 10 e depois às recompensas', () => {
   const html = renderToStaticMarkup(<App />);
@@ -22,4 +23,18 @@ it('preserva a marca de Jessie e James e oferece horários distintos para os due
   expect(urls).toContain('https://www.twitch.tv/videos/2943184919?t=7h0m52s');
   expect(urls).toHaveLength(15);
   expect(new Set(urls).size).toBe(urls.length);
+});
+
+it('apresenta os VODs em cards e reaproveita as cores e os ícones dos clãs nos laboratórios', () => {
+  const html = renderToStaticMarkup(<App />);
+  const cards = [...html.matchAll(/<a class="card quest-vod-card battle-heading"[^>]*>.*?<\/a>/g)].map(
+    ([card]) => card,
+  );
+  expect(cards).toHaveLength(19);
+  for (const { name, color } of npcs) {
+    const laboratory = cards.find((card) => card.includes(`<strong>${name}</strong>`));
+    expect(laboratory).toContain(`--npc-color:${color}`);
+    expect(laboratory).toContain(`/assets/clans/${name.toLowerCase()}.png`);
+    expect(laboratory).toContain('target="_blank"');
+  }
 });

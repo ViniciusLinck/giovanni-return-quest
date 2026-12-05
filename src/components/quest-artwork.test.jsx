@@ -15,6 +15,7 @@ it.each([
   [QuestRewards, ['mega-mewtwo-y.webp']],
 ])('carrega as artes contextuais sob demanda no caso %#', (Section, names) => {
   const html = renderToStaticMarkup(<Section />);
+  expect(html).not.toMatch(/quest-artwork-trigger|quest-expandable-trigger/);
   const images = html.match(/<img[^>]+class="quest-artwork[^"]*"[^>]*>/g) ?? [];
   expect(images).toHaveLength(names.length);
   for (const name of names) {
@@ -33,25 +34,9 @@ it('apresenta Mew e Mewtwo juntos em New Island, a partir da arte original recor
   expect(newIsland).not.toContain('quest-artwork-scene');
 });
 
-it.each([
-  [CelebiQuest, 'Celebi', 'Use as habilidades de cura e invulnerabilidade do Celebi.'],
-  [RocketAirship, 'Mewtwo', 'Você controla Mewtwo, que possui as habilidades de cura e Tri-Vision.'],
-  [RocketHeadquarters, 'Wobbuffet', 'Após vencer, você recebe os cards de Jessie e James.'],
-  [QuestRewards, 'Mega Mewtwo Y', 'Recompensas por concluir a quest'],
-])('oferece detalhes sem esconder o guia no caso %#', (Section, name, instruction) => {
-  const html = renderToStaticMarkup(<Section />);
-  expect(html.match(/<button[^>]*quest-expandable-trigger[^>]*>/)?.[0]).toContain(
-    `aria-label="Ver detalhes de ${name}"`,
-  );
-  expect(html).toContain(instruction);
-  expect(html).not.toContain('<dialog');
-});
-
-it('expõe as cenas de New Island e da nave como controles de ampliação', () => {
-  const celebi = renderToStaticMarkup(<CelebiQuest />);
+it('apresenta a cena da nave como imagem com descrição', () => {
   const airship = renderToStaticMarkup(<RocketAirship />);
-  expect(/<button[^>]*aria-label="Ampliar imagem: Mew e Mewtwo frente a frente"/.test(celebi)).toBe(true);
-  expect(/<button[^>]*aria-label="Ampliar imagem: Ilustração de Giovanni e Mewtwo em uma cidade"/.test(airship)).toBe(
-    true,
+  expect(airship.match(/<img[^>]*quest-artwork-scene[^>]*>/)?.[0]).toContain(
+    'alt="Ilustração de Giovanni e Mewtwo em uma cidade"',
   );
 });

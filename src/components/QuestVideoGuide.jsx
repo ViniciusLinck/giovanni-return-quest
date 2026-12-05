@@ -78,7 +78,7 @@ export function HyooVideoCard({ videoId, title, titleAs }) {
   const titleId = useId();
 
   return (
-    <Card className="quest-video-wide quest-video-standalone" aria-labelledby={titleId} data-reveal>
+    <Card className="quest-video-standalone" aria-labelledby={titleId} data-reveal>
       <QuestVideoGuide guide={{ id: videoId }} title={title} titleId={titleId} titleAs={titleAs} />
     </Card>
   );

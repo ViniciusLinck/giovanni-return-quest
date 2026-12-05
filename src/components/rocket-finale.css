@@ -1,33 +1,44 @@
-.quest-vod-link {
-  display: inline-flex;
-  max-width: 100%;
-  min-height: 2.75rem;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.55rem;
-  padding: 0.42rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.65rem;
-  color: var(--ink);
-  font-size: 0.85rem;
+.quest-vod-card {
+  --vod-twitch-accent: #be9af9;
+  --npc-color: var(--vod-twitch-accent);
   text-decoration: none;
 }
 
-.quest-vod-link:hover,
-.quest-vod-link:focus-visible {
-  border-color: #be9af9;
+.quest-vod-card .battle-heading-copy {
+  min-width: 0;
 }
 
-.quest-vod-link svg {
+.quest-vod-card.battle-heading {
+  flex-direction: row;
+}
+
+.quest-vod-card .clan-mark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--vod-twitch-accent);
+}
+
+.quest-vod-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.quest-vod-meta svg {
   width: 1rem;
   height: 1rem;
   flex: none;
-  color: #be9af9;
+  color: var(--vod-twitch-accent);
 }
 
 .quest-vod-time {
-  color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.quest-vod-arrow {
+  flex: none;
+  color: var(--npc-color);
 }
 
 .rocket-lab-list {
@@ -40,19 +51,5 @@
 }
 
 .rocket-lab-list > li {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
-  padding: 0.85rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-}
-
-.rocket-lab-list h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-#duelo-jessie-james .quest-vod-link {
-  margin-top: 1rem;
+  min-width: 0;
 }

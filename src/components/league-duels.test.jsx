@@ -2,6 +2,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { JohtoLeague } from './JohtoLeague.jsx';
 
+it('apresenta o XP e as Radio Tapes como duas recompensas identificadas', () => {
+  const html = renderToStaticMarkup(<JohtoLeague />);
+  const rewards = html.split('id="recompensas-parte-3"')[1].split('</section>')[0];
+  const items = rewards.match(/<li>.*?<\/li>/g) ?? [];
+
+  expect(items).toHaveLength(2);
+  expect(items[0]).toContain('Exp_icon.png');
+  expect(items[0]).toContain('5KK de XP');
+  expect(items[1]).toContain('<svg');
+  expect(items[1]).toContain('Radio Tapes');
+  expect(items[1]).toContain('28, 29, 26 e 27');
+});
+
 it('mostra as quatro artes nos duelos correspondentes e preserva os times', () => {
   const html = renderToStaticMarkup(<JohtoLeague />);
   const duels = [

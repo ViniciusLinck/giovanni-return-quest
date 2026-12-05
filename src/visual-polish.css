@@ -70,7 +70,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
-.npc-grid > .battle-card {
+.npc-grid > .battle-card,
+.quest-vod-card {
   display: block;
   grid-row: auto;
   overflow: hidden;
@@ -80,11 +81,13 @@
     box-shadow 200ms;
 }
 .battle-card:hover,
-.battle-card[open] {
+.battle-card[open],
+.quest-vod-card:hover {
   border-color: var(--npc-color);
   box-shadow: 0 12px 30px #0004;
 }
-.battle-card > .battle-heading {
+.battle-card > .battle-heading,
+.quest-vod-card.battle-heading {
   display: flex;
   min-height: 90px;
   padding: 16px 20px;

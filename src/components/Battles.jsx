@@ -10,12 +10,7 @@ import { Card } from './ui/card.jsx';
 import { npcs } from '../data/npcs.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
-
-const clanIcons = import.meta.glob('../../assets/clans/*.png', {
-  eager: true,
-  import: 'default',
-  query: '?url&no-inline',
-});
+import { ClanMark } from './ClanMark.jsx';
 
 function BattleCard({ npc }) {
   const { t } = useLanguage();
@@ -23,8 +18,6 @@ function BattleCard({ npc }) {
   useEffect(() => animateClan(detailsRef.current, gsap, () => ScrollTrigger.refresh()), []);
   const clan = npc.name.toLowerCase();
   const titleId = `npc-${clan}`;
-  // Nem todo clã tem PNG em assets/clans; sem a guarda, o card renderiza um img sem src.
-  const clanIcon = clanIcons[`../../assets/clans/${clan}.png`];
 
   return (
     <details
@@ -38,11 +31,7 @@ function BattleCard({ npc }) {
       data-reveal
     >
       <summary className="battle-heading">
-        {clanIcon && (
-          <span className="clan-mark">
-            <img src={clanIcon} alt="" width="32" height="32" loading="lazy" />
-          </span>
-        )}
+        <ClanMark name={npc.name} />
         <span className="battle-heading-copy">
           <strong id={titleId}>{npc.name}</strong>
           <span>{t('Rota e Pokémon')}</span>
@@ -105,7 +94,7 @@ export function Battles() {
         <h2 id="duelos-titulo">{t('NPCs para duelar')}</h2>
         <p>{t('Selecione um clã para ver a localização, a rota e os Pokémon do NPC.')}</p>
       </div>
-      <Card className="quest-video-npcs quest-video-wide" aria-labelledby="guia-npcs" data-reveal>
+      <Card className="quest-video-npcs" aria-labelledby="guia-npcs" data-reveal>
         <QuestVideoGuide
           guide={npcVideo}
           title="Localização dos NPCs"

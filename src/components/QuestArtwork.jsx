@@ -10,11 +10,7 @@ import wobbuffet from '../../assets/cutouts/wobbuffet-01.webp';
 import wobbuffetCelebrating from '../../assets/cutouts/wobbuffet-02.webp';
 import mewAndMewtwo from '../../assets/mew-mewtwo.webp';
 import giovanniAndMewtwo from '../../assets/giovanni-mewtwo.webp';
-import { characterCards } from '../data/character-cards.js';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
-import { ExpandableCard } from './ui/expandable-card.jsx';
-import { MediaModal } from './ui/media-modal.jsx';
-import { useOverlay } from './ui/overlay.jsx';
 import './quest-artwork.css';
 import './quest-art-duel.css';
 
@@ -39,73 +35,25 @@ const artwork = {
   },
 };
 
-function ArtworkPreview({ image, children }) {
-  const { t } = useLanguage();
-  const { source, show, dismiss } = useOverlay();
-  return (
-    <>
-      <button
-        className="quest-artwork-trigger"
-        type="button"
-        aria-label={t('Ampliar imagem: {title}', { title: image.alt })}
-        aria-haspopup="dialog"
-        onClick={({ currentTarget }) => show(currentTarget)}
-      >
-        {children}
-        <span className="quest-artwork-enlarge" aria-hidden="true">
-          ⤢
-        </span>
-      </button>
-      {source && (
-        <MediaModal
-          source={source}
-          onDismiss={dismiss}
-          title={image.alt}
-          closeLabel={t('Fechar imagem')}
-          unavailableLabel={t('Mídia indisponível')}
-          media={{ kind: 'image', ...image }}
-        />
-      )}
-    </>
-  );
-}
-
 export function QuestArtwork({ name }) {
   const { t } = useLanguage();
   const { scene, alt, ...asset } = artwork[name];
-  const image = { ...asset, alt: t(alt) };
-  const character = characterCards[name];
-  const className = scene ? 'quest-artwork quest-artwork-scene' : 'quest-artwork';
-
-  if (character) {
-    const title = t(character.title);
+  if (name === 'mewAndMewtwo') {
     return (
-      <ExpandableCard
-        image={image}
-        imageClassName={className}
-        title={title}
-        summary={t(character.summary)}
-        openLabel={t('Ver detalhes de {name}', { name: title })}
-        closeLabel={t('Fechar detalhes')}
-        unavailableLabel={t('Mídia indisponível')}
-      >
-        {character.details.map((detail) => (
-          <p key={detail}>{t(detail)}</p>
-        ))}
-      </ExpandableCard>
+      <div className="quest-art-duel" role="img" aria-label={t(alt)}>
+        <img className="quest-art-duel-mew" {...asset} alt="" loading="lazy" decoding="async" />
+        <img className="quest-art-duel-mewtwo" {...asset} alt="" loading="lazy" decoding="async" />
+      </div>
     );
   }
 
   return (
-    <ArtworkPreview image={image}>
-      {name === 'mewAndMewtwo' ? (
-        <span className="quest-art-duel" role="img" aria-label={image.alt} data-overlay-part="media">
-          <img className="quest-art-duel-mew" {...asset} alt="" loading="lazy" decoding="async" />
-          <img className="quest-art-duel-mewtwo" {...asset} alt="" loading="lazy" decoding="async" />
-        </span>
-      ) : (
-        <img className={className} {...asset} alt="" loading="lazy" decoding="async" data-overlay-part="media" />
-      )}
-    </ArtworkPreview>
+    <img
+      className={scene ? 'quest-artwork quest-artwork-scene' : 'quest-artwork'}
+      {...asset}
+      alt={t(alt)}
+      loading="lazy"
+      decoding="async"
+    />
   );
 }

@@ -7,7 +7,6 @@ import './overlay.css';
 
 /** @typedef {{ trigger: HTMLButtonElement, anchor: HTMLElement }} OverlaySource */
 /** @typedef {{ origin: HTMLElement, destination: HTMLElement }} SharedPart */
-/** @typedef {{ src: string, alt: string, width: number, height: number }} ImageAsset */
 
 export function useOverlay() {
   const [source, setSource] = useState(/** @type {OverlaySource | null} */ (null));
@@ -36,19 +35,6 @@ function sharedParts(anchor, panel) {
     if (!width || bottom <= 0 || top >= window.innerHeight) return [];
     return [{ origin, destination: /** @type {HTMLElement} */ (element) }];
   });
-}
-
-/** @param {{ image: ImageAsset, className: string, unavailableLabel: string }} props */
-export function OverlayImage({ image, className, unavailableLabel }) {
-  const [failed, setFailed] = useState(false);
-
-  return failed ? (
-    <p className="quest-overlay-unavailable" role="status">
-      {unavailableLabel}
-    </p>
-  ) : (
-    <img className={className} data-overlay-part="media" {...image} onError={() => setFailed(true)} />
-  );
 }
 
 /** @param {SharedPart} part */
@@ -93,11 +79,10 @@ function containTab(event) {
  *   onDismiss: () => void,
  *   title: string,
  *   closeLabel: string,
- *   variant: 'card' | 'image' | 'player',
  *   children: (ready: boolean) => import('react').ReactNode,
  * }} props
  */
-export function Overlay({ source, onDismiss, title, closeLabel, variant, children }) {
+export function Overlay({ source, onDismiss, title, closeLabel, children }) {
   const titleId = useId();
   const dialog = useRef(/** @type {HTMLDialogElement | null} */ (null));
   const closeButton = useRef(/** @type {HTMLButtonElement | null} */ (null));
@@ -178,7 +163,7 @@ export function Overlay({ source, onDismiss, title, closeLabel, variant, childre
   return createPortal(
     <dialog
       ref={dialog}
-      className={`quest-overlay quest-overlay-${variant}`}
+      className="quest-overlay"
       aria-labelledby={titleId}
       onKeyDown={containTab}
       onCancel={(event) => {

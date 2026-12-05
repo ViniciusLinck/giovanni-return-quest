@@ -1,3 +1,4 @@
+import experienceIcon from '../../assets/rewards/Exp_icon.png';
 import { hyooVideos } from '../data/video-guides.js';
 import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
@@ -105,15 +106,32 @@ export function JohtoLeague() {
       </div>
 
       <section
-        className="dungeon-finish"
+        className="dungeon-finish league-rewards"
         id="recompensas-parte-3"
         aria-labelledby="recompensas-parte-3-titulo"
         data-reveal
       >
         <h3 id="recompensas-parte-3-titulo">{t('Recompensas da Liga')}</h3>
-        <p className="league-prizes">
-          {t.rich('{0} e Radio Tapes {1}.', <strong>{t('5KK de XP')}</strong>, <strong>{t('28, 29, 26 e 27')}</strong>)}
-        </p>
+        <ul className="league-reward-items" role="list">
+          <li>
+            <span className="league-reward-icon" aria-hidden="true">
+              <img src={experienceIcon} alt="" width="26" height="23" loading="lazy" />
+            </span>
+            <strong>{t('5KK de XP')}</strong>
+          </li>
+          <li>
+            <span className="league-reward-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <rect x="6" y="8" width="12" height="5" rx="2.5" />
+                <path d="M8.5 10.5h1m5 0h1M6 20l2-4h8l2 4" />
+              </svg>
+            </span>
+            <span>
+              {t('Radio Tapes')} <strong>{t('28, 29, 26 e 27')}</strong>
+            </span>
+          </li>
+        </ul>
         <a className="pill pill-dark quest-next" href="#parte-4">
           {t('Ver a Parte 4')}
         </a>

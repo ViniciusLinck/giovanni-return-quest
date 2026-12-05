@@ -22,6 +22,7 @@
   --black: #101012;
   --charcoal: #171719;
   --rocket: #ed1c24;
+  --reward-gold: #ffd279;
   --body-font: 'Space Grotesk', Arial, sans-serif;
   --heading: 'Pokemon Solid', var(--body-font);
   --action-ease: cubic-bezier(0.15, 0.5, 0.5, 1);
@@ -208,12 +209,6 @@ h3 {
 .language-flag {
   flex: none;
   border-radius: 2px;
-}
-
-:root[lang='pl'] h2 {
-  font-family: Arial, sans-serif;
-  font-weight: 800;
-  -webkit-text-stroke-width: 0.045em;
 }
 
 .hero {
@@ -807,6 +802,20 @@ section[id^='parte-'],
   flex-wrap: wrap;
   gap: 8px 14px;
 }
+#meteor-cave {
+  display: grid;
+  justify-items: center;
+}
+#meteor-cave .dungeon-location {
+  justify-items: center;
+}
+#meteor-cave .dungeon-address,
+#meteor-cave .copy-coordinates {
+  justify-content: center;
+}
+#meteor-cave ol {
+  max-inline-size: 64ch;
+}
 .dungeon-stats {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
@@ -945,7 +954,7 @@ section[id^='parte-'],
   margin-top: clamp(32px, 5vw, 56px);
 }
 .quest-reward-group[data-metal='Gold'] {
-  --reward-metal: #ffd279;
+  --reward-metal: var(--reward-gold);
 }
 .quest-reward-group-title {
   display: flex;
@@ -1189,6 +1198,9 @@ section[id^='parte-'],
   .container,
   .chapter {
     width: calc(100% - 32px);
+  }
+  #meteor-cave {
+    scroll-margin-top: calc(48px + env(safe-area-inset-top));
   }
   .hero-art::after {
     background: linear-gradient(180deg, #10101208 8%, #10101245 37%, #101012de 68%, #101012 97%);

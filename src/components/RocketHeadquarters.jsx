@@ -2,12 +2,12 @@ import { hyooVideos } from '../data/video-guides.js';
 import { HyooVideoCard } from './QuestVideoGuide.jsx';
 import { QuestArtwork } from './QuestArtwork.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
-import { TwitchVodLink } from './TwitchVodLink.jsx';
+import { TwitchVodCard } from './TwitchVodCard.jsx';
 import { jessieJamesVod } from '../data/rocket-finale.js';
 import { headquartersTeams } from '../data/rocket-headquarters.js';
 import { CopyCoordinates } from './CopyCoordinates.jsx';
 import { PokemonEntry } from './PokemonEntry.jsx';
-import { Card, CardContent, CardHeader } from './ui/card.jsx';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card.jsx';
 import './headquarters-duel.css';
 
 function TeamRoster({ team }) {
@@ -22,7 +22,7 @@ function TeamRoster({ team }) {
   );
 }
 
-function HeadquartersDuel({ id, title, artwork, rosters, children }) {
+function HeadquartersDuel({ id, title, artwork, rosters, vod, children }) {
   const { t } = useLanguage();
   const titleId = `${id}-titulo`;
 
@@ -46,6 +46,11 @@ function HeadquartersDuel({ id, title, artwork, rosters, children }) {
           </div>
         ))}
       </CardContent>
+      {vod && (
+        <CardFooter>
+          <TwitchVodCard vod={vod} />
+        </CardFooter>
+      )}
     </Card>
   );
 }
@@ -166,6 +171,7 @@ export function RocketHeadquarters() {
         <HeadquartersDuel
           id="duelo-jessie-james"
           title="Enfrente Jessie e James"
+          vod={jessieJamesVod}
           artwork={
             <div className="headquarters-duel-portraits">
               <QuestArtwork name="jessie" />
@@ -182,7 +188,6 @@ export function RocketHeadquarters() {
               'Depois da cena com Chef Roux, siga Jessie e James até o refeitório. Use as ilhas de comida como pontos seguros.',
             )}
           </p>
-          <TwitchVodLink vod={jessieJamesVod} />
         </HeadquartersDuel>
         <div className="dungeon-finish quest-art-panel" data-reveal>
           <div>

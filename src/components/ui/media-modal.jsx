@@ -1,10 +1,9 @@
 // @ts-check
 import { useState } from 'react';
-import { Overlay, OverlayImage } from './overlay.jsx';
+import { Overlay } from './overlay.jsx';
 
 /**
- * @typedef {({ kind: 'image' } & import('./overlay.jsx').ImageAsset)
- *   | { kind: 'video', src: string, poster?: string, captions?: { src: string, lang: string, label: string } }
+ * @typedef {{ kind: 'video', src: string, poster?: string, captions?: { src: string, lang: string, label: string } }
  *   | { kind: 'youtube', src: string, poster?: string, watchUrl: string }} Media
  */
 
@@ -18,17 +17,6 @@ function MediaContent({ media, title, ready, unavailableLabel }) {
         {unavailableLabel}
       </p>
     );
-
-  if (media.kind === 'image') {
-    const { src, alt, width, height } = media;
-    return (
-      <OverlayImage
-        className="quest-overlay-image-art"
-        image={{ src, alt, width, height }}
-        unavailableLabel={unavailableLabel}
-      />
-    );
-  }
 
   return (
     <div className="quest-overlay-player-frame" data-overlay-part="media">
@@ -91,13 +79,7 @@ export function MediaModal({
   media,
 }) {
   return (
-    <Overlay
-      source={source}
-      onDismiss={onDismiss}
-      title={title}
-      closeLabel={closeLabel}
-      variant={media.kind === 'image' ? 'image' : 'player'}
-    >
+    <Overlay source={source} onDismiss={onDismiss} title={title} closeLabel={closeLabel}>
       {(ready) => (
         <>
           <MediaContent media={media} title={playerLabel ?? title} ready={ready} unavailableLabel={unavailableLabel} />

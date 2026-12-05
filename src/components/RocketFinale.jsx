@@ -1,16 +1,15 @@
 import { rocketFinale } from '../data/rocket-finale.js';
 import { QuestVideoGuide } from './QuestVideoGuide.jsx';
 import { useLanguage } from '../localization/LanguageProvider.jsx';
-import { TwitchVodLink } from './TwitchVodLink.jsx';
+import { TwitchVodCard } from './TwitchVodCard.jsx';
 import { Card, CardFooter } from './ui/card.jsx';
-import './rocket-finale.css';
 
-function EncounterCard({ encounter, wide }) {
+function EncounterCard({ encounter }) {
   return (
-    <Card className={wide ? 'quest-video-wide' : undefined} data-reveal>
+    <Card data-reveal>
       <QuestVideoGuide guide={{ id: encounter.hyooId }} title={encounter.title} description={encounter.description} />
       <CardFooter>
-        <TwitchVodLink vod={encounter.vod} />
+        <TwitchVodCard vod={encounter.vod} />
       </CardFooter>
     </Card>
   );
@@ -33,15 +32,14 @@ export function RocketFinale() {
           </div>
           <div className={encounters.length > 1 ? 'battle-grid' : undefined}>
             {encounters.map((encounter) => (
-              <EncounterCard key={encounter.title} encounter={encounter} wide={encounters.length === 1} />
+              <EncounterCard key={encounter.title} encounter={encounter} />
             ))}
           </div>
           {laboratories && (
-            <ul className="rocket-lab-list" aria-label={t('VOD por laboratório')}>
+            <ul className="rocket-lab-list" role="list" aria-label={t('VOD por laboratório')}>
               {laboratories.map(({ title: clan, vod }) => (
                 <li key={clan} data-reveal>
-                  <h3>{clan}</h3>
-                  <TwitchVodLink vod={vod} />
+                  <TwitchVodCard vod={vod} clan={clan} />
                 </li>
               ))}
             </ul>
